@@ -153,6 +153,10 @@ export default class ListViewModel extends ViewModel {
    */
   _searchTerm;
   get searchTerm() { return this._searchTerm; }
+  set searchTerm(value) {
+    this._searchTerm = value;
+    this.#filter();
+  }
 
   /**
    * @type {Array<ListItemViewModel>}
@@ -236,7 +240,6 @@ export default class ListViewModel extends ViewModel {
       visible: this.enableFilter,
       onChange: (newValue) => {
         this.searchTerm = newValue;
-        this.#filter(false);
       },
       onFocus: () => {
         if (this.isH1) {
@@ -370,7 +373,7 @@ export default class ListViewModel extends ViewModel {
   async #render() {
     await this.#prepareItems();
     await this.#renderList();
-    this.#filter(true);
+    this.#filter();
   }
 
   /**
@@ -456,19 +459,18 @@ export default class ListViewModel extends ViewModel {
    * visibility. 
    */
   #filter() {
+    // Reset visibilities 
     this.#listItemViewModels.forEach(viewModel => {
       viewModel.visible = true;
     });
+
+    if (ValidationUtil.isBlankOrUndefined(this.searchTerm)) return;
+
     // Map SearchItems
-    const searchItems = [];
-    this.#listItemViewModels.forEach(viewModel => {
-      if (ValidationUtil.isDefined(viewModel.contentViewModel)) {
-        searchItems.push(new SearchItem({
-          id: viewModel.independentId,
-          term: this.toSearchableTerm(viewModel.item),
-        }));
-      }
-    });
+    const searchItems = this.#listItemViewModels.map(viewModel => new SearchItem({
+      id: viewModel.independentId,
+      term: this.toSearchableTerm(viewModel.item),
+    }));
 
     // Search
     const searchResults = new Search().search({
