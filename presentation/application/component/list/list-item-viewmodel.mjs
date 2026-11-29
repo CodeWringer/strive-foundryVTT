@@ -67,13 +67,16 @@ export default class ListItemViewModel extends ViewModel {
         if (!ValidationUtil.isDefined(this.vmContent)) {
           await this.#renderContentInline();
         }
-        
+
         const contentElm = this.element.find("> .content");
 
         if (value) {
           contentElm.removeClass("hidden");
           await new SlideInFromTopAnim({
             elm: contentElm,
+            onComplete: () => {
+              contentElm.removeClass("hidden");
+            },
           }).execute();
         } else {
           await new SlideOutToTopAnim({

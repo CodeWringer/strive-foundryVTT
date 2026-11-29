@@ -1,3 +1,6 @@
+$duration-snappy: 0.3s;
+$duration-notable: 0.5s;
+
 // Displacement
 
 .displace-anim {
@@ -5,13 +8,13 @@
   position: relative;
 
   .enter {
-    -webkit-animation: displace-in 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
-            animation: displace-in 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+    -webkit-animation: displace-in $duration-notable cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+            animation: displace-in $duration-notable cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
     position: relative;
   }
   .exit {
-    -webkit-animation: displace-out 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
-            animation: displace-out 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+    -webkit-animation: displace-out $duration-notable cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+            animation: displace-out $duration-notable cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
     position: relative;
   }
 }
@@ -69,18 +72,18 @@ $finalDisplaceOut: 150%;
   position: relative;
 
   .enter-from-top {
-    -webkit-animation: slide-in-from-top 0.3s ease-in-out both;
-            animation: slide-in-from-top 0.3s ease-in-out both;
+    -webkit-animation: slide-in-from-top $duration-snappy ease-in-out both;
+            animation: slide-in-from-top $duration-snappy ease-in-out both;
   }
   
   .exit-to-bottom {
-    -webkit-animation: slide-out-to-bottom 0.3s ease-in-out both;
-            animation: slide-out-to-bottom 0.3s ease-in-out both;
+    -webkit-animation: slide-out-to-bottom $duration-snappy ease-in-out both;
+            animation: slide-out-to-bottom $duration-snappy ease-in-out both;
   }
 
   .exit-to-top {
-    -webkit-animation: slide-out-to-top 0.3s ease-in-out both;
-            animation: slide-out-to-top 0.3s ease-in-out both;
+    -webkit-animation: slide-out-to-top $duration-snappy ease-in-out both;
+            animation: slide-out-to-top $duration-snappy ease-in-out both;
   }
 }
 
@@ -155,13 +158,13 @@ $minimumSlideValue: 1%;
 .scale-v {
   
   .enter {
-    -webkit-animation: scale-v-grow 0.3s ease-in-out both;
-            animation: scale-v-grow 0.3s ease-in-out both;
+    -webkit-animation: scale-v-grow $duration-snappy ease-in-out both;
+            animation: scale-v-grow $duration-snappy ease-in-out both;
   }
 
   .exit {
-    -webkit-animation: scale-v-shrink 0.3s ease-in-out both;
-            animation: scale-v-shrink 0.3s ease-in-out both;
+    -webkit-animation: scale-v-shrink $duration-snappy ease-in-out both;
+            animation: scale-v-shrink $duration-snappy ease-in-out both;
   }
 }
 

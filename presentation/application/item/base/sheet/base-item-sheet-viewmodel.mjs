@@ -140,9 +140,16 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     new SlideDisplaceAnim({
       displacingElement: this._exitModeButton,
       displacedElement: this._enterModeButton,
+      onComplete: () => {
+        this._exitModeButton.removeClass("hidden");
+        this._enterModeButton.addClass("hidden");
+      },
     }).execute();
     new SlideOutToBottomAnim({
       elm: this._sendToChatButton,
+      onComplete: () => {
+        this._sendToChatButton.addClass("hidden");
+      },
     }).execute();
     this.#updateTitle();
 
@@ -164,9 +171,16 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     new SlideDisplaceAnim({
       displacingElement: this._enterModeButton,
       displacedElement: this._exitModeButton,
+      onComplete: () => {
+        this._enterModeButton.removeClass("hidden");
+        this._exitModeButton.addClass("hidden");
+      },
     }).execute();
     new SlideInFromTopAnim({
       elm: this._sendToChatButton,
+      onComplete: () => {
+        this._sendToChatButton.removeClass("hidden");
+      },
     }).execute();
     this.#updateTitle();
 
@@ -261,6 +275,10 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     await new SlideDisplaceAnim({
       displacingElement: this._titleReplacement,
       displacedElement: this._titleElement,
+      onComplete: () => {
+        this._titleReplacement.removeClass("hidden");
+        this._titleElement.addClass("hidden");
+      },
     }).execute();
     this._titleElement.text(this.sheet.title);
     this._titleElement.removeClass("hidden");

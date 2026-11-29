@@ -18,6 +18,7 @@ export class SlideDisplaceAnim extends BaseAnim {
    */
   constructor(args = {}) {
     super({
+      ...args,
       elements: [
         args.displacingElement,
         args.displacedElement,
@@ -48,12 +49,5 @@ export class SlideDisplaceAnim extends BaseAnim {
     $(this._displacedElement).addClass("exit");
 
     await new Promise(resolve => setTimeout(resolve, 500));
-  }
-
-  /** @override @inheritdoc */
-  _complete() {
-    $(this.displacingElement).removeClass("hidden");
-    $(this.displacedElement).addClass("hidden");
-    super._complete();
   }
 }

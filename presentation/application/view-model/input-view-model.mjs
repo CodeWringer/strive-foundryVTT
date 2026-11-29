@@ -62,11 +62,19 @@ export default class InputViewModel extends ValueViewModel {
         new SlideDisplaceAnim({
           displacingElement: editElement,
           displacedElement: readElement,
+          onComplete: () => {
+            editElement.removeClass("hidden");
+            readElement.addClass("hidden");
+          },
         }).execute();
       } else {
         new SlideDisplaceAnim({
           displacingElement: readElement,
           displacedElement: editElement,
+          onComplete: () => {
+            readElement.removeClass("hidden");
+            editElement.addClass("hidden");
+          },
         }).execute();
       }
     } else {

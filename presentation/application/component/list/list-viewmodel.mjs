@@ -3,6 +3,8 @@ import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../bu
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
+import { ScaleVInAnim } from "../../../animation/scale-v-in-anim.mjs";
+import { ScaleVOutAnim } from "../../../animation/scale-v-out-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
 import BaseItemContentViewModel from "../../item/base/base-item-content-viewmodel.mjs";
 import BaseItemHeaderViewModel from "../../item/base/base-item-header-viewmodel.mjs";
@@ -459,12 +461,20 @@ export default class ListViewModel extends ViewModel {
    * visibility. 
    */
   #filter() {
-    // Reset visibilities 
-    this.#listItemViewModels.forEach(viewModel => {
-      viewModel.visible = true;
-    });
-
-    if (ValidationUtil.isBlankOrUndefined(this.searchTerm)) return;
+    if (ValidationUtil.isBlankOrUndefined(this.searchTerm)) {
+      // Reset visibilities 
+      this.#listItemViewModels.forEach(viewModel => {
+        if (!viewModel.visible) {
+          new ScaleVInAnim({
+            elm: viewModel.element,
+            onComplete: () => {
+              viewModel.visible = true;
+            },
+          }).execute();
+        }
+      });
+      return;
+    };
 
     // Map SearchItems
     const searchItems = this.#listItemViewModels.map(viewModel => new SearchItem({
@@ -482,7 +492,22 @@ export default class ListViewModel extends ViewModel {
     // Filter
     searchResults.forEach(searchResult => {
       const viewModel = this.#listItemViewModels.find(it => it.independentId === searchResult.id);
-      viewModel.visible = searchResult.score > 0;
+
+      if (searchResult.score < 1 && viewModel.visible) {
+        new ScaleVOutAnim({
+          elm: viewModel.element,
+          onComplete: () => {
+            viewModel.visible = false;
+          },
+        }).execute();
+      } else if (searchResult.score > 0 && !viewModel.visible) {
+        new ScaleVInAnim({
+          elm: viewModel.element,
+          onComplete: () => {
+            viewModel.visible = true;
+          },
+        }).execute();
+      }
     });
   }
 }

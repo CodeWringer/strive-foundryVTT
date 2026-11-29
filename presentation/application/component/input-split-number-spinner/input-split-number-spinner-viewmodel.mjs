@@ -55,11 +55,19 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
       new SlideDisplaceAnim({
         displacingElement: editElement,
         displacedElement: readElement,
+        onComplete: () => {
+          editElement.removeClass("hidden");
+          readElement.addClass("hidden");
+        },
       }).execute();
     } else {
       new SlideDisplaceAnim({
         displacingElement: readElement,
         displacedElement: editElement,
+        onComplete: () => {
+          readElement.removeClass("hidden");
+          editElement.addClass("hidden");
+        },
       }).execute();
     }
   }
@@ -83,7 +91,7 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
         superValue.current = newValue;
         thiz.value = superValue;
       },
-      
+
       /**
        * @type {Number}
        */
@@ -91,7 +99,7 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
       set maximum(newValue) {
         superValue.maximum = newValue;
         thiz.value = superValue;
-        
+
         if (this._isCurrentLimitedByMax && newValue < this.value.current) {
           this.vmCurrent.value = newValue;
         }

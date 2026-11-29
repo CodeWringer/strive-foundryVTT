@@ -14,6 +14,7 @@ export class ScaleVInAnim extends BaseAnim {
    */
   constructor(args = {}) {
     super({
+      ...args,
       elements: [
         args.elm,
       ],
@@ -34,12 +35,6 @@ export class ScaleVInAnim extends BaseAnim {
     $(this._elm).addClass("enter");
     $(this._elm).removeClass("hidden");
 
-    await new Promise(resolve => setTimeout(resolve, 500));
-  }
-
-  /** @override @inheritdoc */
-  _complete() {
-    $(this.elm).removeClass("hidden");
-    super._complete();
+    await new Promise(resolve => setTimeout(resolve, 350));
   }
 }

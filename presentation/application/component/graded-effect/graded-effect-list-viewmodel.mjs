@@ -52,12 +52,20 @@ export default class GradedEffectListViewModel extends ValueViewModel {
     super.isEditable = value;
 
     if (value) {
+      const elm = this.element.find("> .edit-mode");
       new SlideInFromTopAnim({
-        elm: this.element.find("> .edit-mode"),
+        elm: elm,
+        onComplete: () => {
+          elm.removeClass("hidden");
+        },
       }).execute();
     } else {
+      const elm = this.element.find("> .edit-mode");
       new SlideOutToBottomAnim({
-        elm: this.element.find("> .edit-mode"),
+        elm: elm,
+        onComplete: () => {
+          elm.addClass("hidden");
+        },
       }).execute();
     }
   }

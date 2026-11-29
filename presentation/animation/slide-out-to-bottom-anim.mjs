@@ -14,6 +14,7 @@ export class SlideOutToBottomAnim extends BaseAnim {
    */
   constructor(args = {}) {
     super({
+      ...args,
       elements: [
         args.elm,
       ],
@@ -34,7 +35,7 @@ export class SlideOutToBottomAnim extends BaseAnim {
     $(this._elm).addClass("exit-to-bottom");
     $(this._elm).removeClass("hidden");
     
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise(resolve => setTimeout(resolve, 350));
   }
 
   /** @override @inheritdoc */
