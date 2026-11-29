@@ -81,30 +81,6 @@ export default class InputViewModel extends ValueViewModel {
   }
 
   /**
-   * Returns the current value. 
-   * 
-   * @type {Any}
-   */
-  get value() { return super.value; }
-  /**
-   * Sets the current value. 
-   * 
-   * @param {Any} newValue
-   */
-  set value(newValue) {
-    if (this.isDisposed) return;
-
-    super.value = newValue;
-
-    // Update the read-mode value. The edit-mode value is usually already up-to-date as that is 
-    // what the user interacted with to make the value change. 
-    if (ValidationUtil.isDefined(this.inputElement) && this.inputElement.length > 0) {
-      const readElement = this.element.find("> .read-mode");
-      readElement.html(newValue);
-    }
-  }
-
-  /**
    * Returns the actual input element, which may be nested within `this.element`. 
    * @type {JQuery | HTMLElement}
    * @readonly
@@ -220,5 +196,13 @@ export default class InputViewModel extends ValueViewModel {
     }
 
     this.value = newValue;
+  }
+
+  /** @override */
+  _updateReadModeValue() {
+    if (ValidationUtil.isDefined(this.inputElement) && this.inputElement.length > 0) {
+      const readElement = this.element.find("> .read-mode");
+      readElement.html(this.value);
+    }
   }
 }

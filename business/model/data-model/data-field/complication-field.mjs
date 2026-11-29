@@ -1,3 +1,4 @@
+import { UuidUtil } from "../../../../common/util/uuid-utility.mjs";
 import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrapper.mjs";
 
 /**
@@ -11,6 +12,11 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
 export default class ComplicationField extends FoundrySchemaFields.SchemaField {
   constructor(fields = {}, { initialValue = null, ...options } = {}) {
     fields = {
+      id: new FoundrySchemaFields.StringField({
+        nullable: false,
+        required: true,
+        initial: UuidUtil.createUuid(),
+      }),
       name: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -19,6 +25,10 @@ export default class ComplicationField extends FoundrySchemaFields.SchemaField {
       description: new FoundrySchemaFields.HTMLField({
         nullable: false,
         required: true,
+        initial: "",
+      }),
+      img: new FoundrySchemaFields.StringField({
+        nullable: false,
         initial: "",
       }),
       ...fields

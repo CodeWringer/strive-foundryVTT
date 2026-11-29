@@ -13,6 +13,9 @@ import ViewModel from "./view-model.mjs";
  * * `static get TEMPLATE`
  * * `get clazz`
  * 
+ * Inheritors _should_ override:
+ * * `_updateReadModeValue()`
+ * 
  * @property {String} id Unique ID of this view model instance. 
  * * Read-only
  * @property {ViewModel | undefined} parent Optional. Parent ViewModel instance of this instance. 
@@ -75,6 +78,7 @@ export default class ValueViewModel extends ViewModel {
       });
     }
 
+    this._updateReadModeValue();
     this.onChange.invoke(newValue, oldValue);
   }
 
@@ -110,4 +114,12 @@ export default class ValueViewModel extends ViewModel {
     this.onChange = new Callbacks();
     this.onChange.add(args.onChange);
   }
+
+  /**
+   * Update the read-mode value. The edit-mode value is usually already up-to-date as that is 
+   * what the user interacted with to make the value change. 
+   * @virtual
+   * @protected
+   */
+  _updateReadModeValue() { }
 }
