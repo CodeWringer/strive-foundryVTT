@@ -73,6 +73,12 @@ export default class TraitDocument extends AuthenticDocument {
       document: this,
       dataPath: "system.momentumActions",
       dataClass: MomentumActionDocument,
+      fromDtoArgs: {
+        parentDocument: this._document,
+      },
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("momentumActions", newValue, oldValue);
+      },
     });
   }
 }
