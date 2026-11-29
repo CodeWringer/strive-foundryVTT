@@ -188,9 +188,9 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
     this.vmExpertises = new ExpertiseListViewModel({
       id: "vmExpertises",
       parent: this,
+      document: this.document,
       itemExpansionMode: itemExpansionMode,
       itemsInitiallyExpanded: itemsInitiallyExpanded,
-      document: this.document,
     });
 
     this.vmMomentumActions = new MomentumActionListViewModel({

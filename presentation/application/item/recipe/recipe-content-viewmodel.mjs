@@ -1,12 +1,15 @@
+import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
+import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
+import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
-import ComplicationListViewModel from "../../component/complication/complication-list-viewmodel.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
+import ComplicationListViewModel from "../complication/complication-list-viewmodel.mjs";
 
 export default class RecipeContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -108,13 +111,23 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
         this.document.projectSkill = newValue;
       },
     });
+
+    // Lists
+
+    let itemsInitiallyExpanded = false;
+    const itemExpansionModeRaw = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
+    let itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === itemExpansionModeRaw) ?? LIST_ITEM_EXPANSION_MODES.window;
+    if (!this.isEmbedded && itemExpansionModeRaw === LIST_ITEM_EXPANSION_MODES.inline.name) {
+      itemExpansionMode = LIST_ITEM_EXPANSION_MODES.inline_locked;
+      itemsInitiallyExpanded = true;
+    }
+
     this.vmComplications = new ComplicationListViewModel({
       id: "vmComplications",
       parent: this,
-      value: this.document.complications,
-      onChange: (newValue) => {
-        this.document.complications = newValue;
-      },
+      document: this.document,
+      itemExpansionMode: itemExpansionMode,
+      itemsInitiallyExpanded: itemsInitiallyExpanded,
     });
   }
 }

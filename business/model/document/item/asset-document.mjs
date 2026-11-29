@@ -1,10 +1,12 @@
 import { ArrayUtil } from "../../../../common/util/array-utility.mjs"
 import { common } from "../../../../common/_module.mjs"
 import AssetSlot from "../../domain/asset/asset-slot.mjs"
-import Complication from "../../domain/complication/complication.mjs"
+import ComplicationDocument from "./complication-document.mjs"
 import AuthenticDocument from "../authentic-document.mjs"
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs"
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs"
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs"
+import { StringUtil } from "../../../../common/util/string-utility.mjs"
 
 /**
  * Represents an Asset document. 
@@ -53,7 +55,7 @@ import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs"
  * @property {Number} quantity.current
  * @property {Number} quantity.maximum
  * @property {Number} quality
- * @property {Array<Complication>} complications
+ * @property {Array<ComplicationDocument>} complications
  * 
  * @property {Boolean} isProperty Returns `true`, if the asset is in the 
  * "property" section on a character sheet. 
@@ -75,7 +77,13 @@ export default class AssetDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/bag-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.asset.asset"); }
+  
+  /** @override */
   get clazz() { return AssetDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.asset; }
 
   /**
    * @type {Number}
@@ -101,7 +109,7 @@ export default class AssetDocument extends AuthenticDocument {
   set quality(value) { this._quality.value = value; }
 
   /**
-   * @type {Array<Complication>}
+   * @type {Array<ComplicationDocument>}
    */
   get complications() { return this._complications.value; }
   set complications(value) { this._complications.value = value; }
@@ -198,7 +206,13 @@ export default class AssetDocument extends AuthenticDocument {
     this._complications = new ArrayDataFieldBridge({
       document: this,
       dataPath: "system.complications",
-      dataClass: Complication,
+      dataClass: ComplicationDocument,
+      fromDtoArgs: {
+        parentDocument: this._document,
+      },
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
+      },
     });
   }
 

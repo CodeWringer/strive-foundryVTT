@@ -1,3 +1,5 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 
 /**
@@ -42,7 +44,14 @@ import AuthenticDocument from "../authentic-document.mjs";
 export default class MutationDocument extends AuthenticDocument {
   /** @override */
   get defaultImg() { return "systems/strive/presentation/image/mutation-light.svg"; }
-  
+
+  /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.mutation.mutation"); }
+
   /** @override */
   get clazz() { return MutationDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.mutation; }
+
 }

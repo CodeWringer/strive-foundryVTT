@@ -5,23 +5,14 @@ import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { DropDownOption } from "../../component/button-dropdown/dropdown-option.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
-import ListItem from "../../component/list/list-item.mjs";
 import ListSeparator from "../../component/list/list-separator.mjs";
 import ListViewModel from "../../component/list/list-viewmodel.mjs";
 import ConfirmableModalDialog from "../../dialog/confirmable-modal-dialog/confirmable-modal-dialog.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs"
-import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
-import BaseItemHeaderViewModel from "../base/base-item-header-viewmodel.mjs";
 import ExpertiseContentViewModel from "./expertise-content-viewmodel.mjs";
 import ExpertiseHeaderViewModel from "./expertise-header-viewmodel.mjs";
 
-/**
- * Wraps the basic structure of a vertical list of items, whose content 
- * may be arbitrary. 
- * 
- * @extends ViewModel
- */
 export default class ExpertiseListViewModel extends ListViewModel {
   /** @override */
   get clazz() { return ExpertiseListViewModel; }
@@ -127,26 +118,35 @@ export default class ExpertiseListViewModel extends ListViewModel {
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
    */
   constructor(args = {}) {
-    super(args);
+    super({
+      ...args,
+      title: StringUtil.getLoca("system.item.expertise.expertises"),
+    });
     ValidationUtil.validateOrThrow(args, ["document"]);
 
     this.document = args.document;
-    this._title = StringUtil.getLoca("system.item.expertise.expertises");
-    this._items = args.document.expertises.map(it => this.#mapDocument(it, args.sheet)),
-      this._separators = [
-        new ListSeparator({
-          getIndex: () => {
-            return this.#getSeparatorIndex(args.document);
-          },
-          separatorContent: new DynamicComponent({
-            template: TEMPLATES.application.component.separator.horizontalLockedSeparator,
-          }),
-          tooltip: new ViewModelToolTipDefinition({
-            localized: StringUtil.getLoca("system.item.expertise.lockedHint"),
-          }),
-          condition: () => this.#getSeparatorIndex(args.document) > -1,
+
+    this._items = args.document.expertises.map(it => this._mapDocument({
+      document: it,
+      sheet: args.sheet,
+      headerViewModelClass: ExpertiseHeaderViewModel,
+      contentViewModelClass: ExpertiseContentViewModel,
+    }));
+    
+    this._separators = [
+      new ListSeparator({
+        getIndex: () => {
+          return this.#getSeparatorIndex(args.document);
+        },
+        separatorContent: new DynamicComponent({
+          template: TEMPLATES.application.component.separator.horizontalLockedSeparator,
         }),
-      ];
+        tooltip: new ViewModelToolTipDefinition({
+          localized: StringUtil.getLoca("system.item.expertise.lockedHint"),
+        }),
+        condition: () => this.#getSeparatorIndex(args.document) > -1,
+      }),
+    ];
 
     this._itemContextMenuOptions = [
       new DropDownOption({
@@ -179,7 +179,12 @@ export default class ExpertiseListViewModel extends ListViewModel {
     // Listen for data changes and update the list accordingly.
     this._callbackId = args.document.onChange((propertyName, newValue) => {
       if (propertyName === "expertises") {
-        this.items = newValue.map(expertise => this.#mapDocument(expertise, args.sheet));
+        this.items = newValue.map(it => this._mapDocument({
+          document: it,
+          sheet: args.sheet,
+          headerViewModelClass: ExpertiseHeaderViewModel,
+          contentViewModelClass: ExpertiseContentViewModel,
+        }));
       }
     });
   }
@@ -188,47 +193,6 @@ export default class ExpertiseListViewModel extends ListViewModel {
   dispose() {
     this.document.offChange(this._callbackId);
     super.dispose();
-  }
-
-  /**
-   * @param {ExpertiseDocument} document 
-   * @param {ActorSheet | ItemSheet} sheet 
-   * @returns {ListItem}
-   * @private
-   */
-  #mapDocument(document, sheet) {
-    return new ListItem({
-      id: document.id,
-      document: document,
-      openSheet: async () => {
-        if (ValidationUtil.isFunction(document.openSheet)) {
-          return await document.openSheet(true);
-        } else {
-          game.strive.logger.warning("openSheet undefined");
-        }
-      },
-      header: new DynamicComponent({
-        template: BaseItemHeaderViewModel.TEMPLATE,
-        viewModelFactory: (parent) => new ExpertiseHeaderViewModel({
-          id: "header",
-          parent: parent,
-          document: document,
-          sheet: sheet,
-          onNameClick: () => {
-            this.toggleItemExpanded(document.id);
-          },
-        }),
-      }),
-      content: new DynamicComponent({
-        template: BaseItemContentViewModel.TEMPLATE,
-        viewModelFactory: (parent) => new ExpertiseContentViewModel({
-          id: "content",
-          parent: parent,
-          document: document,
-          sheet: sheet,
-        }),
-      }),
-    });
   }
 
   /**

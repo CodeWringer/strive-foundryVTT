@@ -72,35 +72,24 @@ export default class ExpertiseDocument extends SyntheticDocument {
     });
   }
 
+  /** @override */
+  get defaultImg() { return "systems/strive/presentation/image/expertise-light.svg"; }
+
+  /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.expertise.expertise"); }
+  
+  /** @override */
+  get clazz() { return ExpertiseDocument; }
+  
+  /** @override */
+  get type() { return ITEM_TYPES.expertise; }
+
   /**
    * Index of this Expertise in the parent Skill's array. 
    * @type {Number}
    * @private
    */
   #index;
-
-  /**
-   * Returns the default icon image path for this type of document. 
-   * 
-   * @type {String}
-   * @readonly
-   */
-  get defaultImg() { return "systems/strive/presentation/image/expertise-light.svg"; }
-
-  /**
-   * Returns the class reference of this document. 
-   * @type {ExpertiseDocument}
-   * @readonly
-   */
-  get clazz() { return ExpertiseDocument; }
-
-  /**
-   * Returns the content type of this "document". 
-   * 
-   * @type {String}
-   * @readonly
-   */
-  get type() { return ITEM_TYPES.expertise; }
 
   /**
    * @type {Number}
@@ -315,22 +304,10 @@ export default class ExpertiseDocument extends SyntheticDocument {
     };
   }
 
-  /**
-   * Returns a data transfer object version of this instance. 
-   * 
-   * IMPORTANT: To avoid problems with recursion, the `parentDocument` field 
-   * **is not and must not** be included!
-   * 
-   * @returns {Object}
-   * @override
-   */
+  /** @override */
   toDto() {
     return {
-      id: this.id,
-      img: this.img,
-      name: this.name,
-      description: this.description,
-      gmNotes: this.gmNotes,
+      ...super.toDto(),
       requiredLevel: this.requiredLevel,
       actionPoints: {
         enabled: this.actionPoints.enabled,

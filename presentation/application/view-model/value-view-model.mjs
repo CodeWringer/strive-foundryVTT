@@ -66,10 +66,10 @@ export default class ValueViewModel extends ViewModel {
     const oldValue = this.#value;
     this.#value = newValue;
 
-    if (ValidationUtil.isDefined(oldValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.remove)) {
+    if (ValidationUtil.isDefined(oldValue) && ValidationUtil.isDefined(oldValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.remove)) {
       oldValue.onChange.remove(this._onValueInternalChangeId);
     }
-    if (ValidationUtil.isDefined(newValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.add)) {
+    if (ValidationUtil.isDefined(newValue) && ValidationUtil.isDefined(newValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.add)) {
       this._onValueInternalChangeId = newValue.onChange.add((fieldName, newValue, oldValue) => {
         this.onChange.invoke(fieldName, newValue, oldValue);
       });

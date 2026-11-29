@@ -1,3 +1,5 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs";
 import MomentumActionDocument from "./momentum-action-document.mjs";
@@ -46,7 +48,13 @@ export default class TraitDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/trait-light.svg"; }
   
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.trait.trait"); }
+
+  /** @override */
   get clazz() { return TraitDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.trait; }
 
   /**
    * @type {Array<MomentumActionDocument>}

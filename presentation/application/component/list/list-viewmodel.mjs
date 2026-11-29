@@ -4,10 +4,13 @@ import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
+import BaseItemContentViewModel from "../../item/base/base-item-content-viewmodel.mjs";
+import BaseItemHeaderViewModel from "../../item/base/base-item-header-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs"
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs"
 import ButtonDropDownViewModel from "../button-dropdown/button-dropdown-viewmodel.mjs";
 import { DropDownOption } from "../button-dropdown/dropdown-option.mjs";
+import DynamicComponent from "../dynamic-component/dynamic-component.mjs";
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs";
 import ListItemViewModel from "./list-item-viewmodel.mjs"
 import ListItem from "./list-item.mjs";
@@ -18,6 +21,14 @@ import ListSeparator from "./list-separator.mjs";
  * may be arbitrary. 
  * 
  * @extends ViewModel
+ * 
+ * @virtual Inheritors _should_ override:
+ * * `get contextMenuOptions`
+ * * `_title`
+ * * `_items`
+ * * `_separators`
+ * * `_itemContextMenuOptions`
+ * * `_mapDocument()`
  */
 export default class ListViewModel extends ViewModel {
   /** @override */
@@ -105,7 +116,7 @@ export default class ListViewModel extends ViewModel {
    */
   _itemContextMenuOptions;
   get itemContextMenuOptions() { return this._itemContextMenuOptions; }
-  
+
 
   /**
    * @type {Array<DropDownOption>}
@@ -113,28 +124,28 @@ export default class ListViewModel extends ViewModel {
    */
   #contextMenuOptions;
   get contextMenuOptions() { return this.#contextMenuOptions; }
-  
+
   /**
    * @type {ListItemExpansionMode}
    * @protected
    */
   _itemExpansionMode;
   get itemExpansionMode() { return this._itemExpansionMode; }
-  
+
   /**
    * @type {Boolean}
    * @protected
    */
   _itemsInitiallyExpanded;
   get itemsInitiallyExpanded() { return this._itemsInitiallyExpanded; }
-  
+
   /**
    * @type {Boolean}
    * @protected
    */
   _enableFilter;
   get enableFilter() { return this._enableFilter; }
-  
+
   /**
    * @type {String}
    * @protected
@@ -261,7 +272,7 @@ export default class ListViewModel extends ViewModel {
    */
   setItemExpanded(idOrIndex, state) {
     if (this.itemExpansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name) return;
-    
+
     const vm = this.getListItemViewModel(idOrIndex);
     vm.isExpanded = state;
   }
@@ -275,6 +286,57 @@ export default class ListViewModel extends ViewModel {
 
     const vm = this.getListItemViewModel(idOrIndex);
     vm.isExpanded = !vm.isExpanded;
+  }
+
+  /**
+   * Maps the given `document` to a `ListItem` instance. 
+   * @param {Object} args
+   * @param {Document} args.document The document instance to map to a `ListItem` instance. 
+   * @param {ActorSheet | ItemSheet} args.sheet A currently opened sheet instance. 
+   * @param {BaseItemHeaderViewModel} args.headerViewModelClass The header view model class. 
+   * @param {BaseItemContentViewModel} args.contentViewModelClass The content view model class. 
+   * @param {String | undefined} args.headerTemplateOverride The header template to use. 
+   * * default `BaseItemHeaderViewModel.TEMPLATE`
+   * @param {String | undefined} args.contentTemplateOverride The content template to use. 
+   * * default `BaseItemContentViewModel.TEMPLATE`
+   * @returns {ListItem}
+   * 
+   * @protected
+   * @virtual
+   */
+  _mapDocument(args = {}) {
+    return new ListItem({
+      id: args.document.id,
+      document: args.document,
+      openSheet: async () => {
+        if (ValidationUtil.isFunction(args.document.openSheet)) {
+          return await args.document.openSheet(true);
+        } else {
+          game.strive.logger.warning("openSheet undefined");
+        }
+      },
+      header: new DynamicComponent({
+        template: (args.headerTemplateOverride ?? BaseItemHeaderViewModel.TEMPLATE),
+        viewModelFactory: (parent) => new args.headerViewModelClass({
+          id: "header",
+          parent: parent,
+          document: args.document,
+          sheet: args.sheet,
+          onNameClick: () => {
+            this.toggleItemExpanded(args.document.id);
+          },
+        }),
+      }),
+      content: new DynamicComponent({
+        template: (args.contentTemplateOverride ?? BaseItemContentViewModel.TEMPLATE),
+        viewModelFactory: (parent) => new args.contentViewModelClass({
+          id: "content",
+          parent: parent,
+          document: args.document,
+          sheet: args.sheet,
+        }),
+      }),
+    });
   }
 
   /**

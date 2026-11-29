@@ -1,5 +1,7 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { INJURY_STATES, InjuryState } from "../../domain/const/injury-states.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
@@ -65,7 +67,13 @@ export default class InjuryDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/injury-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.injury.injury"); }
+
+  /** @override */
   get clazz() { return InjuryDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.injury; }
 
   /**
    * @type {InjuryState}

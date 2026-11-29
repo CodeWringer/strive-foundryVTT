@@ -10,6 +10,10 @@ import Document from "./document.mjs";
  * @abstract Inheritors MUST implement: 
  * * `get clazz`
  * 
+ * Inheritors _should_ override:
+ * * `get defaultImg`
+ * * `get defaultName`
+ * 
  * @property {String} img
  * @property {String} name
  * @property {String} description
@@ -117,6 +121,7 @@ export default class AuthenticDocument extends Document {
     this._img = new DataFieldBridge({
       document: this.#document,
       dataPath: "img",
+      default: this.defaultImg,
       onChange: (newValue, oldValue) => {
         this._onChangeCallbacks.invoke("img", newValue, oldValue);
       },
@@ -124,7 +129,7 @@ export default class AuthenticDocument extends Document {
     this._name = new DataFieldBridge({
       document: this.#document,
       dataPath: "name",
-      default: "Unknown",
+      default: this.defaultName,
       onChange: (newValue, oldValue) => {
         this._onChangeCallbacks.invoke("name", newValue, oldValue);
       },

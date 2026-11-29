@@ -1,4 +1,4 @@
-import Complication from "../../../../business/model/domain/complication/complication.mjs";
+import ComplicationDocument from "../../../../business/model/document/item/complication-document.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { SlideDisplaceAnim } from "../../../animation/slide-displace-anim.mjs";
 import { TEMPLATES } from "../../templates.mjs";

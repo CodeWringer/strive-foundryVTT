@@ -229,6 +229,7 @@
       },
       "name": {
         "documentName": "Document Name",
+        "documentDefault": "New Document",
         "edit": "Edit Name",
         "editOf": "Edit Name of %s"
       },
@@ -323,16 +324,6 @@
           "favored": "Favored",
           "penalized": "Penalized"
         }
-      },
-      "complication": {
-        "add": "Add Complication",
-        "complication": "Complication",
-        "complications": "Complications",
-        "defaultName": "New Complication",
-        "delete": "Delete Complication",
-        "name": "Complication Name",
-        "sortAsc": "Sort A-Z ('Alt' inverts)",
-        "sortDesc": "Sort Z-A"
       },
       "gradedEffect": {
         "gradedEffect": "Graded Effect",
@@ -468,6 +459,16 @@
         "roll": "Roll a Test of this Expertise",
         "search": "Filter Expertises by name",
         "name": "Expertise Name"
+      },
+      "complication": {
+        "add": "Add Complication",
+        "complication": "Complication",
+        "complications": "Complications",
+        "defaultName": "New Complication",
+        "delete": "Delete Complication",
+        "name": "Complication Name",
+        "sortAsc": "Sort A-Z ('Alt' inverts)",
+        "sortDesc": "Sort Z-A"
       },
       "trait": {
         "trait": "Trait"

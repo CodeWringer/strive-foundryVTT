@@ -1,4 +1,6 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
@@ -61,7 +63,13 @@ export default class IllnessDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/illness-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.illness.illness"); }
+
+  /** @override */
   get clazz() { return IllnessDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.illness; }
 
   get treatment() {
     const thiz = this;

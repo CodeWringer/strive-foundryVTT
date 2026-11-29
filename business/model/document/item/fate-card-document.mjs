@@ -1,3 +1,5 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
 
@@ -51,7 +53,13 @@ export default class FateCardDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/fate-card-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.fateCard.fateCard"); }
+  
+  /** @override */
   get clazz() { return FateCardDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.fate_card; }
 
   /**
    * @type {Object}

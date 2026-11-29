@@ -1,5 +1,7 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { Attribute, ATTRIBUTES } from "../../domain/const/attributes.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import { TARGETING_TYPES } from "../../domain/const/targeting-types.mjs";
 import GradedEffect from "../../domain/graded-effect.mjs";
 import Reference from "../../domain/reference.mjs";
@@ -107,7 +109,13 @@ export default class SkillDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/skill-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.skill.skill"); }
+
+  /** @override */
   get clazz() { return SkillDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.skill; }
 
   /**
    * @type {Array<Attribute>}

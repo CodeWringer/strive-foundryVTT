@@ -69,6 +69,10 @@ import MomentumActionItemSheet from "./item/momentum-action/momentum-action-item
 import MomentumActionItemSheetViewModel from "./item/momentum-action/momentum-action-item-sheet-viewmodel.mjs";
 import MomentumActionContentViewModel from "./item/momentum-action/momentum-action-content-viewmodel.mjs";
 import MomentumActionHeaderViewModel from "./item/momentum-action/momentum-action-header-viewmodel.mjs";
+import ComplicationItemSheetViewModel from "./item/complication/complication-item-sheet-viewmodel.mjs";
+import ComplicationContentViewModel from "./item/complication/complication-content-viewmodel.mjs";
+import ComplicationHeaderViewModel from "./item/complication/complication-header-viewmodel.mjs";
+import ComplicationItemSheet from "./item/complication/complication-item-sheet.mjs";
 
 /**
  * Wraps the `presentation.application` module, which contains all dedicated windows, 
@@ -155,6 +159,11 @@ export const application = {
       MomentumActionContentViewModel: MomentumActionContentViewModel,
       MomentumActionHeaderViewModel: MomentumActionHeaderViewModel,
     },
+    complication: {
+      ComplicationItemSheetViewModel: ComplicationItemSheetViewModel,
+      ComplicationContentViewModel: ComplicationContentViewModel,
+      ComplicationHeaderViewModel: ComplicationHeaderViewModel,
+    },
     trait: {
       TraitItemSheetViewModel: TraitItemSheetViewModel,
       TraitHeaderViewModel: TraitHeaderViewModel,
@@ -174,6 +183,7 @@ export const application = {
     RecipeItemSheet: RecipeItemSheet,
     SkillItemSheet: SkillItemSheet,
     ExpertiseItemSheet: ExpertiseItemSheet,
+    ComplicationItemSheet: ComplicationItemSheet,
     MomentumActionItemSheet: MomentumActionItemSheet,
     TraitItemSheet: TraitItemSheet,
   },

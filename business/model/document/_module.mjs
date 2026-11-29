@@ -22,6 +22,8 @@ import CharacterActorDocument from "./actor/character-actor-document.mjs";
 import { documentUpdater } from "./document-updater/_module.mjs";
 import { dataBridge } from "./data-bridge/_module.mjs";
 import MomentumActionDocument from "./item/momentum-action-document.mjs";
+import ExpertiseDocument from "./item/expertise-document.mjs";
+import ComplicationDocument from "./item/complication-document.mjs";
 
 /**
  * Wraps the `business.model.document` module, which contains all the transient 
@@ -60,6 +62,8 @@ export const document = {
     SkillDocument: SkillDocument,
     TraitDocument: TraitDocument,
     MomentumActionDocument: MomentumActionDocument,
+    ExpertiseDocument: ExpertiseDocument,
+    ComplicationDocument: ComplicationDocument,
   },
   init() {
     common.util.constants.enrichConstant(DOCUMENT_COLLECTION_SOURCES);
