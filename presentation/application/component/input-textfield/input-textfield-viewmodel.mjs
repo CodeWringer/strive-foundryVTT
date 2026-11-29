@@ -3,7 +3,7 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 import { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
-import ButtonViewModel from "../button/button-viewmodel.mjs";
+import TextButtonViewModel from "../text-button/text-button-viewmodel.mjs";
 
 /**
  * Represents a text input. The user can enter an arbitrary text, but only in a single line. 
@@ -19,7 +19,7 @@ export default class InputTextFieldViewModel extends InputViewModel {
 
   /** @override */
   get clazz() { return InputTextFieldViewModel; }
-  
+
   /**
    * Registers the Handlebars partial for this component. 
    * 
@@ -50,19 +50,23 @@ export default class InputTextFieldViewModel extends InputViewModel {
 
     this.inputElement.val(newValue);
 
-    if (this.enableClearButton && ValidationUtil.isBlankOrUndefined(newValue)) {
-      this.vmClear.visible = false;
-    }
+    this.#evaluateClearButtonVisibility(newValue);
   }
 
+  /**
+   * If `true`, enables the clear button. 
+   * @type {Boolean}
+  */
   get enableClearButton() { return this._enableClearButton ?? false; }
+  /**
+    * Sets whether the clear button is enabled. 
+    * @param {Boolean} value 
+    */
   set enableClearButton(value) {
     this._enableClearButton = value;
 
     const val = this.inputElement.val();
-    if (value && !ValidationUtil.isBlankOrUndefined(val)) {
-      this.vmClear.visible = true;
-    }
+    this.#evaluateClearButtonVisibility(val);
   }
 
   /**
@@ -117,7 +121,7 @@ export default class InputTextFieldViewModel extends InputViewModel {
     this.icon = args.icon;
     this._enableClearButton = args.enableClearButton ?? false;
 
-    this.vmClear = new ButtonViewModel({
+    this.vmClear = new TextButtonViewModel({
       id: "vmClear",
       parent: this,
       content: '<i class="fas fa-times"></i>',
@@ -133,11 +137,7 @@ export default class InputTextFieldViewModel extends InputViewModel {
       // Ensure clear button visibility.
       if (this.enableClearButton) {
         const val = this.inputElement.val();
-        if (!ValidationUtil.isBlankOrUndefined(val)) {
-          this.vmClear.visible = true;
-        } else {
-          this.vmClear.visible = false;
-        }
+        this.#evaluateClearButtonVisibility(val);
       }
     });
   }
@@ -150,16 +150,24 @@ export default class InputTextFieldViewModel extends InputViewModel {
     this.inputElement.attr("value", this.value);
 
     // Ensure initial clear button visibility. 
-    if (this.enableClearButton && !ValidationUtil.isBlankOrUndefined(this.value)) {
-      this.vmClear.visible = true;
-    } else {
-      this.vmClear.visible = false;
-    }
+    this.#evaluateClearButtonVisibility(this.value);
 
     this.element.on("click", () => {
       if (this.isEditable) {
         this.element.find("input").focus();
       }
     });
+  }
+
+  /**
+   * @param {String | undefined} value 
+   * @private
+   */
+  #evaluateClearButtonVisibility(value) {
+    if (this.enableClearButton && ValidationUtil.isDefined(value) && value.length > 0) {
+      this.vmClear.visible = true;
+    } else {
+      this.vmClear.visible = false;
+    }
   }
 }
