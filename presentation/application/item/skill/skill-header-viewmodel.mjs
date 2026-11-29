@@ -27,6 +27,10 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
   get visibilityRules() {
     return super.visibilityRules.concat([
       new VisibilityRule({
+        selector: ".level",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+      new VisibilityRule({
         selector: ".advancement",
         shouldBeHidden: () => !this.isEmbeddedOnPC,
       }),

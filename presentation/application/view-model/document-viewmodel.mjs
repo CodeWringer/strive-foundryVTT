@@ -1,6 +1,5 @@
 import Document from "../../../business/model/document/document.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
-import VisibilityRule from "../../model/visibility-rule.mjs";
 import ViewModel from "./view-model.mjs";
 
 /**
@@ -35,16 +34,6 @@ export default class DocumentViewModel extends ViewModel {
    */
   get showSecrets() { return this.isOwner; }
   set showSecrets(_) { throw new Error("Cannot set showSecrets of DocumentViewModel"); }
-
-  /** @override */
-  get visibilityRules() {
-    return super.visibilityRules.concat([
-      new VisibilityRule({
-        selector: ".context-embedded",
-        shouldBeHidden: () => !this.isEmbedded,
-      }),
-    ]);
-  }
 
   /**
    * @type {Document}
