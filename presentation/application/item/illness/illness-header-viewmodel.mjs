@@ -3,6 +3,7 @@ import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import InputSplitNumberSpinnerViewModel from "../../component/input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
 import BaseItemHeaderViewModel from "../base/base-item-header-viewmodel.mjs";
+import VisibilityRule from "../../../model/visibility-rule.mjs";
 
 export default class IllnessHeaderViewModel extends BaseItemHeaderViewModel {
   /** @override */
@@ -10,6 +11,16 @@ export default class IllnessHeaderViewModel extends BaseItemHeaderViewModel {
 
   /** @override */
   get clazz() { return IllnessHeaderViewModel; }
+
+  /** @override */
+  get visibilityRules() {
+    return super.visibilityRules.concat([
+      new VisibilityRule({
+        selector: "> .progress",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+    ]);
+  }
 
   /**
    * @param {Object} args
@@ -31,6 +42,7 @@ export default class IllnessHeaderViewModel extends BaseItemHeaderViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.healProgress"),
+        element: "> .progress",
       }),
       current: {
         value: this.document.healProgress.current,
@@ -44,7 +56,7 @@ export default class IllnessHeaderViewModel extends BaseItemHeaderViewModel {
       onChange: (newValue) => {
         this.document.healProgress.current = newValue.current;
         this.document.healProgress.required = newValue.maximum;
-        
+
         this.#updateProgressMaximumReadMode();
       },
     });

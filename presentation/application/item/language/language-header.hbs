@@ -1,9 +1,11 @@
 {{!-- context:
 viewModel: LanguageItemSheetViewModel
 --}}
-<div class="context-embedded flex flex-row flex-middle">
+<div class="grade flex flex-row flex-middle">
   <span class="v-divider"></span>
   {{> inputDropDown viewModel=viewModel.vmGrade cssClass="lg" }}
+</div>
+<div class="read-and-write flex flex-row flex-middle">
   <span class="v-divider"></span>
   {{> inputDropDown viewModel=viewModel.vmReadAndWrite cssClass="lg" }}
 </div>

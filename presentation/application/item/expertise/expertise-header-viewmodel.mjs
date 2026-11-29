@@ -26,7 +26,7 @@ export default class ExpertiseHeaderViewModel extends BaseItemHeaderViewModel {
    * @type {Boolean}
    * @readonly
    */
-  get hasApCost() { return this.document.actionPoints.current > 0 && this.document.actionPoints.enabled; }
+  get hasApCost() { return this.document.actionPoints.current > 0; }
 
   /** @override */
   get visibilityRules() {
@@ -59,7 +59,7 @@ export default class ExpertiseHeaderViewModel extends BaseItemHeaderViewModel {
       parent: this,
       value: this.document.requiredLevel,
       diceCount: diceCount.total,
-      levelToolTip: new ViewModelToolTipDefinition({
+      toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.level"),
       }),
       rollButtonToolTip: new ViewModelToolTipDefinition({
@@ -89,6 +89,15 @@ export default class ExpertiseHeaderViewModel extends BaseItemHeaderViewModel {
           secondaryImage: this.document.img,
         });
       },
+    });
+
+    this.vmApCost = new ViewModel({
+      id: "ap-cost",
+      parent: this,
+      toolTip: new ViewModelToolTipDefinition({
+        localized: StringUtil.getLoca("system.item.expertise.actionPoints"),
+        element: "> .ap-cost",
+      }),
     });
   }
 

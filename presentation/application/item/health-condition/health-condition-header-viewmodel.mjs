@@ -32,6 +32,7 @@ export default class HealthConditionHeaderViewModel extends BaseItemHeaderViewMo
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.healthCondition.quantity"),
+        element: "> .quantity",
       }),
       current: {
         value: this.document.current,

@@ -49,6 +49,7 @@ export default class AssetContentViewModel extends BaseItemContentViewModel {
       value: this.document.bulk,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.asset.bulk"),
+        element: "> > > .bulk",
       }),
       onChange: (newValue) => {
         this.document.bulk = newValue;
@@ -61,6 +62,7 @@ export default class AssetContentViewModel extends BaseItemContentViewModel {
       value: this.document.quality,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.asset.quality"),
+        element: "> > > .quality",
       }),
       onChange: (newValue) => {
         this.document.quality = newValue;

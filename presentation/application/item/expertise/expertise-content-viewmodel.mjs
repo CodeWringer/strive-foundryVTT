@@ -92,6 +92,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.actionPoints.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.actionPoints"),
+        element: "> div > div > .action-points",
       }),
       onChange: (newValue) => {
         this.document.actionPoints.current = newValue;
@@ -103,6 +104,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.distance.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.distance"),
+        element: "> div > div > .distance",
       }),
       onChange: (newValue) => {
         this.document.distance.current = newValue;
@@ -125,6 +127,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
           StringUtil.getLoca("system.domain.targetingType.targetingTypeOf"),
           currentTargetingType.localizedValue,
         ),
+        element: "> div > div > .targeting-type",
       }),
       onChange: (newValue) => {
         this.document.targetingType.current = TARGETING_TYPES[newValue.value];
@@ -137,6 +140,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.obstacle.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.obstacle"),
+        element: "> div > div > .obstacle > .obstacle",
       }),
       onChange: (newValue) => {
         this.document.obstacle.current = newValue;
@@ -148,6 +152,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.opposedBy.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.opposedBy"),
+        element: "> div > div > .obstacle > .opposed-by",
       }),
       onChange: (newValue) => {
         this.document.opposedBy.current = newValue;

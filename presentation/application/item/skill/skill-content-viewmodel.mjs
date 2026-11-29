@@ -104,6 +104,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.actionPoints.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.actionPoints"),
+        element: "> div > div > .action-points",
       }),
       onChange: (newValue) => {
         this.document.actionPoints.current = newValue;
@@ -115,6 +116,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.distance.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.distance"),
+        element: "> div > div > .distance",
       }),
       onChange: (newValue) => {
         this.document.distance.current = newValue;
@@ -137,6 +139,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
           StringUtil.getLoca("system.domain.targetingType.targetingTypeOf"),
           currentTargetingType.localizedValue,
         ),
+        element: "> div > div > .targeting-type",
       }),
       onChange: (newValue) => {
         this.document.targetingType.current = TARGETING_TYPES[newValue.value];
@@ -149,6 +152,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.obstacle.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.obstacle"),
+        element: "> div > div > .obstacle > .obstacle",
       }),
       onChange: (newValue) => {
         this.document.obstacle.current = newValue;
@@ -160,6 +164,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.opposedBy.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.opposedBy"),
+        element: "> div > div > .obstacle > .opposed-by",
       }),
       onChange: (newValue) => {
         this.document.opposedBy.current = newValue;

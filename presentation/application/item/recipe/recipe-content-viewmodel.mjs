@@ -59,6 +59,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.quality"),
+        element: "> div > div > .quality",
       }),
       value: this.document.quality,
       onChange: (newValue) => {
@@ -71,6 +72,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.progress.required"),
+        element: "> div > div > .required-progress",
       }),
       value: this.document.requiredProgress,
       onChange: (newValue) => {
@@ -82,6 +84,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.workRate"),
+        element: "> div > div > .work-rate",
       }),
       min: 0,
       value: this.document.workRate.value,
@@ -94,6 +97,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.recipe.product"),
+        element: "> div > .product",
       }),
       value: this.document.product,
       onChange: (newValue) => {
@@ -105,6 +109,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.skill"),
+        element: "> div > .project-skill",
       }),
       value: this.document.projectSkill,
       onChange: (newValue) => {

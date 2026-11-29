@@ -1,6 +1,7 @@
 import { LANGUAGE_GRADES } from "../../../../business/model/domain/const/language-grades.mjs";
 import { LANGUAGE_READ_WRITE } from "../../../../business/model/domain/const/language-read-write-states.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import VisibilityRule from "../../../model/visibility-rule.mjs";
 import { ChoicesUtil } from "../../../util/choices-utility.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs";
@@ -13,6 +14,20 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
 
   /** @override */
   get clazz() { return LanguageHeaderViewModel; }
+
+  /** @override */
+  get visibilityRules() {
+    return super.visibilityRules.concat([
+      new VisibilityRule({
+        selector: "> .grade",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+      new VisibilityRule({
+        selector: "> .read-and-write",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+    ]);
+  }
 
   /**
    * @param {Object} args
@@ -37,6 +52,7 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
       options: gradeOptions,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.language.grade.grade"),
+        element: "> .grade",
       }),
       onChange: (newValue) => {
         this.document.grade = LANGUAGE_GRADES[newValue.value];
@@ -53,6 +69,7 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
           StringUtil.getLoca("system.item.language.readAndWrite.readAndWriteWithCurrent"),
           currentReadAndWriteOption.localizedValue,
         ),
+        element: "> .read-and-write",
       }),
       value: currentReadAndWriteOption,
       options: readAndWriteOptions,

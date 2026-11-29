@@ -15,7 +15,7 @@ viewModel: SkillHeaderViewModel
 </div>
 <span class="v-divider"></span>
 {{!-- Base Attributes --}}
-<div id="{{viewModel.vmBaseAttributes.id}}" class="flex flex-column flex-center auto-margin-v-md">
+<div id="{{viewModel.vmBaseAttributes.id}}" class="base-attributes flex flex-column flex-center auto-margin-v-md">
   {{#each viewModel.baseAttributeVms as |vm|}}
   {{> inputDropDown viewModel=vm cssClass="attribute" }}
   {{/each}}

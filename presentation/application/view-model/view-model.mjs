@@ -273,7 +273,9 @@ export default class ViewModel {
         content: this._toolTipDefinition.localized,
         style: this._toolTipDefinition.style,
       });
-      this._toolTip.activateListeners(this._element);
+
+      this.#activateToolTipListeners();
+
       if (toolTipVisible) {
         this._toolTip.show();
       }
@@ -448,7 +450,7 @@ export default class ViewModel {
     }
 
     if (ValidationUtil.isDefined(this._toolTip)) {
-      this._toolTip.activateListeners(this._element);
+      this.#activateToolTipListeners();
     }
 
     for (const child of this.children) {
@@ -578,15 +580,37 @@ export default class ViewModel {
       return this.#isParentOf(viewModel.parent);
     }
   }
+
+  /**
+   * @private
+   */
+  #activateToolTipListeners() {
+    let element = this._element;
+    if (ValidationUtil.isDefined(this._toolTipDefinition.element)) {
+      if (ValidationUtil.isString(this._toolTipDefinition.element)) {
+        if (ValidationUtil.isDefined(this.parent)) {
+          // TODO this is a hack. Ideally, the CSS selector evaluation context would also be defined by the user, instead of always being inferred as the current parent's context. 
+          element = this.parent.element.find(this._toolTipDefinition.element);
+        } else {
+          element = this.element.find(this._toolTipDefinition.element);
+        }
+      } else {
+        element = $(this._toolTipDefinition.element);
+      }
+    }
+    this._toolTip.activateListeners(element);
+  }
 }
 
 /**
- * @param {String} localized A localized text to 
+ * @property {String} localized A localized text to 
  * display as a tool tip. 
- * @param {String | undefined} additionalLocalized Additional localized text to 
+ * @property {String | undefined} additionalLocalized Additional localized text to 
  * display in the tool tip, if the user presses the modifier key (such as 'Alt'). 
- * @param {String | undefined} style A style override to attach to the tool tip's DOM element. 
+ * @property {String | undefined} style A style override to attach to the tool tip's DOM element. 
  * E. g. `text-align: center`
+ * @property {JQuery | HTMLElement | undefined} element Overrides which element the tool tip 
+ * will be anchored to. 
  */
 export class ViewModelToolTipDefinition {
   /**
@@ -597,6 +621,8 @@ export class ViewModelToolTipDefinition {
    * display in the tool tip, if the user presses the modifier key (such as 'Alt'). 
    * @param {String | undefined} args.style A style override to attach to the tool tip's DOM element. 
    * E. g. `text-align: center`
+   * @param {String | JQuery | HTMLElement | undefined} args.element Overrides which element the tool tip 
+   * will be anchored to. Can be a CSS selector string to find it. E.g. `"> .quantity"`
    */
   constructor(args = {}) {
     ValidationUtil.validateOrThrow(args, ["localized"]);
@@ -604,5 +630,6 @@ export class ViewModelToolTipDefinition {
     this.localized = args.localized;
     this.additionalLocalized = args.additionalLocalized;
     this.style = args.style;
+    this.element = args.element;
   }
 }

@@ -32,6 +32,7 @@ export default class AssetHeaderViewModel extends BaseItemHeaderViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.asset.quantity"),
+        element: "> .quantity",
       }),
       current: {
         value: this.document.quantity.current,

@@ -23,18 +23,6 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
   /** @override */
   get clazz() { return SkillHeaderViewModel; }
 
-  /**
-   * @type {Number}
-   * @readonly
-   */
-  get apCost() { return this.document.actionPoints.current ?? 0; }
-
-  /**
-   * @type {Boolean}
-   * @readonly
-   */
-  get hasApCost() { return this.document.actionPoints.current > 0 && this.document.actionPoints.enabled; }
-
   /** @override */
   get visibilityRules() {
     return super.visibilityRules.concat([
@@ -69,7 +57,7 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
       parent: this,
       value: this.document.level,
       diceCount: diceCount.total,
-      levelToolTip: new ViewModelToolTipDefinition({
+      toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.level"),
       }),
       rollButtonToolTip: new ViewModelToolTipDefinition({
@@ -106,6 +94,7 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.advancement"),
+        element: "> .advancement",
       }),
       current: {
         value: this.document.advancement.progress,
@@ -126,6 +115,7 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.baseAttribute.baseAttributes"),
+        element: "> .base-attributes",
       }),
     });
     const attributeOptions = this.#getAttributeChoices();

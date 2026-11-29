@@ -10,7 +10,6 @@ viewModel: IllnessContentViewModel
     <div class="treatment-obstacle flex flex-row flex-middle">
       <i class="ico ico-obstacle xl"></i>
       {{> inputTextField viewModel=viewModel.vmTreatmentObstacle cssClass="" }}
-      <span class="v-divider"></span>
     </div>
     {{!-- Treatment Skill --}}
     <div class="treatment-skill flex flex-row flex-middle">
@@ -20,10 +19,11 @@ viewModel: IllnessContentViewModel
     </div>
     {{!-- Treatment Supplies --}}
     <div class="treatment-supplies flex flex-row flex-middle">
-      <i class="ico ico-treatment-supplies xl"></i>
-      {{> inputNumberSpinner viewModel=viewModel.vmTreatmentSuppliesAmount cssClass="" }}
+      <div class="amount flex flex-row flex-middle">
+        <i class="ico ico-treatment-supplies xl"></i>
+        {{> inputNumberSpinner viewModel=viewModel.vmTreatmentSuppliesAmount cssClass="" }}
+      </div>
       {{> inputReference viewModel=viewModel.vmTreatmentSuppliesAsset cssClass="flex-grow" }}
-      <span class="v-divider"></span>
     </div>
   </div>
 </div>

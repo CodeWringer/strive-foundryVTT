@@ -24,11 +24,11 @@ viewModel: ExpertiseContentViewModel
     </div>
     {{!-- Obstacle --}}
     <div class="obstacle flex flex-row flex-middle auto-margin-h-md grid-span-6">
-      <div class="flex flex-row flex-middle">
+      <div class="obstacle flex flex-row flex-middle">
         <i class="ico ico-obstacle xl"></i>
         {{> inputTextField viewModel=viewModel.vmObstacle cssClass="" }}
       </div>
-      <div class="flex flex-row flex-middle flex-grow">
+      <div class="opposed-by flex flex-row flex-middle flex-grow">
         <i class="ico ico-arrow-right lg"></i>
         {{> inputReference viewModel=viewModel.vmOpposedBy cssClass="flex-grow" }}
       </div>

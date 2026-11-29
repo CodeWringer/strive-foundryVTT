@@ -47,6 +47,7 @@ export default class InjuryContentViewModel extends BaseItemContentViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.injury.treatment.obstacle"),
+        element: "> div > div > .treatment-obstacle",
       }),
       value: this.document.treatment.obstacle,
       onChange: (newValue) => {
@@ -59,6 +60,7 @@ export default class InjuryContentViewModel extends BaseItemContentViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.injury.treatment.skill"),
+        element: "> div > div > .treatment-skill",
       }),
       acceptedTypes: [ITEM_TYPES.skill],
       value: this.document.treatment.skill,
@@ -72,6 +74,7 @@ export default class InjuryContentViewModel extends BaseItemContentViewModel {
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.injury.treatment.supplies.amount"),
+        element: "> div > div > .treatment-supplies > .amount",
       }),
       value: this.document.treatment.requiredSupplies.amount,
       min: 0,
