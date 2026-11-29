@@ -5,7 +5,7 @@ viewModel: ExpertiseHeaderViewModel
   <span class="v-divider"></span>
   {{> abilityLevel viewModel=viewModel.vmLevel cssClass="lg" }}
 </div>
-<div class="ap-cost flex flex-row flex-middle auto-margin-h-md">
+<div id="{{viewModel.vmApCost.id}}" class="ap-cost flex flex-row flex-middle auto-margin-h-md">
   <span class="v-divider"></span>
   <div class="flex flex-column flex-wrap" style="max-height: 5rem;">
     {{#times viewModel.apCost }}

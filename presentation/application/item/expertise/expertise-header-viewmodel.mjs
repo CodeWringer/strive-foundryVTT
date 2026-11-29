@@ -92,11 +92,10 @@ export default class ExpertiseHeaderViewModel extends BaseItemHeaderViewModel {
     });
 
     this.vmApCost = new ViewModel({
-      id: "ap-cost",
+      id: "vmApCost",
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.actionPoints"),
-        element: "> .ap-cost",
       }),
     });
   }
