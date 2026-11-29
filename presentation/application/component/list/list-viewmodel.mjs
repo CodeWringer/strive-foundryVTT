@@ -12,6 +12,7 @@ import ButtonDropDownViewModel from "../button-dropdown/button-dropdown-viewmode
 import { DropDownOption } from "../button-dropdown/dropdown-option.mjs";
 import DynamicComponent from "../dynamic-component/dynamic-component.mjs";
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs";
+import { LIST_HEADER_TYPES, ListHeaderType } from "./list-header-types.mjs";
 import ListItemViewModel from "./list-item-viewmodel.mjs"
 import ListItem from "./list-item.mjs";
 import ListSeparator from "./list-separator.mjs";
@@ -160,6 +161,12 @@ export default class ListViewModel extends ViewModel {
   #listItemViewModels = [];
 
   /**
+   * @type {Boolean}
+   * @readonly
+   */
+  get isH1() { return this._headerType.name === LIST_HEADER_TYPES.h1.name; }
+
+  /**
    * @param {Object} args The arguments object. 
    * @param {String | undefined} args.id Unique ID of this view model instance. 
    * 
@@ -192,6 +199,8 @@ export default class ListViewModel extends ViewModel {
    * * default `false`
    * @param {Boolean | undefined} args.enableFilter
    * * default `true`
+   * @param {ListHeaderType | undefined} args.headerType
+   * * default `LIST_HEADER_TYPES.h1`
    */
   constructor(args = {}) {
     super(args);
@@ -202,6 +211,7 @@ export default class ListViewModel extends ViewModel {
     this._itemExpansionMode = args.itemExpansionMode ?? LIST_ITEM_EXPANSION_MODES.window;
     this._itemsInitiallyExpanded = args.itemsInitiallyExpanded ?? false;
     this._enableFilter = args.enableFilter ?? true;
+    this._headerType = args.headerType ?? LIST_HEADER_TYPES.h1;
     this._items = args.items ?? [];
     this.toSearchableTerm = args.toSearchableTerm ?? ((listItem) => listItem.document.name);
 
@@ -229,16 +239,30 @@ export default class ListViewModel extends ViewModel {
         this.#filter(false);
       },
       onFocus: () => {
-        this.element.find(".list-header-start").stop(true, false);
-        this.element.find(".list-header-start").animate({
-          width: "0%",
-        }, 300);
+        if (this.isH1) {
+          this.element.find(".list-header-start").stop(true, false);
+          this.element.find(".list-header-start").animate({
+            width: "0%",
+          }, 300);
+        } else {
+          this.element.find(".list-header-center").stop(true, false);
+          this.element.find(".list-header-center").animate({
+            width: "50%",
+          }, 300);
+        }
       },
       onFocusLost: () => {
-        this.element.find(".list-header-start").stop(true, false);
-        this.element.find(".list-header-start").animate({
-          width: "25%",
-        }, 300);
+        if (this.isH1) {
+          this.element.find(".list-header-start").stop(true, false);
+          this.element.find(".list-header-start").animate({
+            width: "25%",
+          }, 300);
+        } else {
+          this.element.find(".list-header-center").stop(true, false);
+          this.element.find(".list-header-center").animate({
+            width: "75%",
+          }, 300);
+        }
       },
     });
   }

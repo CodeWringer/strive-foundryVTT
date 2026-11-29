@@ -7,6 +7,7 @@ import ComplicationHeaderViewModel from "./complication-header-viewmodel.mjs";
 import ComplicationContentViewModel from "./complication-content-viewmodel.mjs";
 import ConfirmableModalDialog from "../../dialog/confirmable-modal-dialog/confirmable-modal-dialog.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 
 export default class ComplicationListViewModel extends ListViewModel {
   /** @override */
@@ -88,6 +89,7 @@ export default class ComplicationListViewModel extends ListViewModel {
     super({
       ...args,
       title: StringUtil.getLoca("system.item.complication.complications"),
+      headerType: LIST_HEADER_TYPES.h2,
     });
     ValidationUtil.validateOrThrow(args, ["document"]);
     

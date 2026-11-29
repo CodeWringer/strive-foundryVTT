@@ -47,7 +47,7 @@ export default class ArrayDataFieldBridge extends DataFieldBridge {
       default: args.default ?? [],
       fromDto: (dtos) => {
         let index = 0;
-        return dtos.map(dto => args.dataClass.fromDto(dto, {
+        return (dtos ?? []).map(dto => args.dataClass.fromDto(dto, {
           index: index++,
           ...(args.fromDtoArgs ?? {}),
         }));
