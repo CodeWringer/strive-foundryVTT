@@ -45,6 +45,13 @@ export default class ListItemViewModel extends ViewModel {
    */
   get hasContentViewModel() { return ValidationUtil.isDefined(this.vmContent); }
 
+  /** @override */
+  get isEditable() { return super.isEditable; }
+  set isEditable(value) {
+    super.isEditable = value;
+    this.#updateInteractibility();
+  }
+
   /**
    * @type {Boolean}
    * @private
@@ -156,7 +163,7 @@ export default class ListItemViewModel extends ViewModel {
   async activateListeners(html) {
     await super.activateListeners(html);
 
-    if (this.isExpanded
+    if ((this.isExpanded || this.isEditable)
       && (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name
         || this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name)
     ) {
@@ -164,10 +171,13 @@ export default class ListItemViewModel extends ViewModel {
       const contentElm = this.element.find("> .content");
       contentElm.removeClass("hidden");
     }
+
+    this.#updateInteractibility();
   }
 
   /**
    * @returns {Promise<void>}
+   * @async
    * @private
    */
   async #renderContentInline() {
@@ -179,6 +189,24 @@ export default class ListItemViewModel extends ViewModel {
       contentElm.empty();
       contentElm.append(html);
       await this.vmContent.activateListeners(contentElm);
+    }
+  }
+
+  /**
+   * @private
+   */
+  #updateInteractibility() {
+    if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.inline_locked.name && !this.isEditable) {
+      this.element.addClass("interactible");
+      this.element.click(async (event) => {
+        event.preventDefault(); // Prevents side-effects from event-bubbling. 
+        
+        if (this.element.hasClass("interactible")) {
+          this.isExpanded = !this.isExpanded;
+        }
+      });
+    } else {
+      this.element.removeClass("interactible");
     }
   }
 }

@@ -351,9 +351,6 @@ export default class ListViewModel extends ViewModel {
           parent: parent,
           document: args.document,
           sheet: args.sheet,
-          onNameClick: () => {
-            this.toggleItemExpanded(args.document.id);
-          },
         }),
       }),
       content: new DynamicComponent({

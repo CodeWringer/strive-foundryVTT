@@ -49,12 +49,9 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
    * 
    * @param {AuthenticDocument} args.document The represented transient document instance. 
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
-   * @param {Function | undefined} args.onNameClick Invoked when the name input is clicked. 
    */
   constructor(args = {}) {
     super(args);
-
-    this.onNameClick = args.onNameClick;
 
     this.vmImg = new InputImageViewModel({
       id: "vmImg",
@@ -79,7 +76,6 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
       onChange: (newValue) => {
         this.document.name = newValue;
       },
-      onClick: this.onNameClick,
     });
   }
 }
