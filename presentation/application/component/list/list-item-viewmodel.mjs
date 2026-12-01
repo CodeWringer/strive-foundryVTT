@@ -47,12 +47,14 @@ export default class ListItemViewModel extends ViewModel {
   /** @override */
   get isEditable() { return super.isEditable; }
   set isEditable(value) {
-    super.isEditable = value;
-    this.#updateInteractibility();
-    if (value && !this.isExpanded) {
-      this.isExpanded = !this.isExpanded;
-    } else if (!value) {
-      this.viewState.read();
+    if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.window.name) {
+      super.isEditable = value;
+      this.#updateInteractibility();
+      if (value && !this.isExpanded) {
+        this.isExpanded = !this.isExpanded;
+      } else if (!value) {
+        this.viewState.read();
+      }
     }
   }
 
@@ -102,8 +104,13 @@ export default class ListItemViewModel extends ViewModel {
       });
     } else if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.window.name) {
       if (value) {
-        this._sheet = this.item.openSheet();
-        // TOOD # 741 subscribe to sheet close -> #isExpanded = false
+        new Promise(async (resolve) => {
+          this._sheet = await this.item.openSheet();
+          this._sheet.onClose = () => {
+            this.#isExpanded = false;
+          };
+          resolve();
+        });
       } else if (ValidationUtil.isDefined(this._sheet)) {
         this._sheet.close();
         this._sheet = undefined;
