@@ -49,6 +49,11 @@ export default class ListItemViewModel extends ViewModel {
   set isEditable(value) {
     super.isEditable = value;
     this.#updateInteractibility();
+    if (value && !this.isExpanded) {
+      this.isExpanded = !this.isExpanded;
+    } else if (!value) {
+      this.viewState.read();
+    }
   }
 
   /**
@@ -65,9 +70,10 @@ export default class ListItemViewModel extends ViewModel {
    */
   set isExpanded(value) {
     if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name) return;
+    if (value === this.#isExpanded) return;
 
     this.#isExpanded = value;
-    this.viewState.write();
+
     if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name) {
       new Promise(async (resolve) => {
         if (!ValidationUtil.isDefined(this.vmContent)) {
@@ -97,6 +103,7 @@ export default class ListItemViewModel extends ViewModel {
     } else if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.window.name) {
       if (value) {
         this._sheet = this.item.openSheet();
+        // TOOD # 741 subscribe to sheet close -> #isExpanded = false
       } else if (ValidationUtil.isDefined(this._sheet)) {
         this._sheet.close();
         this._sheet = undefined;
@@ -105,6 +112,18 @@ export default class ListItemViewModel extends ViewModel {
       game.strive.logger.warning(`Unkown expansionMode '${this.expansionMode.name}'`);
     }
   }
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isInteractible = false;
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isRendered = false;
 
   /**
    * @param {Object} args The arguments object. 
@@ -143,7 +162,7 @@ export default class ListItemViewModel extends ViewModel {
     this.#isExpanded = args.isExpanded ?? false;
 
     this.viewState.register("isExpanded");
-    this.viewState.read();
+    this.viewState.write();
 
     this.vmContextMenu = new ButtonDropDownViewModel({
       id: "context-menu",
@@ -162,7 +181,9 @@ export default class ListItemViewModel extends ViewModel {
   async activateListeners(html) {
     await super.activateListeners(html);
 
-    if ((this.isExpanded || this.isEditable)
+    this.viewState.read();
+
+    if ((this.isExpanded)
       && (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name
         || this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name)
     ) {
@@ -171,6 +192,14 @@ export default class ListItemViewModel extends ViewModel {
       contentElm.removeClass("hidden");
     }
 
+    this.element.click(async (event) => {
+      event.preventDefault(); // Prevents side-effects from event-bubbling. 
+
+      if (this.#isInteractible) {
+        this.isExpanded = !this.isExpanded;
+        this.viewState.write();
+      }
+    });
     this.#updateInteractibility();
   }
 
@@ -180,13 +209,14 @@ export default class ListItemViewModel extends ViewModel {
    * @private
    */
   async #renderContentInline() {
-    if (ValidationUtil.isDefined(this.item.content) && ValidationUtil.isDefined(this.item.content.viewModelFactory)) {
+    if (!this.#isRendered && ValidationUtil.isDefined(this.item.content) && ValidationUtil.isDefined(this.item.content.viewModelFactory)) {
       const renderResult = await this.item.content.render(this);
       this.vmContent = renderResult.viewModel;
       const html = renderResult.rendered;
       const contentElm = this.element.find("> .content");
       contentElm.empty();
       contentElm.append(html);
+      this.#isRendered = true;
       await this.vmContent.activateListeners(contentElm);
     }
   }
@@ -196,15 +226,10 @@ export default class ListItemViewModel extends ViewModel {
    */
   #updateInteractibility() {
     if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.inline_locked.name && !this.isEditable) {
+      this.#isInteractible = true;
       this.element.addClass("interactible");
-      this.element.click(async (event) => {
-        event.preventDefault(); // Prevents side-effects from event-bubbling. 
-        
-        if (this.element.hasClass("interactible")) {
-          this.isExpanded = !this.isExpanded;
-        }
-      });
     } else {
+      this.#isInteractible = false;
       this.element.removeClass("interactible");
     }
   }

@@ -83,7 +83,7 @@ export default class ViewState {
    * registered and the view state written out, beforehand. 
    */
   read() {
-    const viewState = this.#source.get(this.id);
+    const viewState = this.#source.get(this.viewModel.independentId);
     if (viewState !== undefined) {
       this.#apply(viewState);
     }
@@ -99,7 +99,7 @@ export default class ViewState {
   write() {
     const viewState = this.#get()
     if (ValidationUtil.isDefined(viewState) === true) {
-      this.#source.set(this.id, viewState);
+      this.#source.set(this.viewModel.independentId, viewState);
     }
     for (const child of this.viewModel.children) {
       child.viewState.write();
