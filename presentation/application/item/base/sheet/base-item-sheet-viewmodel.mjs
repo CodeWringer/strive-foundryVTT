@@ -1,8 +1,8 @@
 import Document from "../../../../../business/model/document/document.mjs";
 import { ValidationUtil } from "../../../../../common/util/validation-utility.mjs";
 import { SlideDisplaceAnim } from "../../../../animation/slide-displace-anim.mjs";
-import { SlideInFromTopAnim } from "../../../../animation/slide-in-from-top-anim.mjs";
-import { SlideOutToBottomAnim } from "../../../../animation/slide-out-to-bottom-anim.mjs";
+import { SlideFromBottomAnim } from "../../../../animation/slide-from-bottom-anim.mjs";
+import { SlideFromTopAnim } from "../../../../animation/slide-from-top-anim.mjs";
 import { ChatUtil } from "../../../../util/chat-utility.mjs";
 import { KEY_CODES, MODIFIER_KEY_CODES } from "../../../../util/keyboard/key-codes.mjs";
 import { KEYBOARD } from "../../../../util/keyboard/keyboard.mjs";
@@ -145,12 +145,12 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
         this._enterModeButton.addClass("hidden");
       },
     }).execute();
-    new SlideOutToBottomAnim({
+    new SlideFromBottomAnim({
       elm: this._sendToChatButton,
       onComplete: () => {
         this._sendToChatButton.addClass("hidden");
       },
-    }).execute();
+    }).exit();
     this.#updateTitle();
 
     this.document.discardUpdates();
@@ -176,12 +176,12 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
         this._exitModeButton.addClass("hidden");
       },
     }).execute();
-    new SlideInFromTopAnim({
+    new SlideFromTopAnim({
       elm: this._sendToChatButton,
       onComplete: () => {
         this._sendToChatButton.removeClass("hidden");
       },
-    }).execute();
+    }).enter();
     this.#updateTitle();
 
     await new Promise(resolve => setTimeout(resolve, 500));

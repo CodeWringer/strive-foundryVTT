@@ -1,7 +1,6 @@
 import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import { SlideInFromTopAnim } from "../../../animation/slide-in-from-top-anim.mjs";
-import { SlideOutToTopAnim } from "../../../animation/slide-out-to-top-anim.mjs";
+import { SlideFromTopAnim } from "../../../animation/slide-from-top-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
@@ -79,19 +78,19 @@ export default class ListItemViewModel extends ViewModel {
 
         if (value) {
           contentElm.removeClass("hidden");
-          await new SlideInFromTopAnim({
+          await new SlideFromTopAnim({
             elm: contentElm,
             onComplete: () => {
               contentElm.removeClass("hidden");
             },
-          }).execute();
+          }).enter();
         } else {
-          await new SlideOutToTopAnim({
+          await new SlideFromTopAnim({
             elm: contentElm,
             onComplete: () => {
               contentElm.addClass("hidden");
             },
-          }).execute();
+          }).exit();
         }
         resolve();
       });
