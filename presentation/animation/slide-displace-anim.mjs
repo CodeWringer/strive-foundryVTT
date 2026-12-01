@@ -56,6 +56,7 @@ export class SlideDisplaceAnim extends BaseAnim {
 
     $(displacingElement).addClass("enter");
     $(displacingElement).removeClass("hidden");
+    $(displacedElement).addClass("exit");
 
     if (!this.keepCurrentDisplacedVisibility) {
       $(displacedElement).removeClass("hidden");
