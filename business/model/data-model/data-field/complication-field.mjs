@@ -4,8 +4,10 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
 /**
  * Declares a Complication of a Project or of an Asset. 
  * 
+ * @param {FoundrySchemaFields.StringField} id
  * @param {FoundrySchemaFields.StringField} name
  * @param {FoundrySchemaFields.HTMLField} description
+ * @param {FoundrySchemaFields.StringField} img
  * 
  * @extends FoundrySchemaFields.SchemaField
  */

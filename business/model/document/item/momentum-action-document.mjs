@@ -213,6 +213,8 @@ export default class MomentumActionDocument extends SyntheticDocument {
 
   /** @override */
   toDto() {
+    // Overridden with intent - we don't want or need `name` or `description` from 
+    // the `SyntheticDocument`! 
     return {
       id: this.id,
       img: this.img,

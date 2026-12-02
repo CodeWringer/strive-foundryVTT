@@ -92,7 +92,6 @@ export default class CompositeSortableListViewModel extends ViewModel {
 
     // View state.
     this.viewState.register("_searchTerm");
-    this.viewState.read();
 
     this.vmContextMenu = new ButtonDropDownViewModel({
       id: "vmContextMenu",

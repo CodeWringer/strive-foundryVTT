@@ -2,10 +2,12 @@ import { Search, SEARCH_MODES, SearchItem } from "../../../../business/search/se
 import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
 import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../business/setting/list-item-expansion-modes.mjs";
+import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
 import { FadeAnim } from "../../../animation/fade-anim.mjs";
+import { SlideFromRightAnim } from "../../../animation/slide-from-right-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
 import BaseItemContentViewModel from "../../item/base/base-item-content-viewmodel.mjs";
 import BaseItemHeaderViewModel from "../../item/base/base-item-header-viewmodel.mjs";
@@ -168,6 +170,18 @@ export default class ListViewModel extends ViewModel {
   #listItemViewModels = [];
 
   /**
+   * @type {Array<String>}
+   * @protected
+   */
+  _listItemIds = [];
+
+  /**
+   * @type {Array<String>}
+   * @private
+   */
+  #newListItemIds = [];
+
+  /**
    * @type {Boolean}
    * @readonly
    */
@@ -217,6 +231,7 @@ export default class ListViewModel extends ViewModel {
     this._title = args.title;
     this._separators = args.separators ?? [];
     this._itemContextMenuOptions = args.itemContextMenuOptions ?? [];
+    this.viewState.register("_listItemIds");
     
     this._itemExpansionMode = args.itemExpansionMode;
     const settingExpansionMode = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
@@ -381,11 +396,13 @@ export default class ListViewModel extends ViewModel {
   async #render() {
     await this.#prepareItems();
     await this.#renderList();
+    this.#applyNewItemAnimations();
     this.#filter();
   }
 
   /**
    * @returns {Promise<void>}
+   * @private
    * @async
    */
   async #prepareItems() {
@@ -394,14 +411,20 @@ export default class ListViewModel extends ViewModel {
       viewModel.dispose();
     });
 
-    this.#listItemViewModels = this.items.map(item => new ListItemViewModel({
-      id: `listitem-${item.id}`,
-      parent: this,
-      item: item,
-      contextMenuOptions: this.itemContextMenuOptions,
-      expansionMode: this.itemExpansionMode,
-      isExpanded: this.itemsInitiallyExpanded,
-    }));
+    this.#newListItemIds = [];
+    this.#listItemViewModels = this.items.map(item => {
+      if (!ArrayUtil.arrayContains(this._listItemIds, item.id)) {
+        this.#newListItemIds.push(item.id);
+      }
+      return new ListItemViewModel({
+        id: `listitem-${item.id}`,
+        parent: this,
+        item: item,
+        contextMenuOptions: this.itemContextMenuOptions,
+        expansionMode: this.itemExpansionMode,
+        isExpanded: this.itemsInitiallyExpanded,
+      });
+    });
 
     // Prepared items from separators. 
     const preparedSeparators = [];
@@ -439,6 +462,7 @@ export default class ListViewModel extends ViewModel {
 
   /**
    * @returns {Promise<void>}
+   * @private
    * @async
    */
   async #renderList() {
@@ -463,8 +487,36 @@ export default class ListViewModel extends ViewModel {
   }
 
   /**
+   * @returns {Promise<void>}
+   * @private
+   */
+  #applyNewItemAnimations() {
+    const listElm = this.element.find("ul");
+    for (const viewModel of this.#listItemViewModels) {
+
+      const isNew = ArrayUtil.arrayContains(this.#newListItemIds, viewModel.item.id);
+      if (!isNew) continue;
+
+      // Move from new to old list.
+      const i = this.#newListItemIds.indexOf(viewModel.item.id);
+      this.#newListItemIds.splice(i, 1);
+      if (!ArrayUtil.arrayContains(this._listItemIds, viewModel.item.id)) {
+        this._listItemIds.push(viewModel.item.id);
+      }
+
+      // Apply animation
+      const itemElm = listElm.find(`#${viewModel.id}`);
+      new SlideFromRightAnim({
+        elm: itemElm,
+      }).enter();
+    };
+    this.viewState.write();
+  }
+
+  /**
    * Applies the current `searchTerm` as filter on the items, toggling their 
    * visibility. 
+   * @private
    */
   #filter() {
     if (ValidationUtil.isBlankOrUndefined(this.searchTerm)) {

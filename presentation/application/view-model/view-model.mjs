@@ -429,12 +429,16 @@ export default class ViewModel {
   /**
    * Registers events on elements of the given DOM. 
    * 
+   * Reads the view state first.
+   * 
    * @param {JQuery | String} html DOM of the sheet for which to register listeners. 
    * 
    * @virtual
    * @async
    */
   async activateListeners(html) {
+    this.viewState.read();
+
     if ($(html).attr("id") == this.id) {
       this._element = $(html);
     } else {
@@ -511,7 +515,7 @@ export default class ViewModel {
   }
 
   /**
-   * Recurses through children and returns the one whose ID matches the given `id`. 
+   * Recurses through children and returns the one whose ID matches the given `id` or `independentId`. 
    * @param {String} id 
    * @returns {ViewModel | undefined}
    */

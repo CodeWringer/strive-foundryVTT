@@ -75,7 +75,6 @@ export default class ActorHealthConditionsViewModel extends ViewModel {
     this.document = args.document;
 
     this.viewState.register("_isExpanded");
-    this.viewState.read();
 
     const systemHealthConditions = SystemHealthConditionBroker.conditions;
     const characterHealthConditions = this.document.health.conditions;

@@ -169,7 +169,6 @@ export default class ListItemViewModel extends ViewModel {
     this.#isExpanded = args.isExpanded ?? false;
 
     this.viewState.register("isExpanded");
-    this.viewState.write();
 
     this.vmContextMenu = new ButtonDropDownViewModel({
       id: "context-menu",
@@ -186,9 +185,8 @@ export default class ListItemViewModel extends ViewModel {
 
   /** @override */
   async activateListeners(html) {
+    this.viewState.write();
     await super.activateListeners(html);
-
-    this.viewState.read();
 
     if ((this.isExpanded)
       && (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name
