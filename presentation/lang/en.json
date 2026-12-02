@@ -271,7 +271,7 @@
       },
       "propertyPath": "Property path",
       "reference": {
-        "referenceFrom": "%{contentType} from %{pack}"
+        "referenceFrom": "%{type} from %{pack}"
       },
       "timeUnit": {
         "none": "None",

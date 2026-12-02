@@ -46,11 +46,11 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
  * @property {Object} treatment
  * * Read-only.
  * @property {String} treatment.obstacle
- * @property {Reference} treatment.skill
+ * @property {Reference | null} treatment.skill
  * @property {Object} treatment.requiredSupplies
  * * Read-only.
  * @property {Number} treatment.requiredSupplies.amount
- * @property {Reference} treatment.requiredSupplies.asset
+ * @property {Reference | null} treatment.requiredSupplies.asset
  * @property {Object} healProgress
  * * Read-only.
  * @property {Number} healProgress.current
@@ -90,7 +90,7 @@ export default class InjuryDocument extends AuthenticDocument {
       set obstacle(value) { thiz._treatment.obstacle.value = value; },
 
       /**
-       * @type {Reference}
+       * @type {Reference | null}
        */
       get skill() { return thiz._treatment.skill.value; },
       set skill(value) { thiz._treatment.skill.value = value; },
@@ -104,7 +104,7 @@ export default class InjuryDocument extends AuthenticDocument {
           set amount(value) { thiz._treatment.requiredSupplies.amount.value = value; },
 
           /**
-           * @type {Reference}
+           * @type {Reference | null}
            */
           get asset() { return thiz._treatment.requiredSupplies.asset.value; },
           set asset(value) { thiz._treatment.requiredSupplies.asset.value = value; },

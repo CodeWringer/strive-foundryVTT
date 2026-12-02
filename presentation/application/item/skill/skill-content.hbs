@@ -3,35 +3,36 @@ viewModel: SkillContentViewModel
 --}}
 <div class="pad-h-md">
   {{> inputRichText viewModel=viewModel.vmDescription cssClass="" }}
-  <span class="h-divider divider1"></span>
-  <div class="auto-margin-v-md flex flex-middle flex-row">
+  <span class="divider1 h-divider"></span>
+  <div class="flex flex-middle flex-row">
     {{!-- Action Points --}}
-    <div class="action-points flex flex-row flex-middle auto-margin-h-md">
+    <div class="action-points flex flex-row flex-middle">
       <i class="ico ico-action-point xl"></i>
       {{> inputNumberSpinner viewModel=viewModel.vmActionPoints cssClass="width-md" }}
       <span class="v-divider"></span>
     </div>
     {{!-- Distance --}}
-    <div class="distance flex flex-row flex-middle auto-margin-h-md">
+    <div class="distance flex flex-row flex-middle">
       <i class="ico ico-distance xl"></i>
       {{> inputNumberSpinner viewModel=viewModel.vmDistance cssClass="width-md" }}
       <span class="v-divider"></span>
     </div>
     {{!-- Targeting Type --}}
-    <div class="targeting-type flex flex-row flex-middle auto-margin-h-md">
+    <div class="targeting-type flex flex-row flex-middle">
       {{> inputDropDown viewModel=viewModel.vmTargetingType cssClass="" }}
-      <span class="v-divider"></span>
     </div>
+  </div>
+  <span class="divider2 h-divider"></span>
+  <div class="flex flex-middle flex-row">
     {{!-- Obstacle --}}
-    <div class="obstacle flex flex-row flex-middle auto-margin-h-md grid-span-6">
-      <div class="obstacle flex flex-row flex-middle">
-        <i class="ico ico-obstacle xl"></i>
-        {{> inputTextField viewModel=viewModel.vmObstacle cssClass="" }}
-      </div>
-      <div class="opposed-by flex flex-row flex-middle flex-grow">
-        <i class="ico ico-arrow-right lg"></i>
-        {{> inputReference viewModel=viewModel.vmOpposedBy cssClass="flex-grow" }}
-      </div>
+    <div class="obstacle flex flex-row flex-middle">
+      <i class="ico ico-obstacle xl"></i>
+      {{> inputTextField viewModel=viewModel.vmObstacle cssClass="" }}
+    </div>
+    {{!-- Opposed By --}}
+    <div class="opposed-by flex flex-row flex-middle flex-grow">
+      <i class="ico ico-arrow-right lg"></i>
+      {{> inputReference viewModel=viewModel.vmOpposedBy cssClass="flex-grow" }}
     </div>
   </div>
   {{!-- Graded Effects --}}

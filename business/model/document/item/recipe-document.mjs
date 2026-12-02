@@ -44,10 +44,10 @@ import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
  * 
  * @property {Array<ComplicationDocument>} complications
  * @property {Number} requiredProgress
- * @property {Reference} projectSkill
+ * @property {Reference | null} projectSkill
  * @property {Number} quality
  * @property {Number} workRate
- * @property {Reference} product
+ * @property {Reference | null} product
  * 
  * @extends AuthenticDocument
  */
@@ -77,7 +77,7 @@ export default class RecipeDocument extends AuthenticDocument {
   set requiredProgress(value) { this._requiredProgress.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get projectSkill() { return this._projectSkill.value; }
   set projectSkill(value) { this._projectSkill.value = value; }
@@ -95,7 +95,7 @@ export default class RecipeDocument extends AuthenticDocument {
   set workRate(value) { this._workRate.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get product() { return this._product.value; }
   set product(value) { this._product.value = value; }

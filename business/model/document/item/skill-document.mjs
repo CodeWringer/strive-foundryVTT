@@ -84,7 +84,7 @@ import MomentumActionDocument from "./momentum-action-document.mjs";
  * * Read-only.
  * @property {Boolean} opposedBy.enabled If `true`, this Skill may be opposed only 
  * by a specific other Ability. 
- * @property {Reference} opposedBy.current References another Skill or Expertise 
+ * @property {Reference | null} opposedBy.current References another Skill or Expertise 
  * that may oppose this Skill. 
  * @property {Object} advancement
  * * Read-only.
@@ -230,7 +230,7 @@ export default class SkillDocument extends AuthenticDocument {
       set enabled(value) { thiz._opposedBy.enabled.value = value; },
 
       /**
-       * @type {Reference}
+       * @type {Reference | null}
        */
       get current() { return thiz._opposedBy.current.value; },
       set current(value) { thiz._opposedBy.current.value = value; },

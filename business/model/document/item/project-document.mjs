@@ -49,7 +49,7 @@ import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
  * @property {Number} progress.current
  * @property {Number} progress.increment
  * @property {Number} progress.total
- * @property {Reference} projectSkill
+ * @property {Reference | null} projectSkill
  * @property {Number} pushes
  * @property {Number} quality
  * @property {Number} workRate
@@ -105,7 +105,7 @@ export default class ProjectDocument extends AuthenticDocument {
   set workRate(value) { this._workRate.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get projectSkill() { return this._projectSkill.value; }
   set projectSkill(value) { this._projectSkill.value = value; }

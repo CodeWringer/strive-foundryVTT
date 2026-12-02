@@ -17,6 +17,7 @@ import GameSystemSettings from "../../../../business/setting/game-system-setting
 import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import MomentumActionListViewModel from "../momentum-action/momentum-action-list.mjs";
 import ExpertiseListViewModel from "../expertise/expertise-list.mjs";
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 
 export default class SkillContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -42,6 +43,10 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
         shouldBeHidden: () => !this.isEditable && !this.hasDynamicContent,
       }),
       new VisibilityRule({
+        selector: "> div > .divider2",
+        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
+      }),
+      new VisibilityRule({
         selector: "> div > .graded-effects",
         shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries.length < 1,
       }),
@@ -59,7 +64,11 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       }),
       new VisibilityRule({
         selector: "> div > div > .obstacle",
-        shouldBeHidden: () => !this.isEditable && !this.document.obstacle.enabled,
+        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.obstacle.current),
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .opposedBy",
+        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
       new VisibilityRule({
         selector: "> .expertises",
@@ -152,7 +161,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.obstacle.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.obstacle"),
-        element: "> div > div > .obstacle > .obstacle",
+        element: "> div > div > .obstacle",
       }),
       onChange: (newValue) => {
         this.document.obstacle.current = newValue;
@@ -162,9 +171,10 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       id: "vmOpposedBy",
       parent: this,
       value: this.document.opposedBy.current,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.opposedBy"),
-        element: "> div > div > .obstacle > .opposed-by",
+        element: "> div > div > .opposed-by",
       }),
       onChange: (newValue) => {
         this.document.opposedBy.current = newValue;

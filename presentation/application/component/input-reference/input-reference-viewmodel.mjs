@@ -52,6 +52,14 @@ export default class InputReferenceViewModel extends InputViewModel {
    * @readonly
    */
   get maxNumberOfSuggestions() { return 5; }
+  
+  /**
+   * Returns the minimum number of characters the input must contain to 
+   * enable showing search suggestion. 
+   * @type {Number}
+   * @readonly
+   */
+  get minCharactersForSuggestions() { return 3; }
 
   /**
    * Initialized late - in `activateListeners`!
@@ -155,10 +163,8 @@ export default class InputReferenceViewModel extends InputViewModel {
 
     this.#setUpMenu();
 
-    this.inputElement.on("focus", () => {
-      this.openMenu();
-    });
     this.inputElement.on("focusout", (event) => {
+      event.preventDefault();
       if (!this.#isHoveringMenu) {
         this.closeMenu();
         if (ValidationUtil.isDefined(this.#referencedDocument)) {
@@ -171,7 +177,13 @@ export default class InputReferenceViewModel extends InputViewModel {
       }
     });
     this.inputElement.on("input", async (event) => {
+      event.preventDefault();
       this.#updateMenuOptions();
+      if ((this.inputElement.val() + "").length >= this.minCharactersForSuggestions) {
+        this.openMenu();
+      } else {
+        this.closeMenu();
+      }
     });
     this.inputElement.on("keydown", (event) => {
       if (event.key === "ArrowDown" || event.key === "Enter") {
@@ -231,18 +243,6 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.#isMenuOpen = false;
   }
 
-  /**
-   * Toggles the current state. 
-   * @protected
-   */
-  toggleMenu() {
-    if (this.#isMenuOpen) {
-      this.closeMenu();
-    } else {
-      this.openMenu();
-    }
-  }
-
   /** @override */
   _updateReadModeValue() {
     const readModeElement = this.element.find("> .read-mode");
@@ -251,7 +251,7 @@ export default class InputReferenceViewModel extends InputViewModel {
     let newContent = "";
     if (ValidationUtil.isDefined(this.value)) {
       this.inputElement.val(this.value.name);
-      newContent = `<span class="flex-grow">${value.name}</span><i class="ico ico-chain-link lg"></i>`;
+      newContent = `<span class="flex-grow">${this.value.name}</span><i class="ico ico-chain-link lg"></i>`;
     } else {
       this.inputElement.val("");
       newContent = `<span class="flex-grow"></span><i class="ico ico-chain-link-broken lg"></i>`;
@@ -322,13 +322,25 @@ export default class InputReferenceViewModel extends InputViewModel {
   }
 
   /**
+   * @param {String} type 
+   * @returns {Boolean}
+   */
+  #getIsAcceptedType(type) {
+    if (this.acceptedTypes.length === 0 || ArrayUtil.arrayContains(this.acceptedTypes, type)) {
+      return true
+    } else {
+      return false;
+    }
+  }
+
+  /**
    * @returns {Promise<Array<DocumentMetadata>>}
    * @private
    */
   #getAllSearchableItems() {
     const result = [];
     for (const item of game.items) {
-      if (!ArrayUtil.arrayContains(this.acceptedTypes, item.type)) continue;
+      if (!this.#getIsAcceptedType(item.type)) continue;
 
       result.push(new DocumentMetadata({
         id: item.uuid ?? item.id,
@@ -340,7 +352,7 @@ export default class InputReferenceViewModel extends InputViewModel {
     }
 
     for (const actor of game.actors) {
-      if (!ArrayUtil.arrayContains(this.acceptedTypes, item.type)) continue;
+      if (!this.#getIsAcceptedType(actor.type)) continue;
 
       result.push(new DocumentMetadata({
         id: actor.uuid ?? actor.id,
@@ -355,7 +367,7 @@ export default class InputReferenceViewModel extends InputViewModel {
       if (pack.metadata.type !== GENERAL_DOCUMENT_TYPES.ITEM) continue;
 
       for (const index of pack.index) {
-        if (!ArrayUtil.arrayContains(this.acceptedTypes, index.type)) continue;
+        if (!this.#getIsAcceptedType(index.type)) continue;
 
         result.push(new DocumentMetadata({
           id: index.uuid,
@@ -376,7 +388,7 @@ export default class InputReferenceViewModel extends InputViewModel {
   #updateMenuOptions() {
     const inputValue = this.inputElement.val();
 
-    if ((inputValue + "").length < 3) {
+    if ((inputValue + "").length < this.minCharactersForSuggestions) {
       return;
     }
 
@@ -397,6 +409,7 @@ export default class InputReferenceViewModel extends InputViewModel {
     const menuItems = this.#menuElement.find("> li");
     for (let i = 0; i < menuItems.length; i++) {
       const menuItem = menuItems[i];
+      const menuItemElm = $(menuItem);
 
       if (i < topMapped.length) {
         const topMappedItem = topMapped[i];
@@ -404,11 +417,11 @@ export default class InputReferenceViewModel extends InputViewModel {
           type: StringUtil.getLoca(`TYPES.Item.${topMappedItem.type}`),
           pack: topMappedItem.pack,
         });
-        $(menuItem).attr("data-id", topMappedItem.id);
-        $(menuItem).html(`<span>${topMappedItem.name}</span><span class="font-size-sm"> (${sourceLoca})</span>`);
-        $(menuItem).removeClass("hidden");
+        menuItemElm.attr("data-id", topMappedItem.id);
+        menuItemElm.html(`<span>${topMappedItem.name}</span><span class="font-size-sm"> (${sourceLoca})</span>`);
+        menuItemElm.removeClass("hidden");
       } else {
-        $(menuItem).addClass("hidden");
+        menuItemElm.addClass("hidden");
       }
     }
   }
