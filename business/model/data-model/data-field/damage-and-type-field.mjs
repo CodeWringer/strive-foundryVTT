@@ -11,8 +11,8 @@ import { DAMAGE_TYPES } from "../../domain/const/damage-types.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class DamageAndTypeField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       damage: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -23,9 +23,7 @@ export default class DamageAndTypeField extends FoundrySchemaFields.SchemaField 
         required: true,
         initial: DAMAGE_TYPES.pure.name,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

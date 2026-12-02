@@ -415,13 +415,9 @@ export default class SkillDocument extends AuthenticDocument {
       current: new DataFieldBridge({
         document: this,
         dataPath: "system.opposedBy.current",
-        default: new Reference(),
-        fromDto: (dto) => {
-          return Reference.fromDto(dto);
-        },
-        toDto: (value) => {
-          return value.toDto();
-        },
+        default: null,
+        fromDto: (dto) => Reference.fromDto(dto),
+        toDto: (value) => Reference.toDto(value),
         onChange: (newValue, oldValue) => {
           this._onChangeCallbacks.invoke("opposedBy.current", newValue, oldValue);
         },

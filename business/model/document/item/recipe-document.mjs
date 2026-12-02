@@ -127,16 +127,8 @@ export default class RecipeDocument extends AuthenticDocument {
       document: this,
       dataPath: "system.projectSkill",
       default: null,
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
     this._quality = new DataFieldBridge({
       document: this,
@@ -152,16 +144,8 @@ export default class RecipeDocument extends AuthenticDocument {
       document: this,
       dataPath: "system.product",
       default: null,
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
   }
 }

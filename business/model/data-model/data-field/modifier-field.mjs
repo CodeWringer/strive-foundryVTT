@@ -13,8 +13,8 @@ import ReferenceField from "./reference-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class ModifierField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       dataPath: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -25,10 +25,11 @@ export default class ModifierField extends FoundrySchemaFields.SchemaField {
         required: true,
         initial: 0,
       }),
-      source: new ReferenceField(),
-      ...fields
+      source: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

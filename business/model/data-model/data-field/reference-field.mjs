@@ -10,8 +10,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class ReferenceField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, options = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       uuid: new FoundrySchemaFields.DocumentUUIDField({
         nullable: true,
         required: false,
@@ -22,9 +22,7 @@ export default class ReferenceField extends FoundrySchemaFields.SchemaField {
         required: false,
         initial: null,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

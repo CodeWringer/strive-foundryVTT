@@ -10,8 +10,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class AdvancementHistoryEntryField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       amount: new FoundrySchemaFields.NumberField({
         nullable: false,
         required: true,
@@ -23,9 +23,7 @@ export default class AdvancementHistoryEntryField extends FoundrySchemaFields.Sc
       reason: new FoundrySchemaFields.StringField({
         nullable: true,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

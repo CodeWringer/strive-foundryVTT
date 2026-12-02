@@ -1,4 +1,4 @@
-import { common } from "../../../common/_module.mjs";
+import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
 import Persistable from "./persistable.mjs";
 import Reference from "./reference.mjs";
 
@@ -7,16 +7,14 @@ import Reference from "./reference.mjs";
  * property to modify. 
  * @property {Number} value How much the value identified by `dataPath` is modified. Can be negative 
  * and positive.
- * @property {Reference} source ID of the source. For example the ID of an embedded document. 
+ * @property {Reference | null} source Reference of the source. 
  * 
  * @extends Persistable
  */
 export default class Modifier extends Persistable {
   /**
    * @param {Object} dto 
-   * 
    * @returns {Modifier}
-   * 
    * @static
    * @override
    */
@@ -34,15 +32,15 @@ export default class Modifier extends Persistable {
    * property to modify. 
    * @param {Number | undefined} args.value How much the value identified by `dataPath` is modified. Can be negative 
    * and positive.
-   * @param {Reference | undefined} args.source ID of the source. For example the ID of an embedded document. 
+   * @param {Reference | undefined} args.source Reference of the source. 
    */
   constructor(args = {}) {
     super(args);
-    common.util.validation.validateOrThrow(args, ["dataPath"]);
+    ValidationUtil.validateOrThrow(args, ["dataPath"]);
 
     this.dataPath = args.dataPath;
     this.value = args.value ?? 0;
-    this.source = args.source ?? new Reference();
+    this.source = args.source ?? null;
   }
 
   /** @override */
@@ -50,7 +48,7 @@ export default class Modifier extends Persistable {
     return {
       dataPath: this.dataPath,
       value: this.value,
-      source: this.source.toDto(),
+      source: Reference.toDto(this.source),
     };
   }
 }

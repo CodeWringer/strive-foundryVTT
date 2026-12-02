@@ -94,7 +94,7 @@ export default class InputViewModel extends ValueViewModel {
    * @readonly
    * @virtual
    */
-  get inputElement() { return this.element.find("input"); }
+  get inputElement() { return $(this.element).find("input"); }
 
   /**
    * @param {Object} args

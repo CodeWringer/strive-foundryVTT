@@ -54,7 +54,10 @@ export default class SkillItemData extends BaseItemData {
       }),
       opposedBy: new FoundrySchemaFields.SchemaField({
         enabled: new FoundrySchemaFields.BooleanField(),
-        current: new ReferenceField(),
+        current: new ReferenceField({
+          nullable: true,
+          initial: null,
+        }),
       }),
       advancement: new FoundrySchemaFields.SchemaField({
         enabled: new FoundrySchemaFields.BooleanField(),

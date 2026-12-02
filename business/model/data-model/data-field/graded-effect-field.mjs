@@ -22,8 +22,8 @@ import ModifierField from "./modifier-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class GradedEffectField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       comparisonType: new FoundrySchemaFields.StringField({
         nullable: false,
         initial: COMPARISON_TYPES.less_equals.name,
@@ -50,9 +50,7 @@ export default class GradedEffectField extends FoundrySchemaFields.SchemaField {
         nullable: false,
         initial: [],
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

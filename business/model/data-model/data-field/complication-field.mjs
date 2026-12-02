@@ -10,8 +10,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class ComplicationField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       id: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -31,9 +31,7 @@ export default class ComplicationField extends FoundrySchemaFields.SchemaField {
         nullable: false,
         initial: "",
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

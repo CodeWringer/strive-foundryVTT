@@ -18,8 +18,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class MomentumActionField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       desperate: new FoundrySchemaFields.SchemaField({
         name: new FoundrySchemaFields.StringField({
           nullable: false,
@@ -66,9 +66,7 @@ export default class MomentumActionField extends FoundrySchemaFields.SchemaField
           initial: "",
         }),
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

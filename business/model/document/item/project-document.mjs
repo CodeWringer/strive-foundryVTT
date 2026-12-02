@@ -1,4 +1,3 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import ComplicationDocument from "./complication-document.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
@@ -160,16 +159,9 @@ export default class ProjectDocument extends AuthenticDocument {
     this._projectSkill = new DataFieldBridge({
       document: this,
       dataPath: "system.projectSkill",
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      default: null,
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
     this._pushes = new DataFieldBridge({
       document: this,

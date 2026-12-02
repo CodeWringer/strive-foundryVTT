@@ -1,5 +1,4 @@
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { INJURY_STATES, InjuryState } from "../../domain/const/injury-states.mjs";
 import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import Reference from "../../domain/reference.mjs";
@@ -164,16 +163,9 @@ export default class InjuryDocument extends AuthenticDocument {
       skill: new DataFieldBridge({
         document: this,
         dataPath: "system.treatment.skill",
-        fromDto: (dto) => {
-          return Reference.fromDto(dto);
-        },
-        toDto: (value) => {
-          if (ValidationUtil.isDefined(value)) {
-            return value.toDto();
-          } else {
-            return new Reference();
-          }
-        },
+        default: null,
+        fromDto: (dto) => Reference.fromDto(dto),
+        toDto: (value) => Reference.toDto(value),
       }),
 
       requiredSupplies: {
@@ -184,16 +176,9 @@ export default class InjuryDocument extends AuthenticDocument {
         asset: new DataFieldBridge({
           document: this,
           dataPath: "system.treatment.requiredSupplies.asset",
-          fromDto: (dto) => {
-            return Reference.fromDto(dto);
-          },
-          toDto: (value) => {
-            if (ValidationUtil.isDefined(value)) {
-              return value.toDto();
-            } else {
-              return new Reference();
-            }
-          },
+          default: null,
+          fromDto: (dto) => Reference.fromDto(dto),
+          toDto: (value) => Reference.toDto(value),
         }),
       },
     };

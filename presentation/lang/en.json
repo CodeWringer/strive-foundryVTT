@@ -351,7 +351,10 @@
         "asset": "Asset",
         "bulk": "Bulk",
         "quantity": "Amount (Current / Limit per Stack)",
-        "quality": "Quality"
+        "quality": "Quality",
+        "location": {
+          "unknownLocation": "Unknown Loction"
+        }
       },
       "fateCard": {
         "fateCard": "Fate-Card",

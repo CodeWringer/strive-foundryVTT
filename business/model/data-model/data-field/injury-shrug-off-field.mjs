@@ -14,8 +14,8 @@ import { INJURY_SHRUG_OFF_STATES } from "../../domain/const/injury-shrug-off-sta
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class InjuryShrugOffField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       state: new FoundrySchemaFields.StringField({
         required: true,
         nullable: false,
@@ -27,9 +27,7 @@ export default class InjuryShrugOffField extends FoundrySchemaFields.SchemaField
         initial: 0,
         min: 0,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }
