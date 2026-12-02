@@ -9,8 +9,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class CharacterAttributeField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       name: new FoundrySchemaFields.StringField(),
       level: new FoundrySchemaFields.NumberField({
         required: true,
@@ -18,9 +18,7 @@ export default class CharacterAttributeField extends FoundrySchemaFields.SchemaF
         initial: 1,
         min: 0,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

@@ -2,7 +2,6 @@ import { constants } from "./const/_module.mjs";
 import AssetSlot from "./asset/asset-slot.mjs";
 import CharacterAttribute from "./attribute/character-attribute.mjs";
 import { combat } from "./combat/_module.mjs";
-import Complication from "./complication/complication.mjs";
 import { dice } from "./dice/_module.mjs";
 import Persistable from "./persistable.mjs";
 import GradedEffect from "./graded-effect.mjs";
@@ -11,7 +10,6 @@ import Modifier from "./modifier.mjs";
 import Reference from "./reference.mjs";
 import Ruleset from "./ruleset.mjs";
 import DamageAndType from "./skill/damage-and-type.mjs";
-import ExpertiseDocument from "../document/item/expertise-document.mjs";
 import { Sum, SumComponent } from "./summed-data.mjs";
 import Tag from "./tag/tag.mjs";
 import TimeIncrement from "./time-increment.mjs";
@@ -45,14 +43,12 @@ export const domain = {
   skill: {
     Skill: Skill,
     DamageAndType: DamageAndType,
-    Expertise: ExpertiseDocument,
   },
   tag: {
     Tag: Tag,
   },
   combat: combat,
   dice: dice,
-  Complication: Complication,
   Reference: Reference,
   TimeIncrement: TimeIncrement,
   Ruleset: Ruleset,

@@ -1,8 +1,8 @@
 import Document from "../../../../../business/model/document/document.mjs";
 import { ValidationUtil } from "../../../../../common/util/validation-utility.mjs";
 import { SlideDisplaceAnim } from "../../../../animation/slide-displace-anim.mjs";
-import { SlideInFromTopAnim } from "../../../../animation/slide-in-from-top-anim.mjs";
-import { SlideOutToBottomAnim } from "../../../../animation/slide-out-to-bottom-anim.mjs";
+import { SlideFromBottomAnim } from "../../../../animation/slide-from-bottom-anim.mjs";
+import { SlideFromTopAnim } from "../../../../animation/slide-from-top-anim.mjs";
 import { ChatUtil } from "../../../../util/chat-utility.mjs";
 import { KEY_CODES, MODIFIER_KEY_CODES } from "../../../../util/keyboard/key-codes.mjs";
 import { KEYBOARD } from "../../../../util/keyboard/keyboard.mjs";
@@ -140,10 +140,17 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     new SlideDisplaceAnim({
       displacingElement: this._exitModeButton,
       displacedElement: this._enterModeButton,
+      onComplete: () => {
+        this._exitModeButton.removeClass("hidden");
+        this._enterModeButton.addClass("hidden");
+      },
     }).execute();
-    new SlideOutToBottomAnim({
+    new SlideFromBottomAnim({
       elm: this._sendToChatButton,
-    }).execute();
+      onComplete: () => {
+        this._sendToChatButton.addClass("hidden");
+      },
+    }).exit();
     this.#updateTitle();
 
     this.document.discardUpdates();
@@ -164,10 +171,17 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     new SlideDisplaceAnim({
       displacingElement: this._enterModeButton,
       displacedElement: this._exitModeButton,
+      onComplete: () => {
+        this._enterModeButton.removeClass("hidden");
+        this._exitModeButton.addClass("hidden");
+      },
     }).execute();
-    new SlideInFromTopAnim({
+    new SlideFromTopAnim({
       elm: this._sendToChatButton,
-    }).execute();
+      onComplete: () => {
+        this._sendToChatButton.removeClass("hidden");
+      },
+    }).enter();
     this.#updateTitle();
 
     await new Promise(resolve => setTimeout(resolve, 500));
@@ -261,6 +275,10 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     await new SlideDisplaceAnim({
       displacingElement: this._titleReplacement,
       displacedElement: this._titleElement,
+      onComplete: () => {
+        this._titleReplacement.removeClass("hidden");
+        this._titleElement.addClass("hidden");
+      },
     }).execute();
     this._titleElement.text(this.sheet.title);
     this._titleElement.removeClass("hidden");

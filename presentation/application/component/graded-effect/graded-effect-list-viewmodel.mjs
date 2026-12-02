@@ -2,8 +2,8 @@ import GradedEffect from "../../../../business/model/domain/graded-effect.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
-import { SlideInFromTopAnim } from "../../../animation/slide-in-from-top-anim.mjs";
-import { SlideOutToBottomAnim } from "../../../animation/slide-out-to-bottom-anim.mjs";
+import { SlideFromBottomAnim } from "../../../animation/slide-from-bottom-anim.mjs";
+import { SlideFromTopAnim } from "../../../animation/slide-from-top-anim.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ValueViewModel from "../../view-model/value-view-model.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
@@ -52,13 +52,21 @@ export default class GradedEffectListViewModel extends ValueViewModel {
     super.isEditable = value;
 
     if (value) {
-      new SlideInFromTopAnim({
-        elm: this.element.find("> .edit-mode"),
-      }).execute();
+      const elm = this.element.find("> .edit-mode");
+      new SlideFromTopAnim({
+        elm: elm,
+        onComplete: () => {
+          elm.removeClass("hidden");
+        },
+      }).enter();
     } else {
-      new SlideOutToBottomAnim({
-        elm: this.element.find("> .edit-mode"),
-      }).execute();
+      const elm = this.element.find("> .edit-mode");
+      new SlideFromBottomAnim({
+        elm: elm,
+        onComplete: () => {
+          elm.addClass("hidden");
+        },
+      }).exit();
     }
   }
 

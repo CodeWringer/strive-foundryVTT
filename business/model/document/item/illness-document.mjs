@@ -1,4 +1,5 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
@@ -43,11 +44,11 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
  * @property {Object} treatment
  * * Read-only.
  * @property {String} treatment.obstacle
- * @property {Reference} treatment.skill
+ * @property {Reference | null} treatment.skill
  * @property {Object} treatment.requiredSupplies
  * * Read-only.
  * @property {Number} treatment.requiredSupplies.amount
- * @property {Reference} treatment.requiredSupplies.asset
+ * @property {Reference | null} treatment.requiredSupplies.asset
  * @property {Object} healProgress
  * * Read-only.
  * @property {Number} healProgress.current
@@ -61,7 +62,13 @@ export default class IllnessDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/illness-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.illness.illness"); }
+
+  /** @override */
   get clazz() { return IllnessDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.illness; }
 
   get treatment() {
     const thiz = this;
@@ -73,7 +80,7 @@ export default class IllnessDocument extends AuthenticDocument {
       set obstacle(value) { thiz._treatment.obstacle.value = value; },
 
       /**
-       * @type {Reference}
+       * @type {Reference | null}
        */
       get skill() { return thiz._treatment.skill.value; },
       set skill(value) { thiz._treatment.skill.value = value; },
@@ -87,7 +94,7 @@ export default class IllnessDocument extends AuthenticDocument {
           set amount(value) { thiz._treatment.requiredSupplies.amount.value = value; },
 
           /**
-           * @type {Reference}
+           * @type {Reference | null}
            */
           get asset() { return thiz._treatment.requiredSupplies.asset.value; },
           set asset(value) { thiz._treatment.requiredSupplies.asset.value = value; },
@@ -135,16 +142,9 @@ export default class IllnessDocument extends AuthenticDocument {
       skill: new DataFieldBridge({
         document: this,
         dataPath: "system.treatment.skill",
-        fromDto: (dto) => {
-          return Reference.fromDto(dto);
-        },
-        toDto: (value) => {
-          if (ValidationUtil.isDefined(value)) {
-            return value.toDto();
-          } else {
-            return new Reference();
-          }
-        },
+        default: null,
+        fromDto: (dto) => Reference.fromDto(dto),
+        toDto: (value) => Reference.toDto(value),
       }),
 
       requiredSupplies: {
@@ -155,16 +155,9 @@ export default class IllnessDocument extends AuthenticDocument {
         asset: new DataFieldBridge({
           document: this,
           dataPath: "system.treatment.requiredSupplies.asset",
-          fromDto: (dto) => {
-            return Reference.fromDto(dto);
-          },
-          toDto: (value) => {
-            if (ValidationUtil.isDefined(value)) {
-              return value.toDto();
-            } else {
-              return new Reference();
-            }
-          },
+          default: null,
+          fromDto: (dto) => Reference.fromDto(dto),
+          toDto: (value) => Reference.toDto(value),
         }),
       }
     };

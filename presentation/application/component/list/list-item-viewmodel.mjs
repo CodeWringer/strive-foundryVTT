@@ -1,7 +1,6 @@
 import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import { SlideInFromTopAnim } from "../../../animation/slide-in-from-top-anim.mjs";
-import { SlideOutToTopAnim } from "../../../animation/slide-out-to-top-anim.mjs";
+import { SlideFromTopAnim } from "../../../animation/slide-from-top-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
@@ -45,6 +44,20 @@ export default class ListItemViewModel extends ViewModel {
    */
   get hasContentViewModel() { return ValidationUtil.isDefined(this.vmContent); }
 
+  /** @override */
+  get isEditable() { return super.isEditable; }
+  set isEditable(value) {
+    if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.window.name) {
+      super.isEditable = value;
+      this.#updateInteractibility();
+      if (value && !this.isExpanded) {
+        this.isExpanded = !this.isExpanded;
+      } else if (!value) {
+        this.viewState.read();
+      }
+    }
+  }
+
   /**
    * @type {Boolean}
    * @private
@@ -59,35 +72,45 @@ export default class ListItemViewModel extends ViewModel {
    */
   set isExpanded(value) {
     if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name) return;
+    if (value === this.#isExpanded) return;
 
     this.#isExpanded = value;
-    this.viewState.write();
+
     if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name) {
       new Promise(async (resolve) => {
         if (!ValidationUtil.isDefined(this.vmContent)) {
           await this.#renderContentInline();
         }
-        
+
         const contentElm = this.element.find("> .content");
 
         if (value) {
           contentElm.removeClass("hidden");
-          await new SlideInFromTopAnim({
+          await new SlideFromTopAnim({
             elm: contentElm,
-          }).execute();
+            onComplete: () => {
+              contentElm.removeClass("hidden");
+            },
+          }).enter();
         } else {
-          await new SlideOutToTopAnim({
+          await new SlideFromTopAnim({
             elm: contentElm,
             onComplete: () => {
               contentElm.addClass("hidden");
             },
-          }).execute();
+          }).exit();
         }
         resolve();
       });
     } else if (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.window.name) {
       if (value) {
-        this._sheet = this.item.openSheet();
+        new Promise(async (resolve) => {
+          this._sheet = await this.item.openSheet();
+          this._sheet.onClose = () => {
+            this.#isExpanded = false;
+          };
+          resolve();
+        });
       } else if (ValidationUtil.isDefined(this._sheet)) {
         this._sheet.close();
         this._sheet = undefined;
@@ -96,6 +119,18 @@ export default class ListItemViewModel extends ViewModel {
       game.strive.logger.warning(`Unkown expansionMode '${this.expansionMode.name}'`);
     }
   }
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isInteractible = false;
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isRendered = false;
 
   /**
    * @param {Object} args The arguments object. 
@@ -134,7 +169,6 @@ export default class ListItemViewModel extends ViewModel {
     this.#isExpanded = args.isExpanded ?? false;
 
     this.viewState.register("isExpanded");
-    this.viewState.read();
 
     this.vmContextMenu = new ButtonDropDownViewModel({
       id: "context-menu",
@@ -151,9 +185,10 @@ export default class ListItemViewModel extends ViewModel {
 
   /** @override */
   async activateListeners(html) {
+    this.viewState.write();
     await super.activateListeners(html);
 
-    if (this.isExpanded
+    if ((this.isExpanded)
       && (this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline.name
         || this.expansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name)
     ) {
@@ -161,21 +196,46 @@ export default class ListItemViewModel extends ViewModel {
       const contentElm = this.element.find("> .content");
       contentElm.removeClass("hidden");
     }
+
+    this.element.find("> .header").click(async (event) => {
+      event.preventDefault(); // Prevents side-effects from event-bubbling. 
+
+      if (this.#isInteractible) {
+        this.isExpanded = !this.isExpanded;
+        this.viewState.write();
+      }
+    });
+    this.#updateInteractibility();
   }
 
   /**
    * @returns {Promise<void>}
+   * @async
    * @private
    */
   async #renderContentInline() {
-    if (ValidationUtil.isDefined(this.item.content) && ValidationUtil.isDefined(this.item.content.viewModelFactory)) {
+    if (!this.#isRendered && ValidationUtil.isDefined(this.item.content) && ValidationUtil.isDefined(this.item.content.viewModelFactory)) {
       const renderResult = await this.item.content.render(this);
       this.vmContent = renderResult.viewModel;
       const html = renderResult.rendered;
       const contentElm = this.element.find("> .content");
       contentElm.empty();
       contentElm.append(html);
+      this.#isRendered = true;
       await this.vmContent.activateListeners(contentElm);
+    }
+  }
+
+  /**
+   * @private
+   */
+  #updateInteractibility() {
+    if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.inline_locked.name && !this.isEditable) {
+      this.#isInteractible = true;
+      this.element.find("> .header").addClass("interactible");
+    } else {
+      this.#isInteractible = false;
+      this.element.find("> .header").removeClass("interactible");
     }
   }
 }

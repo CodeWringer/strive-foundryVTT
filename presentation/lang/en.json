@@ -229,6 +229,7 @@
       },
       "name": {
         "documentName": "Document Name",
+        "documentDefault": "New Document",
         "edit": "Edit Name",
         "editOf": "Edit Name of %s"
       },
@@ -270,7 +271,7 @@
       },
       "propertyPath": "Property path",
       "reference": {
-        "referenceFrom": "%{contentType} from %{pack}"
+        "referenceFrom": "%{type} from %{pack}"
       },
       "timeUnit": {
         "none": "None",
@@ -324,16 +325,6 @@
           "penalized": "Penalized"
         }
       },
-      "complication": {
-        "add": "Add Complication",
-        "complication": "Complication",
-        "complications": "Complications",
-        "defaultName": "New Complication",
-        "delete": "Delete Complication",
-        "name": "Complication Name",
-        "sortAsc": "Sort A-Z ('Alt' inverts)",
-        "sortDesc": "Sort Z-A"
-      },
       "gradedEffect": {
         "gradedEffect": "Graded Effect",
         "gradedEffects": "Graded Effects",
@@ -360,7 +351,10 @@
         "asset": "Asset",
         "bulk": "Bulk",
         "quantity": "Amount (Current / Limit per Stack)",
-        "quality": "Quality"
+        "quality": "Quality",
+        "location": {
+          "unknownLocation": "Unknown Loction"
+        }
       },
       "fateCard": {
         "fateCard": "Fate-Card",
@@ -468,6 +462,16 @@
         "roll": "Roll a Test of this Expertise",
         "search": "Filter Expertises by name",
         "name": "Expertise Name"
+      },
+      "complication": {
+        "add": "Add Complication",
+        "complication": "Complication",
+        "complications": "Complications",
+        "defaultName": "New Complication",
+        "delete": "Delete Complication",
+        "name": "Complication Name",
+        "sortAsc": "Sort A-Z ('Alt' inverts)",
+        "sortDesc": "Sort Z-A"
       },
       "trait": {
         "trait": "Trait"

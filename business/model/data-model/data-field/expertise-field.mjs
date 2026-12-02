@@ -3,6 +3,7 @@ import { UuidUtil } from "../../../../common/util/uuid-utility.mjs";
 import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrapper.mjs";
 import { TARGETING_TYPES } from "../../domain/const/targeting-types.mjs";
 import GradedEffectField from "./graded-effect-field.mjs";
+import ReferenceField from "./reference-field.mjs";
 
 /**
  * Declares an Expertise. 
@@ -36,8 +37,8 @@ import GradedEffectField from "./graded-effect-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class ExpertiseField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       id: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -99,15 +100,16 @@ export default class ExpertiseField extends FoundrySchemaFields.SchemaField {
       }),
       opposedBy: new FoundrySchemaFields.SchemaField({
         enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.StringField({}),
+        current: new ReferenceField({
+          nullable: true,
+          initial: null,
+        }),
       }),
       gradedEffects: new FoundrySchemaFields.SchemaField({
         enabled: new FoundrySchemaFields.BooleanField(),
         entries: new FoundrySchemaFields.ArrayField(new GradedEffectField()),
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

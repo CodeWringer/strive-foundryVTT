@@ -10,15 +10,10 @@ import { SheetUtil } from "../util/sheet-utility.mjs";
  * 
  * @abstract Inheritors MUST implement:
  * * `get cssClass`
- * * `_execute()`
+ * * `get duration`
  * 
  * Inheritors _may_ override:
- * * `_complete()`
- * * `_setup()`
- * * `_tearDown()`
- * 
- * Inheritors should NOT override:
- * * `execute()`
+ * * `_onExecute()`
  * 
  * @property {String} id
  * @property {Array<JQuery | HTMLElement>} elements
@@ -29,6 +24,22 @@ import { SheetUtil } from "../util/sheet-utility.mjs";
  * * read-only
  */
 export default class BaseAnimation {
+  /**
+   * Returns the base CSS class of the animation to apply to the **temporary parent container**. 
+   * @type {String}
+   * @readonly
+   * @abstract
+   */
+  get cssClass() { throw new Error("Not implemented"); }
+
+  /**
+   * Returns the animation duration, in milliseconds. 
+   * @type {Number}
+   * @readonly
+   * @abstract
+   */
+  get duration() { throw new Error("Not implemented"); }
+
   /**
    * @type {String}
    * @private
@@ -66,23 +77,27 @@ export default class BaseAnimation {
   get isCompleted() { return this.#isCompleted; }
 
   /**
+   * Contains all elements selected to be part of the animation. 
+   * @type {Map<JQuery | HTMLElement, Boolean>} 
+   * * key - Original element
+   * * value - The original element's visibility, before animation setup. 
+   * @private
+   */
+  #originalElements = new Map();
+
+  /**
+   * Contains the cloned elements of the animation. 
    * @type {Array<JQuery | HTMLElement>}
    * @private
    */
-  #elements = false;
-  /**
-   * @type {Array<JQuery | HTMLElement>}
-   * @readonly
-   */
-  get elements() { return this.#elements; }
+  #clonedElements = [];
 
   /**
-   * Returns the base CSS class of the animation to apply to the temporary parent container. 
-   * @type {String}
-   * @readonly
-   * @abstract
+   * The temporary container element. 
+   * @type {Array<JQuery | HTMLElement>}
+   * @private
    */
-  get cssClass() { throw new Error("Not implemented"); }
+  #container;
 
   /**
    * @param {Object} args
@@ -94,9 +109,12 @@ export default class BaseAnimation {
    */
   constructor(args = {}) {
     this.#id = args.id ?? UuidUtil.createUuid();
-    this.#elements = args.elements ?? [];
-    this.onComplete = args.onComplete ?? (() => {});
-    this.onCancel = args.onCancel ?? (() => {});
+    for (const element of (args.elements ?? [])) {
+      const isVisible = !($(element).hasClass("hidden"));
+      this.#originalElements.set(element, isVisible);
+    }
+    this.onComplete = args.onComplete ?? (() => { });
+    this.onCancel = args.onCancel ?? (() => { });
   }
 
   /**
@@ -107,10 +125,8 @@ export default class BaseAnimation {
    */
   cancel() {
     this.#isCanceled = true;
-    if (ValidationUtil.isDefined(this._container)) {
-      this._container.addClass("hidden");
-    }
     this.onCancel();
+    this.#tearDown();
   }
 
   /**
@@ -119,55 +135,130 @@ export default class BaseAnimation {
    * @returns {Promise<Any>} A Promise invoked upon completion. 
    * @throws When invoked again despite the animation having been finished 
    * already. 
+   * @async
    */
-  execute() {
+  async execute() {
     if (this.#isCompleted) {
       throw new Error("Animation finished already and cannot be executed again");
     }
     this.#cancelConflictingAnims();
     game.strive.activeAnims.push(this);
-    return new Promise(async (resolve, reject) => {
-      this._setup(this.elements);
+    this.#setup();
 
-      await this._execute();
+    this._onExecute(this.#clonedElements);
+    for (const element of this.#clonedElements) {
+      $(element).removeClass("hidden");
+    }
 
-      this._tearDown();
+    await new Promise(resolve => setTimeout(resolve, this.duration));
 
-      if (!this.isCanceled) {
-        this._complete();
-      }
-      resolve();
-      this.#isCompleted = true;
-      const thisIndex = game.strive.activeAnims.indexOf(this);
-      game.strive.activeAnims.splice(thisIndex, 1);
-    });
+    this._onComplete();
   }
 
   /**
-   * Performs the actual animation. Do not worry about set-up or tear down in here. 
-   * 
-   * Make sure to `await` the completion of the animation before returning! 
-   * If it is handled with CSS, its completion can only be guesstimated. 
-   * For example with:
-   * ```JS
-   * await new Promise(resolve => setTimeout(resolve, 500));
-   * ```
+   * Invoked during animation execution. Can be used to employ additional logic 
+   * that should apply, for example element visibility handling. 
+   * @param {Array<JQuery>} clonedElements The element clones, for use in the 
+   * animation. Changes to these will NOT affect the originally selected elements! 
    * @protected
-   * @abstract
-   * @async
+   * @virtual
    */
-  async _execute() {
-    throw new Error("Not implemented");
+  _onExecute(clonedElements) {
+    // Specifics up to implementor. 
   }
-  
+
   /**
    * Invoked upon normal completion of the animation. DOM cleanup may be performed 
    * in here or ensuring the final DOM state is as desired. 
    * @protected
-   * @virtual
    */
-  _complete() {
-    this.onComplete();
+  _onComplete() {
+    this.#tearDown();
+    if (!this.isCanceled) {
+      this.#isCompleted = true;
+      this.onComplete();
+    }
+  }
+
+  /**
+   * Creates the container and element clones which will be used for the animation. 
+   * @private
+   */
+  #setup() {
+    if (ValidationUtil.isDefined(this.#container)) return;
+
+    // Create the container. 
+    const measurements = this.#getMeasurements();
+    let style = `width: ${measurements.width}px; height: ${measurements.height}px;`;
+    const str = `<div id="anim-${this.id}" class="strive ${this.cssClass}" style="${style}"></div>`;
+    const firstElement = this.#originalElements.keys().next().value;
+    $(str).insertBefore(firstElement);
+    this.#container = $(`div#anim-${this.id}`);
+
+    // Create the element clones. 
+    for (const element of this.#originalElements.keys()) {
+      $(element).addClass("hidden");
+      const clone = $(element).clone();
+      clone.appendTo(this.#container);
+      this.#clonedElements.push(clone);
+    }
+  }
+
+  /**
+   * Returns the maximum width and height of the original elements.  
+   * @returns {Object} Properties:
+   * * `width: Number`
+   * * `height: Number`
+   * @private
+   */
+  #getMeasurements() {
+    let width = 0;
+    let height = 0;
+    for (const element of this.#originalElements.keys()) {
+      const jElm = $(element);
+      const isHidden = jElm.hasClass("hidden");
+      if (isHidden) {
+        jElm.removeClass("hidden");
+      }
+      const rect = SheetUtil.getElementRect(element);
+
+      if (rect.width > width) {
+        width = rect.width;
+      }
+      if (rect.height > height) {
+        height = rect.height;
+      }
+
+      if (isHidden) {
+        jElm.addClass("hidden");
+      }
+    }
+    return {
+      width: width,
+      height: height,
+    };
+  }
+
+  /**
+   * Removes the temporary container, thus removing the animation from the DOM. 
+   * @private
+   */
+  #tearDown() {
+    const thisIndex = game.strive.activeAnims.indexOf(this);
+    if (thisIndex >= 0) {
+      game.strive.activeAnims.splice(thisIndex, 1);
+    }
+
+    if (ValidationUtil.isDefined(this.#container)) {
+      this.#container.remove();
+      this.#container = null;
+    }
+
+    for (const [element, wasVisible] of this.#originalElements.entries()) {
+      if (wasVisible) {
+        $(element).removeClass("hidden");
+      }
+    }
   }
 
   /**
@@ -177,7 +268,7 @@ export default class BaseAnimation {
    */
   #cancelConflictingAnims() {
     for (const anim of game.strive.activeAnims) {
-      for (const element of this.elements) {
+      for (const element of this.#originalElements.keys()) {
         if (anim.#hasElement(element)) {
           anim.cancel();
           break;
@@ -188,71 +279,20 @@ export default class BaseAnimation {
 
   /**
    * Returns `true`, if the given element is targeted by this animation. 
+   * 
+   * Used by the `#cancelConflictingAnims` method!
    * @param {JQuery | HTMLElement} element The element to test. 
    * @returns {Boolean} `true`, if the given element is targeted by this animation. 
    * @private
    */
   #hasElement(element) {
     const nonJqueryElm = ValidationUtil.isDefined(element.length) ? element[0] : element;
-    for (const element of this.elements) {
+    for (const element of this.#originalElements.keys()) {
       const nonJqueryThisElm = ValidationUtil.isDefined(element.length) ? element[0] : element;
       if (nonJqueryElm == nonJqueryThisElm) {
         return true;
       }
     }
     return false;
-  }
-
-  /**
-   * Creates the container and clones which will be used for the animation. 
-   * @param {Array<JQuery | HTMLElement>} elements The original elements 
-   * upon which the animation is to be executed.
-   * @protected
-   * @virtual
-   */
-  _setup(elements) {
-    if (ValidationUtil.isDefined(this._container)) return;
-
-    const firstElement = elements[0];
-
-    let width = 0;
-    let height = 0;
-    for (const element of this.elements) {
-      $(element).removeClass("hidden");
-      const rect = SheetUtil.getElementRect(element);
-      
-      if (rect.width > width) {
-        width = rect.width;
-      }
-      if (rect.height > height) {
-        height = rect.height;
-      }
-
-      $(element).addClass("hidden");
-    }
-    let style = `width: ${width}px; height: ${height}px;`;
-    const str = `<div id="anim-${this.id}" class="strive ${this.cssClass}" style="${style}"></div>`;
-    $(str).insertBefore(firstElement);
-    this._container = $(`div#anim-${this.id}`);
-
-    this._elements = [];
-    for (const element of elements) {
-      $(element).addClass("hidden");
-      const clone = $(element).clone();
-      clone.appendTo(this._container);
-      this._elements.push(clone);
-    }
-  }
-
-  /**
-   * Removes the temporary container, thus cleaning the DOM of the animation. 
-   * @protected
-   * @virtual
-   */
-  _tearDown() {
-    if (!ValidationUtil.isDefined(this._container)) return;
-
-    this._container.remove();
-    this._container = null;
   }
 }

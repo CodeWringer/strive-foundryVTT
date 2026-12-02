@@ -11,6 +11,26 @@ import DataFieldBridge from "./data-field-bridge.mjs";
  * passed through, as well as the `fromDtoArgs`, which is flattened into the args 
  * object. 
  * 
+ * IMPORTANT: When `dataClass` extends `SyntheticDocument`, you MUST provide the 
+ * `fromDtoArgs`, with property `parentDocument: Document` which points to the 
+ * `Document` instance those represented by this `ArrayDataFieldBridge` are 
+ * embedded within. 
+ * 
+ * @example When `dataClass` extends `SyntheticDocument`:
+ * ```JS
+ * this._expertises = new ArrayDataFieldBridge({
+ *   document: this,
+ *   dataPath: "system.expertises",
+ *   dataClass: ExpertiseDocument,
+ *   fromDtoArgs: {
+ *     parentDocument: this._document,
+ *   },
+ *   onChange: (newValue, oldValue) => {
+ *     this._onChangeCallbacks.invoke("expertises", newValue, oldValue);
+ *   },
+ * });
+ * ```
+ * 
  * @property {Any} value 
  * @property {Document} document
  * @property {String} dataPath Identifies the data field on 
@@ -23,6 +43,9 @@ import DataFieldBridge from "./data-field-bridge.mjs";
  * @method onChange Adds a handler that is invoked when the value changes. Arguments: 
  * * `newValue: Any`
  * * `oldValue: Any`
+ * 
+ * @extends DataFieldBridge Overrides `fromDto` and `toDto`, so that they are no longer 
+ * exposed to users of this class. 
  */
 export default class ArrayDataFieldBridge extends DataFieldBridge {
   /**
@@ -47,7 +70,7 @@ export default class ArrayDataFieldBridge extends DataFieldBridge {
       default: args.default ?? [],
       fromDto: (dtos) => {
         let index = 0;
-        return dtos.map(dto => args.dataClass.fromDto(dto, {
+        return (dtos ?? []).map(dto => args.dataClass.fromDto(dto, {
           index: index++,
           ...(args.fromDtoArgs ?? {}),
         }));

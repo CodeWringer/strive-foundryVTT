@@ -61,20 +61,17 @@ export default class MomentumActionDocument extends SyntheticDocument {
    */
   #index;
 
-  /**
-   * Returns the default icon image path for this type of document. 
-   * 
-   * @type {String}
-   * @readonly
-   */
+  /** @override */
   get defaultImg() { return "systems/strive/presentation/image/momentum-action.svg"; }
 
-  /**
-   * Returns the class reference of this document. 
-   * @type {MomentumActionDocument}
-   * @readonly
-   */
+  /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.momentumAction.momentumAction"); }
+
+  /** @override */
   get clazz() { return MomentumActionDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.momentum_action; }
 
   /**
    * Returns the content type of this "document". 
@@ -214,16 +211,10 @@ export default class MomentumActionDocument extends SyntheticDocument {
     };
   }
 
-  /**
-   * Returns a data transfer object version of this instance. 
-   * 
-   * IMPORTANT: To avoid problems with recursion, the `parentDocument` field 
-   * **is not and must not** be included!
-   * 
-   * @returns {Object}
-   * @override
-   */
+  /** @override */
   toDto() {
+    // Overridden with intent - we don't want or need `name` or `description` from 
+    // the `SyntheticDocument`! 
     return {
       id: this.id,
       img: this.img,

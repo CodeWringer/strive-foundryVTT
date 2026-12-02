@@ -20,10 +20,13 @@ import ReferenceField from "./reference-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class AssetSlotField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       name: new FoundrySchemaFields.StringField(),
-      containedAsset: new ReferenceField(),
+      containedAsset: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
       group: new FoundrySchemaFields.StringField({
         nullable: true,
       }),
@@ -46,9 +49,7 @@ export default class AssetSlotField extends FoundrySchemaFields.SchemaField {
           initial: 0,
         }),
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

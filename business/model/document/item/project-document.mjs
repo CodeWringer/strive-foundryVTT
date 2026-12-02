@@ -1,9 +1,10 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import Complication from "../../domain/complication/complication.mjs";
+import ComplicationDocument from "./complication-document.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 
 /**
  * Represents a Project document. 
@@ -42,13 +43,13 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
  * * Read-only.
  * @property {Array<Modifier>} modifiers Modifiers to apply to the `parentDocument`. 
  * 
- * @property {Array<Complication>} complications
+ * @property {Array<ComplicationDocument>} complications
  * @property {Object} progress
  * * Read-only.
  * @property {Number} progress.current
  * @property {Number} progress.increment
  * @property {Number} progress.total
- * @property {Reference} projectSkill
+ * @property {Reference | null} projectSkill
  * @property {Number} pushes
  * @property {Number} quality
  * @property {Number} workRate
@@ -60,10 +61,16 @@ export default class ProjectDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/project-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.project.project"); }
+
+  /** @override */
   get clazz() { return ProjectDocument; }
 
+  /** @override */
+  get type() { return ITEM_TYPES.project; }
+
   /**
-   * @type {Array<Complication>}
+   * @type {Array<ComplicationDocument>}
    */
   get complications() { return this._complications.value; }
   set complications(value) { this._complications.value = value; }
@@ -98,7 +105,7 @@ export default class ProjectDocument extends AuthenticDocument {
   set workRate(value) { this._workRate.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get projectSkill() { return this._projectSkill.value; }
   set projectSkill(value) { this._projectSkill.value = value; }
@@ -125,7 +132,13 @@ export default class ProjectDocument extends AuthenticDocument {
     this._complications = new ArrayDataFieldBridge({
       document: this,
       dataPath: "system.complications",
-      dataClass: Complication,
+      dataClass: ComplicationDocument,
+      fromDtoArgs: {
+        parentDocument: this._document,
+      },
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
+      },
     });
 
     this._progress = {
@@ -146,16 +159,9 @@ export default class ProjectDocument extends AuthenticDocument {
     this._projectSkill = new DataFieldBridge({
       document: this,
       dataPath: "system.projectSkill",
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      default: null,
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
     this._pushes = new DataFieldBridge({
       document: this,
@@ -167,7 +173,7 @@ export default class ProjectDocument extends AuthenticDocument {
     });
     this._workRate = new DataFieldBridge({
       document: this,
-      dataPath: "system.workRate.value",
+      dataPath: "system.workRate",
       default: 1,
     });
   }

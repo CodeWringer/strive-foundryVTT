@@ -1,11 +1,14 @@
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
-import ComplicationListViewModel from "../../component/complication/complication-list-viewmodel.mjs";
+import VisibilityRule from "../../../model/visibility-rule.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
+import ComplicationListViewModel from "../complication/complication-list-viewmodel.mjs";
 
 export default class RecipeContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -13,6 +16,16 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
 
   /** @override */
   get clazz() { return RecipeContentViewModel; }
+
+  /** @override */
+  get visibilityRules() {
+    return super.visibilityRules.concat([
+      new VisibilityRule({
+        selector: "> .complications",
+        shouldBeHidden: () => !this.isEditable && this.document.complications.length < 1,
+      }),
+    ]);
+  }
 
   /**
    * @param {Object} args
@@ -42,9 +55,9 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmQuality = new InputNumberSpinnerViewModel({
       id: "vmQuality",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.quality"),
+        element: "> div > div > .quality",
       }),
       value: this.document.quality,
       onChange: (newValue) => {
@@ -54,9 +67,9 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmRequiredProgress = new InputNumberSpinnerViewModel({
       id: "vmRequiredProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.progress.required"),
+        element: "> div > div > .required-progress",
       }),
       value: this.document.requiredProgress,
       onChange: (newValue) => {
@@ -68,18 +81,21 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       parent: this,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.workRate"),
+        element: "> div > div > .work-rate",
       }),
       min: 0,
-      value: this.document.workRate.value,
+      value: this.document.workRate,
       onChange: (newValue) => {
-        this.document.workRate.value = newValue;
+        this.document.workRate = newValue;
       },
     });
     this.vmProduct = new InputReferenceViewModel({
       id: "vmProduct",
       parent: this,
+      acceptedTypes: [ITEM_TYPES.asset],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.recipe.product"),
+        element: "> div > .product",
       }),
       value: this.document.product,
       onChange: (newValue) => {
@@ -89,21 +105,24 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmProjectSkill = new InputReferenceViewModel({
       id: "vmProjectSkill",
       parent: this,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.skill"),
+        element: "> div > .project-skill",
       }),
       value: this.document.projectSkill,
       onChange: (newValue) => {
         this.document.projectSkill = newValue;
       },
     });
+
+    // Lists
+
     this.vmComplications = new ComplicationListViewModel({
       id: "vmComplications",
       parent: this,
-      value: this.document.complications,
-      onChange: (newValue) => {
-        this.document.complications = newValue;
-      },
+      document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

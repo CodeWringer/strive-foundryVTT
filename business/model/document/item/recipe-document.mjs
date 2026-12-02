@@ -1,9 +1,10 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import Complication from "../../domain/complication/complication.mjs";
+import ComplicationDocument from "./complication-document.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 
 /**
  * @see `RecipeItemData` - Must contain all the fields defined in this data model. 
@@ -40,12 +41,12 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
  * * Read-only.
  * @property {Array<Modifier>} modifiers Modifiers to apply to the `parentDocument`. 
  * 
- * @property {Array<Complication>} complications
+ * @property {Array<ComplicationDocument>} complications
  * @property {Number} requiredProgress
- * @property {Reference} projectSkill
+ * @property {Reference | null} projectSkill
  * @property {Number} quality
  * @property {Number} workRate
- * @property {Reference} product
+ * @property {Reference | null} product
  * 
  * @extends AuthenticDocument
  */
@@ -54,10 +55,16 @@ export default class RecipeDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/recipe-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.recipe.recipe"); }
+
+  /** @override */
   get clazz() { return RecipeDocument; }
 
+  /** @override */
+  get type() { return ITEM_TYPES.recipe; }
+
   /**
-   * @type {Array<Complication>}
+   * @type {Array<ComplicationDocument>}
    */
   get complications() { return this._complications.value; }
   set complications(value) { this._complications.value = value; }
@@ -69,7 +76,7 @@ export default class RecipeDocument extends AuthenticDocument {
   set requiredProgress(value) { this._requiredProgress.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get projectSkill() { return this._projectSkill.value; }
   set projectSkill(value) { this._projectSkill.value = value; }
@@ -87,7 +94,7 @@ export default class RecipeDocument extends AuthenticDocument {
   set workRate(value) { this._workRate.value = value; }
 
   /**
-   * @type {Reference}
+   * @type {Reference | null}
    */
   get product() { return this._product.value; }
   set product(value) { this._product.value = value; }
@@ -102,7 +109,13 @@ export default class RecipeDocument extends AuthenticDocument {
     this._complications = new ArrayDataFieldBridge({
       document: this,
       dataPath: "system.complications",
-      dataClass: Complication,
+      dataClass: ComplicationDocument,
+      fromDtoArgs: {
+        parentDocument: this._document,
+      },
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
+      },
     });
     this._requiredProgress = new DataFieldBridge({
       document: this,
@@ -113,16 +126,8 @@ export default class RecipeDocument extends AuthenticDocument {
       document: this,
       dataPath: "system.projectSkill",
       default: null,
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
     this._quality = new DataFieldBridge({
       document: this,
@@ -131,23 +136,15 @@ export default class RecipeDocument extends AuthenticDocument {
     });
     this._workRate = new DataFieldBridge({
       document: this,
-      dataPath: "system.workRate.value",
+      dataPath: "system.workRate",
       default: 1,
     });
     this._product = new DataFieldBridge({
       document: this,
       dataPath: "system.product",
       default: null,
-      fromDto: (dto) => {
-        return Reference.fromDto(dto);
-      },
-      toDto: (value) => {
-        if (ValidationUtil.isDefined(value)) {
-          return value.toDto();
-        } else {
-          return new Reference();
-        }
-      },
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
     });
   }
 }

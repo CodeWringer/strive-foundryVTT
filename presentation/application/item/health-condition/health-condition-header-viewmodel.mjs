@@ -29,9 +29,9 @@ export default class HealthConditionHeaderViewModel extends BaseItemHeaderViewMo
     this.vmQuantity = new InputSplitNumberSpinnerViewModel({
       id: "vmQuantity",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.healthCondition.quantity"),
+        element: "> .quantity",
       }),
       current: {
         value: this.document.current,

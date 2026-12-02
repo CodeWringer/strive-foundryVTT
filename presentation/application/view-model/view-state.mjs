@@ -83,7 +83,7 @@ export default class ViewState {
    * registered and the view state written out, beforehand. 
    */
   read() {
-    const viewState = this.#source.get(this.id);
+    const viewState = this.#source.get(this.viewModel.id);
     if (viewState !== undefined) {
       this.#apply(viewState);
     }
@@ -95,11 +95,16 @@ export default class ViewState {
 
   /**
    * Stores the current view state. 
+   * 
+   * IMPORTANT: The earliest you may call this method, is in the `activateListeners` method 
+   * of a `ViewModel`! 
+   * You MUSTN'T call it in the constructor, as at that early in time, the `ViewModel`'s id 
+   * isn't yet fully assembled! 
    */
   write() {
     const viewState = this.#get()
     if (ValidationUtil.isDefined(viewState) === true) {
-      this.#source.set(this.id, viewState);
+      this.#source.set(this.viewModel.id, viewState);
     }
     for (const child of this.viewModel.children) {
       child.viewState.write();

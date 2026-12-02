@@ -10,17 +10,18 @@ import ReferenceField from "./reference-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class HealthConditionEffectField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
-      reference: new ReferenceField(),
+  constructor(options = {}) {
+    const fields = {
+      reference: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
       severity: new FoundrySchemaFields.NumberField({
         nullable: false,
         required: true,
         initial: 0,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

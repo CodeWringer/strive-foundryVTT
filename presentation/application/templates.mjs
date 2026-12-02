@@ -47,6 +47,10 @@ export const TEMPLATES = {
         header: `${basePathApplication}/item/asset/asset-header.hbs`,
         content: `${basePathApplication}/item/asset/asset-content.hbs`,
       },
+      complication: {
+        header: `${basePathApplication}/item/complication/complication-header.hbs`,
+        content: `${basePathApplication}/item/complication/complication-content.hbs`,
+      },
       fateCard: {
         header: `${basePathApplication}/item/fate-card/fate-card-header.hbs`,
         content: `${basePathApplication}/item/fate-card/fate-card-content.hbs`,
@@ -116,10 +120,6 @@ export const TEMPLATES = {
       reference: `${basePathComponent}/input-reference/input-reference.hbs`,
       row: `${basePathComponent}/row/row.hbs`,
       image: `${basePathComponent}/input-image/input-image.hbs`,
-      complication: {
-        item: `${basePathComponent}/complication/complication.hbs`,
-        list: `${basePathComponent}/complication/complication-list.hbs`,
-      },
       gradedEffect: {
         item: `${basePathComponent}/graded-effect/graded-effect.hbs`,
         list: `${basePathComponent}/graded-effect/graded-effect-list.hbs`,

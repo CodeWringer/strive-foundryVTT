@@ -1,10 +1,11 @@
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
-import ComplicationListViewModel from "../../component/complication/complication-list-viewmodel.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
+import ComplicationListViewModel from "../complication/complication-list-viewmodel.mjs";
 
 export default class AssetContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -46,6 +47,7 @@ export default class AssetContentViewModel extends BaseItemContentViewModel {
       value: this.document.bulk,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.asset.bulk"),
+        element: "> > > .bulk",
       }),
       onChange: (newValue) => {
         this.document.bulk = newValue;
@@ -58,19 +60,20 @@ export default class AssetContentViewModel extends BaseItemContentViewModel {
       value: this.document.quality,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.asset.quality"),
+        element: "> > > .quality",
       }),
       onChange: (newValue) => {
         this.document.quality = newValue;
       },
     });
+
+    // Lists
+
     this.vmComplications = new ComplicationListViewModel({
       id: "vmComplications",
       parent: this,
-      isEditable: this.isEditable,
-      value: this.document.complications,
-      onChange: (newValue) => {
-        this.document.complications = newValue;
-      },
+      document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

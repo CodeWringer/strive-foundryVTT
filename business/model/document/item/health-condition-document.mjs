@@ -1,3 +1,5 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
 
@@ -44,16 +46,22 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
 export default class HealthConditionDocument extends AuthenticDocument {
   /** @override */
   get defaultImg() { return "systems/strive/presentation/image/health-condition-light.svg"; }
-  
+
+  /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.healthCondition.healthCondition"); }
+
   /** @override */
   get clazz() { return HealthConditionDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.health_condition; }
 
   /**
    * @type {Number}
    */
   get current() { return this._current.value; }
   set current(value) { this._current.value = value; }
-  
+
   /**
    * @type {Number}
    */
@@ -66,7 +74,7 @@ export default class HealthConditionDocument extends AuthenticDocument {
    */
   constructor(args) {
     super(args);
-    
+
     this._current = new DataFieldBridge({
       document: this,
       dataPath: "system.current",

@@ -13,6 +13,7 @@ import InputTextFieldViewModel from "../../component/input-textfield/input-textf
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 
 export default class ExpertiseContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -24,7 +25,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
   get hasDynamicContent() {
     return this.document.gradedEffects.entries > 0 
       || this.document.actionPoints.current > 0
-      || this.document.distance.current !== 0
+      || !this.document.distance.current === 0
       || this.document.targetingType.enabled
       || this.document.obstacle.enabled
       ;
@@ -34,28 +35,36 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
   get visibilityRules() {
     return super.visibilityRules.concat([
       new VisibilityRule({
-        selector: "> div > .dynamic-content",
+        selector: "> div > .divider1",
         shouldBeHidden: () => !this.isEditable && !this.hasDynamicContent,
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .action-points",
-        shouldBeHidden: () => !this.isEditable && this.document.actionPoints.current < 1,
-      }),
-      new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .distance",
-        shouldBeHidden: () => !this.isEditable && this.document.distance.current === 0,
-      }),
-      new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .targeting-type",
-        shouldBeHidden: () => !this.isEditable && this.document.targetingType.current.name === TARGETING_TYPES.none.name,
-      }),
-      new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .obstacle",
-        shouldBeHidden: () => !this.isEditable && !this.document.obstacle.enabled,
+        selector: "> div > .divider2",
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
       new VisibilityRule({
         selector: "> div > .graded-effects",
-        shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries.length === 0,
+        shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries.length < 1,
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .action-points",
+        shouldBeHidden: () => !this.isEditable && this.document.actionPoints.current < 1,
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .distance",
+        shouldBeHidden: () => !this.isEditable && this.document.distance.current === 0,
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .targeting-type",
+        shouldBeHidden: () => !this.isEditable && this.document.targetingType.current.name === TARGETING_TYPES.none.name,
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .obstacle",
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current),
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .opposed-by",
+        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
     ]);
   }
@@ -77,7 +86,6 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),
@@ -92,6 +100,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.actionPoints.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.actionPoints"),
+        element: "> div > div > .action-points",
       }),
       onChange: (newValue) => {
         this.document.actionPoints.current = newValue;
@@ -103,6 +112,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.distance.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.distance"),
+        element: "> div > div > .distance",
       }),
       onChange: (newValue) => {
         this.document.distance.current = newValue;
@@ -125,6 +135,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
           StringUtil.getLoca("system.domain.targetingType.targetingTypeOf"),
           currentTargetingType.localizedValue,
         ),
+        element: "> div > div > .targeting-type",
       }),
       onChange: (newValue) => {
         this.document.targetingType.current = TARGETING_TYPES[newValue.value];
@@ -137,6 +148,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       value: this.document.obstacle.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.obstacle"),
+        element: "> div > div > .obstacle",
       }),
       onChange: (newValue) => {
         this.document.obstacle.current = newValue;
@@ -146,8 +158,10 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       id: "vmOpposedBy",
       parent: this,
       value: this.document.opposedBy.current,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.expertise.opposedBy"),
+        element: "> div > div > .opposed-by",
       }),
       onChange: (newValue) => {
         this.document.opposedBy.current = newValue;

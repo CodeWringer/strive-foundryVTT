@@ -1,6 +1,7 @@
 import { Callbacks } from "../../../common/callbacks.mjs";
 import { ExtenderUtil } from "../../../common/util/extender-util.mjs";
 import { PropertyUtil } from "../../../common/util/property-utility.mjs";
+import { StringUtil } from "../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
 import AtReferencer from "../../search/at-referencer.mjs";
 import ArrayDataFieldBridge from "./data-bridge/array-data-field-bridge.mjs";
@@ -29,9 +30,12 @@ import DocumentUpdater from "./document-updater/document-updater.mjs";
  * Inheritors _should_ override:
  * * `get parentDocument`
  * * `get system`
+ * * `get defaultImg`
+ * * `get defaultName`
  * 
  * @property {Document} clazz
  * @property {String} defaultImg
+ * @property {String} defaultName
  * @property {String} id
  * @property {String} type
  * @property {Object | undefined | null} pack
@@ -59,10 +63,19 @@ export default class Document {
    * Returns the default icon image path for this type of document. 
    * 
    * @type {String}
-   * @abstract
+   * @virtual
    * @readonly
    */
-  get defaultImg() { throw Error("Not implemented"); }
+  get defaultImg() { return "systems/strive/presentation/image/bag-light.svg"; }
+
+  /**
+   * Returns the default name for type of document. 
+   * 
+   * @type {String}
+   * @virtual
+   * @readonly
+   */
+  get defaultName() { return StringUtil.getLoca("system.general.name.documentDefault"); }
 
   /**
    * Returns the id of the document. 

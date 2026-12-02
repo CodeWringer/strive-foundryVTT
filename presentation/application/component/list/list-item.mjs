@@ -15,8 +15,8 @@ export default class ListItem {
    * @param {Object | undefined} args.document 
    * @param {String | undefined} args.id 
    * @param {DynamicComponent | undefined} args.content 
-   * @param {Function<Application> | undefined} args.openSheet When invoked, is expected to create 
-   * a new Application that represents the list item, which MUST return the Application instance. 
+   * @param {Function<GeneralApplication> | undefined} args.openSheet When invoked, is expected to 
+   * return a `GeneralApplication` that represents the list item. 
    */
   constructor(args = {}) {
     ValidationUtil.validateOrThrow(args, ["header"]);

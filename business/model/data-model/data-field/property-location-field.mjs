@@ -1,3 +1,4 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { UuidUtil } from "../../../../common/util/uuid-utility.mjs";
 import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrapper.mjs";
 import ReferenceField from "./reference-field.mjs";
@@ -12,8 +13,8 @@ import ReferenceField from "./reference-field.mjs";
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class PropertyLocationField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       id: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
@@ -22,15 +23,13 @@ export default class PropertyLocationField extends FoundrySchemaFields.SchemaFie
       name: new FoundrySchemaFields.StringField({
         nullable: false,
         required: true,
-        initial: "Unknown", // TODO: loca
+        initial: StringUtil.getLoca("system.item.asset.location.unknownLocation"),
       }),
       assets: new FoundrySchemaFields.ArrayField(new ReferenceField(), {
         nullable: false,
         initial: [],
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

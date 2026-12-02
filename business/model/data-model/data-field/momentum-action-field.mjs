@@ -1,9 +1,12 @@
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { UuidUtil } from "../../../../common/util/uuid-utility.mjs";
 import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrapper.mjs";
 
 /**
  * Declares a Momentum Action. 
  * 
+ * @property {FoundrySchemaFields.StringField} id
+ * @property {FoundrySchemaFields.StringField} img
  * @property {FoundrySchemaFields.SchemaField} desperate
  * @property {FoundrySchemaFields.StringField} desperate.img
  * @property {FoundrySchemaFields.StringField} desperate.name
@@ -18,8 +21,17 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class MomentumActionField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
+      id: new FoundrySchemaFields.StringField({
+        nullable: false,
+        required: true,
+        initial: UuidUtil.createUuid(),
+      }),
+      img: new FoundrySchemaFields.StringField({
+        nullable: false,
+        initial: "",
+      }),
       desperate: new FoundrySchemaFields.SchemaField({
         name: new FoundrySchemaFields.StringField({
           nullable: false,
@@ -66,9 +78,7 @@ export default class MomentumActionField extends FoundrySchemaFields.SchemaField
           initial: "",
         }),
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

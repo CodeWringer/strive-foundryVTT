@@ -10,8 +10,6 @@ import CustomProseMirrorMenu from "./input-rich-text/custom-prose-mirror-menu.mj
 import InputReferenceViewModel from "./input-reference/input-reference-viewmodel.mjs";
 import InputSplitNumberSpinnerViewModel from "./input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
 import InputImageViewModel from "./input-image/input-image-viewmodel.mjs";
-import ComplicationListViewModel from "./complication/complication-list-viewmodel.mjs";
-import ComplicationViewModel from "./complication/complication-viewmodel.mjs";
 import { DropDownOption } from "./button-dropdown/dropdown-option.mjs";
 import ButtonDropDownViewModel from "./button-dropdown/button-dropdown-viewmodel.mjs";
 import AbilityLevelViewModel from "./ability-level/ability-level-viewmodel.mjs";
@@ -22,6 +20,7 @@ import ListItemViewModel from "./list/list-item-viewmodel.mjs";
 import ListSeparator from "./list/list-separator.mjs";
 import ListItem from "./list/list-item.mjs";
 import TextButtonViewModel from "./text-button/text-button-viewmodel.mjs";
+import { LIST_HEADER_TYPES, ListHeaderType } from "./list/list-header-types.mjs";
 
 /**
  * Wraps the `presentation.application.component` module. 
@@ -43,8 +42,6 @@ export const component = {
   InputSplitNumberSpinnerViewModel: InputSplitNumberSpinnerViewModel,
   InputReferenceViewModel: InputReferenceViewModel,
   InputImageViewModel: InputImageViewModel,
-  ComplicationViewModel: ComplicationViewModel,
-  ComplicationListViewModel: ComplicationListViewModel,
   AbilityLevelViewModel: AbilityLevelViewModel,
   GradedEffectViewModel: GradedEffectViewModel,
   GradedEffectListViewModel: GradedEffectListViewModel,
@@ -52,6 +49,8 @@ export const component = {
   ListViewModel: ListViewModel,
   ListSeparator: ListSeparator,
   ListItem: ListItem,
+  ListHeaderType: ListHeaderType,
+  LIST_HEADER_TYPES: LIST_HEADER_TYPES,
   /**
    * Initialization, which MUST be called during system setup!
    */

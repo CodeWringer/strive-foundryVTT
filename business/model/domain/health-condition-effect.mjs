@@ -5,7 +5,7 @@ import Reference from "./reference.mjs";
 /**
  * Represents a Health Condition to be applied through programmatic means. 
  * 
- * @property {Reference} reference Reference to a Health Condition Item 
+ * @property {Reference | null} reference Reference to a Health Condition Item 
  * that is to be applied. 
  * @property {Number} severity The degree of the Health Condition to apply. 
  * 
@@ -29,7 +29,7 @@ export default class HealthConditionEffect extends Persistable {
 
   /**
    * @param {Object} args 
-   * @param {Reference} args.reference Reference to a Health Condition Item 
+   * @param {Reference | null} args.reference Reference to a Health Condition Item 
    * that is to be applied. 
    * @param {Number | undefined} args.severity The degree of the Health Condition to apply. 
    */

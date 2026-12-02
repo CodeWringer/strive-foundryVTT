@@ -1,5 +1,4 @@
 import { DOCUMENT_COLLECTION_SOURCES } from "../../../../business/model/document/document-fetcher/document-collection-source.mjs";
-import DocumentFetcher from "../../../../business/model/document/document-fetcher/document-fetcher.mjs";
 import { GENERAL_DOCUMENT_TYPES } from "../../../../business/model/document/general-document-types.mjs";
 import Reference from "../../../../business/model/domain/reference.mjs";
 import { Search, SEARCH_MODES, SearchItem } from "../../../../business/search/search.mjs";
@@ -35,40 +34,32 @@ export default class InputReferenceViewModel extends InputViewModel {
 
   /**
    * @type {Reference | null}
+   * @override
    */
-  get value() { return super.value; }
+  get value() { return super.value ?? null; }
   /**
    * @param {Reference | null} value 
+   * @override
    */
   set value(value) {
     super.value = value;
-
-    const readModeElement = this.element.find("> .read-mode");
-    readModeElement.empty();
-
-    let newContent = "";
-    if (ValidationUtil.isDefined(this.value)) {
-      this.#inputElement.val(this.value.name);
-      newContent = `<span class="flex-grow">${value.name}</span><i class="ico ico-chain-link lg"></i>`;
-    } else {
-      this.#inputElement.val("");
-      newContent = `<span class="flex-grow"></span><i class="ico ico-chain-link-broken lg"></i>`;
-    }
-    readModeElement.append(newContent);
-
-    new Promise(async (resolve) => {
-      this._referenced = await this.getReferenced();
-      this._updateIcon();
-      resolve();
-    });
+    this.#updateReference();
   }
 
   /**
-   * Returns the maximum number of search results to display. 
+   * Returns the maximum number of search suggestion results to display. 
    * @type {Number}
    * @readonly
    */
-  get maxNumberOfEntries() { return 5; }
+  get maxNumberOfSuggestions() { return 5; }
+  
+  /**
+   * Returns the minimum number of characters the input must contain to 
+   * enable showing search suggestion. 
+   * @type {Number}
+   * @readonly
+   */
+  get minCharactersForSuggestions() { return 3; }
 
   /**
    * Initialized late - in `activateListeners`!
@@ -84,14 +75,6 @@ export default class InputReferenceViewModel extends InputViewModel {
    * @readonly
    * @private
    */
-  #inputElement = undefined;
-
-  /**
-   * Initialized late - in `activateListeners`!
-   * @type {JQuery}
-   * @readonly
-   * @private
-   */
   #clearButtonElement = undefined;
 
   /**
@@ -99,6 +82,25 @@ export default class InputReferenceViewModel extends InputViewModel {
    * @private
    */
   #isMenuOpen = false;
+
+  /**
+   * Used as a fix for `focusout` events causing list item click callbacks not being correctly triggered. 
+   * @type {Boolean}
+   * @private
+   */
+  #isHoveringMenu = false;
+
+  /**
+   * @type {GameSystemItem | GameSystemActor | null}
+   * @private
+   */
+  #referencedDocument = null;
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isInteractible = false;
 
   /**
    * @param {Object} args
@@ -140,82 +142,56 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.acceptedTypes = args.acceptedTypes ?? [];
     this.dragDropHandler = new DragDropHandler({
       mayReceive: (data) => {
-        if (this.acceptedTypes.length > 0 && !ArrayUtil.arrayContains(this.acceptedTypes, data.type)) return false;
+        if (!ValidationUtil.isDefined(data) || !this.#getIsAcceptedType(data.type)) return false;
         return this.isEditable;
       },
       onReceive: (event, data) => {
-        this.value = new Reference({
-          uuid: data.id,
-          name: data.name,
-        });
+        if (ValidationUtil.isDefined(data) && (ValidationUtil.isDefined(data.id) || ValidationUtil.isDefined(data.name))) {
+          this.value = new Reference({
+            uuid: data.id,
+            name: data.name,
+          });
+        } else {
+          this.value = null;
+        }
       },
     });
     this.placeholder = args.placeholder ?? "";
   }
 
-  /**
-   * @override
-   * 
-   * @throws {Error} UnknownException Thrown if the current option could not be set correctly. 
-   */
+  /** @override */
   async activateListeners(html) {
     await super.activateListeners(html);
 
-    this._referenced = await this.getReferenced();
-    this._updateIcon();
+    await this.#updateReference();
 
     this.dragDropHandler.activateListeners(this.element);
 
-    this.#menuElement = $(this.element).find(`menu#${this.id}-menu`);
-    for (let i = 0; i < this.maxNumberOfEntries; i++) {
-      this.#menuElement.append(`<li class="grid-2col hidden" style="max-width: 50rem;" data-index="${i}"></li>`);
-      const menuItem = this.#menuElement.find(`li[data-index=${i}]`);
-      $(menuItem).click((event) => {
-        event.preventDefault();
+    this.#setUpMenu();
 
-        const id = $(menuItem).attr("data-id");
-        const selected = this._searchableItems.find(it => it.id === id);
-
-        if (this.acceptedTypes.length > 0 && !ArrayUtil.arrayContains(this.acceptedTypes, selected.type)) return;
-
-        this.value = new Reference({
-          uuid: selected.id,
-          name: selected.name,
-        });
-
+    this.inputElement.on("focusout", (event) => {
+      event.preventDefault();
+      if (!this.#isHoveringMenu) {
         this.closeMenu();
-      });
-    }
-    // These event handlers ensure a click on a menu item doesn't cause the menu to be closed 
-    // in the "focusout" handler, which would prevent the click events from firing correctly. 
-    this.#menuElement.on("mouseenter", (event) => {
-      this._hoverOverMenu = true;
-    });
-    this.#menuElement.on("mouseleave", (event) => {
-      this._hoverOverMenu = false;
-    });
-
-    this.#inputElement = $(this.element).find("input");
-    this.#inputElement.on("focus", () => {
-      this.openMenu();
-    });
-    this.#inputElement.on("focusout", (event) => {
-      if (!this._hoverOverMenu) {
-        this.closeMenu();
-        if (!ValidationUtil.isDefined(this._referenced)) {
+        if (ValidationUtil.isDefined(this.#referencedDocument)) {
+          // Ensures the user can't leave half-completed references. 
+          this.inputElement.val(this.value.name);
+        } else {
           // Ensures an unconfirmed reference isn't left half-completed. 
           this.value = null;
-        } else {
-          // Ensures the user can't leave half-completed references. 
-          this.#inputElement.val(this.value.name);
         }
       }
-
     });
-    this.#inputElement.on("input", async (event) => {
-      this.updateOptions();
+    this.inputElement.on("input", async (event) => {
+      event.preventDefault();
+      this.#updateMenuOptions();
+      if ((this.inputElement.val() + "").length >= this.minCharactersForSuggestions) {
+        this.openMenu();
+      } else {
+        this.closeMenu();
+      }
     });
-    this.#inputElement.on("keydown", (event) => {
+    this.inputElement.on("keydown", (event) => {
       if (event.key === "ArrowDown" || event.key === "Enter") {
         event.preventDefault();
         this.#menuElement.find("li").first().focus();
@@ -229,6 +205,14 @@ export default class InputReferenceViewModel extends InputViewModel {
       this.value = null;
       this.closeMenu();
     });
+
+    const readModeElement = this.element.find("> .read-mode");
+    readModeElement.click((event) => {
+      event.preventDefault();
+      if (this.#isInteractible) {
+        this.#referencedDocument.sheet.render(true);
+      }
+    });
   }
 
   /** @override */
@@ -236,74 +220,6 @@ export default class InputReferenceViewModel extends InputViewModel {
     super.dispose();
     this.closeMenu();
     this.dragDropHandler.dispose();
-  }
-
-  /**
-   * Returns the referenced document instance, if possible. 
-   * @returns {Promise<Document | null>}
-   * @async
-   * @protected
-   */
-  async getReferenced() {
-    if (ValidationUtil.isDefined(this.value)) {
-      let id = null;
-
-      if (ValidationUtil.isDefined(this.value.uuid)) {
-        const idParts = this.value.uuid.split(".");
-        id = idParts[idParts.length - 1];
-      }
-      
-      return await new DocumentFetcher().find({
-        id: id,
-        name: this.value.name,
-      });
-    } else {
-      return null;
-    }
-  }
-
-  /**
-   * Searches for and lists all documents whose name matches the string the user has entered. 
-   * @protected
-   */
-  updateOptions() {
-    const inputValue = this.#inputElement.val();
-
-    if ((inputValue + "").length < 3) {
-      return;
-    }
-
-    this._searchableItems = this._getAllSearchableItems();
-    const searchItems = this._searchableItems.map(it => new SearchItem({
-      id: it.id,
-      term: it.name,
-    }));
-    const scores = new Search().search({
-      searchItems: searchItems,
-      searchTerm: this.#inputElement.val(),
-      searchMode: SEARCH_MODES.FUZZY,
-    });
-    let top = ArrayUtil.arrayTake(scores, 0, this.maxNumberOfEntries);
-    top = ArrayUtil.arrayTakeWhen(top, (it) => it.score > 0 && it.deviation < 3);
-    const topMapped = top.map(it => this._searchableItems.find(searchableItem => it.id === searchableItem.id));
-
-    const menuItems = this.#menuElement.find("> li");
-    for (let i = 0; i < menuItems.length; i++) {
-      const menuItem = menuItems[i];
-
-      if (i < topMapped.length) {
-        const topMappedItem = topMapped[i];
-        const sourceLoca = StringUtil.format2(StringUtil.getLoca("system.general.reference.referenceFrom"), {
-          type: StringUtil.getLoca(`TYPES.Item.${topMappedItem.type}`),
-          pack: topMappedItem.pack,
-        });
-        $(menuItem).attr("data-id", topMappedItem.id);
-        $(menuItem).html(`<span>${topMappedItem.name}</span><span class="font-size-sm"> (${sourceLoca})</span>`);
-        $(menuItem).removeClass("hidden");
-      } else {
-        $(menuItem).addClass("hidden");
-      }
-    }
   }
 
   /**
@@ -317,7 +233,7 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.#menuElement.detach();
     $("body").append(this.#menuElement);
 
-    const rect = SheetUtil.getElementRect(this.#inputElement);
+    const rect = SheetUtil.getElementRect(this.inputElement);
     const left = rect.left;
     const top = rect.bottom;
 
@@ -341,24 +257,43 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.#isMenuOpen = false;
   }
 
-  /**
-   * Toggles the current state. 
-   * @protected
-   */
-  toggleMenu() {
-    if (this.#isMenuOpen) {
-      this.closeMenu();
+  /** @override */
+  _updateReadModeValue() {
+    const readModeElement = this.element.find("> .read-mode");
+    readModeElement.empty();
+
+    let newContent = "";
+    if (ValidationUtil.isDefined(this.value)) {
+      this.inputElement.val(this.value.name);
+      newContent = `<span class="flex-grow">${this.value.name}</span><i class="ico ico-chain-link lg"></i>`;
     } else {
-      this.openMenu();
+      this.inputElement.val("");
+      newContent = `<span class="flex-grow"></span><i class="ico ico-chain-link-broken lg"></i>`;
     }
+    readModeElement.append(newContent);
+  }
+
+  /**
+   * @returns {Promise<void>}
+   * @private
+   * @async
+   */
+  async #updateReference() {
+    if (ValidationUtil.isDefined(this.value)) {
+      this.#referencedDocument = await this.value.getReferenced();
+    } else {
+      this.#referencedDocument = null;
+    }
+    this.#updateIcon();
+    this.#updateInteractibility();
   }
 
   /**
    * @private
    */
-  _updateIcon() {
+  #updateIcon() {
     const iconElements = this.element.find("i.ico");
-    if (ValidationUtil.isDefined(this._referenced)) {
+    if (ValidationUtil.isDefined(this.#referencedDocument)) {
       iconElements.removeClass("ico-chain-link-broken");
       iconElements.addClass("ico-chain-link");
     } else {
@@ -368,15 +303,76 @@ export default class InputReferenceViewModel extends InputViewModel {
   }
 
   /**
-   * @returns {Promise<Array<Object>>}
    * @private
    */
-  _getAllSearchableItems() {
+  #updateInteractibility() {
+    const readModeElement = this.element.find("> .read-mode");
+
+    if (ValidationUtil.isDefined(this.#referencedDocument)) {
+      readModeElement.addClass("interactible");
+      this.#isInteractible = true;
+    } else {
+      readModeElement.removeClass("interactible");
+      this.#isInteractible = false;
+    }
+  }
+
+  /**
+   * @private
+   */
+  #setUpMenu() {
+    this.#menuElement = $(this.element).find(`menu#${this.id}-menu`);
+    for (let i = 0; i < this.maxNumberOfSuggestions; i++) {
+      this.#menuElement.append(`<li class="grid-2col hidden" style="max-width: 50rem;" data-index="${i}"></li>`);
+      const menuItem = this.#menuElement.find(`li[data-index=${i}]`);
+      $(menuItem).click((event) => {
+        event.preventDefault();
+
+        const id = $(menuItem).attr("data-id");
+        const selected = this._searchableItems.find(it => it.id === id);
+
+        if (this.#getIsAcceptedType(selected.type)) return;
+
+        this.value = new Reference({
+          uuid: selected.id,
+          name: selected.name,
+        });
+
+        this.closeMenu();
+      });
+    }
+    // These event handlers ensure a click on a menu item doesn't cause the menu to be closed 
+    // in the "focusout" handler, which would prevent the click events from firing correctly. 
+    this.#menuElement.on("mouseenter", (event) => {
+      this.#isHoveringMenu = true;
+    });
+    this.#menuElement.on("mouseleave", (event) => {
+      this.#isHoveringMenu = false;
+    });
+  }
+
+  /**
+   * @param {String} type 
+   * @returns {Boolean}
+   */
+  #getIsAcceptedType(type) {
+    if (this.acceptedTypes.length === 0 || ArrayUtil.arrayContains(this.acceptedTypes, type)) {
+      return true
+    } else {
+      return false;
+    }
+  }
+
+  /**
+   * @returns {Promise<Array<DocumentMetadata>>}
+   * @private
+   */
+  #getAllSearchableItems() {
     const result = [];
     for (const item of game.items) {
-      if (!ArrayUtil.arrayContains(this.acceptedTypes, item.type)) continue;
+      if (!this.#getIsAcceptedType(item.type)) continue;
 
-      result.push(({
+      result.push(new DocumentMetadata({
         id: item.uuid ?? item.id,
         name: item.name,
         source: DOCUMENT_COLLECTION_SOURCES.world,
@@ -386,9 +382,9 @@ export default class InputReferenceViewModel extends InputViewModel {
     }
 
     for (const actor of game.actors) {
-      if (!ArrayUtil.arrayContains(this.acceptedTypes, item.type)) continue;
+      if (!this.#getIsAcceptedType(actor.type)) continue;
 
-      result.push(({
+      result.push(new DocumentMetadata({
         id: actor.uuid ?? actor.id,
         name: actor.name,
         source: DOCUMENT_COLLECTION_SOURCES.world,
@@ -401,9 +397,9 @@ export default class InputReferenceViewModel extends InputViewModel {
       if (pack.metadata.type !== GENERAL_DOCUMENT_TYPES.ITEM) continue;
 
       for (const index of pack.index) {
-        if (!ArrayUtil.arrayContains(this.acceptedTypes, index.type)) continue;
+        if (!this.#getIsAcceptedType(index.type)) continue;
 
-        result.push(({
+        result.push(new DocumentMetadata({
           id: index.uuid,
           name: index.name,
           source: DOCUMENT_COLLECTION_SOURCES.allCompendia,
@@ -413,5 +409,72 @@ export default class InputReferenceViewModel extends InputViewModel {
       }
     }
     return result;
+  }
+
+  /**
+   * Searches for and lists all documents whose name matches the string the user has entered. 
+   * @private
+   */
+  #updateMenuOptions() {
+    const inputValue = this.inputElement.val();
+
+    if ((inputValue + "").length < this.minCharactersForSuggestions) {
+      return;
+    }
+
+    this._searchableItems = this.#getAllSearchableItems();
+    const searchItems = this._searchableItems.map(it => new SearchItem({
+      id: it.id,
+      term: it.name,
+    }));
+    const scores = new Search().search({
+      searchItems: searchItems,
+      searchTerm: this.inputElement.val(),
+      searchMode: SEARCH_MODES.FUZZY,
+    });
+    let top = ArrayUtil.arrayTake(scores, 0, this.maxNumberOfSuggestions);
+    top = ArrayUtil.arrayTakeWhen(top, (it) => it.score > 0 && it.deviation < 3);
+    const topMapped = top.map(it => this._searchableItems.find(searchableItem => it.id === searchableItem.id));
+
+    const menuItems = this.#menuElement.find("> li");
+    for (let i = 0; i < menuItems.length; i++) {
+      const menuItem = menuItems[i];
+      const menuItemElm = $(menuItem);
+
+      if (i < topMapped.length) {
+        const topMappedItem = topMapped[i];
+        const sourceLoca = StringUtil.format2(StringUtil.getLoca("system.general.reference.referenceFrom"), {
+          type: StringUtil.getLoca(`TYPES.Item.${topMappedItem.type}`),
+          pack: topMappedItem.pack,
+        });
+        menuItemElm.attr("data-id", topMappedItem.id);
+        menuItemElm.html(`<span>${topMappedItem.name}</span><span class="font-size-sm"> (${sourceLoca})</span>`);
+        menuItemElm.removeClass("hidden");
+      } else {
+        menuItemElm.addClass("hidden");
+      }
+    }
+  }
+}
+
+/**
+ * @private
+ */
+class DocumentMetadata {
+  /**
+   * @param {Object} args 
+   * @param {String} args.id 
+   * @param {String} args.name 
+   * @param {DocumentCollectionSource} args.source 
+   * @param {String} args.pack 
+   * @param {String} args.type 
+   */
+  constructor(args = {}) {
+    this.id = args.id;
+    this.name = args.name;
+    this.source = args.source;
+    this.pack = args.pack;
+    this.type = args.type;
+    ValidationUtil.validateOrThrow(args, ["id", "name", "source", "pack", "type"]);
   }
 }

@@ -58,7 +58,6 @@ export default class HealthStatesSettingsDialogViewModel extends ViewModel {
     
     // Load state. 
     this.stateSettings = GameSystemWorldSettings.get(GameSystemWorldSettings.KEY_HEALTH_SETTINGS);
-    this.viewState.read();
 
     // Prepare data for system default health state visibilities. 
     this._stateVisibilityItems = this._getHealthStateVisibilityViewModels();

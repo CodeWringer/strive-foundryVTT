@@ -28,7 +28,6 @@ export default class MomentumActionContentViewModel extends BaseItemContentViewM
     this.vmDesperateDescription = new InputRichTextViewModel({
       id: "vmDesperateDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.desperate.description"),
       }),
@@ -40,7 +39,6 @@ export default class MomentumActionContentViewModel extends BaseItemContentViewM
     this.vmHeroicDescription = new InputRichTextViewModel({
       id: "vmHeroicDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.heroic.description"),
       }),

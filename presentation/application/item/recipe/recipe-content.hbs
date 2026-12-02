@@ -3,41 +3,43 @@ viewModel: RecipeContentViewModel
 --}}
 <div class="pad-h-md">
   {{!-- Description --}}
-  {{> inputRichText viewModel=viewModel.vmDescription cssClass="pad-md" }}
+  {{> inputRichText viewModel=viewModel.vmDescription cssClass="" }}
   <span class="h-divider"></span>
   <div class="flex flex-row flex-middle auto-margin-h-md">
     {{!-- Quality --}}
-    <div class="flex flex-row flex-middle">
+    <div class="quality flex flex-row flex-middle">
       <i class="ico ico-quality xl"></i>
-      {{> inputNumberSpinner viewModel=viewModel.vmQuality cssClass="width-lg" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmQuality cssClass="max-width-lg" }}
     </div>
-    {{!-- Total Progress --}}
-    <span class="v-divider"></span>
-    <div class="flex flex-row flex-middle auto-margin-h-md">
+    {{!-- Required Progress --}}
+    <div class="required-progress flex flex-row flex-middle auto-margin-h-md">
+      <span class="v-divider"></span>
       <span class="font-size-lg">{{localize "system.item.projectAndRecipe.progress.increment.abbreviation"}}</span>
-      {{> inputNumberSpinner viewModel=viewModel.vmRequiredProgress cssClass="width-lg" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmRequiredProgress cssClass="max-width-lg" }}
     </div>
     {{!-- Work-Rate --}}
-    <span class="v-divider"></span>
-    <div class="flex flex-row flex-middle auto-margin-h-md">
+    <div class="work-rate flex flex-row flex-middle auto-margin-h-md">
+      <span class="v-divider"></span>
       <i class="ico ico-time xl"></i>
-      {{> inputNumberSpinner viewModel=viewModel.vmWorkRate cssClass="width-md" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmWorkRate cssClass="max-width-md" }}
       <span class="font-size-lg margin-l-sm">/ {{localize "system.general.quarterOfDay.abbreviation"}}</span>
     </div>
   </div>
   <span class="h-divider"></span>
   {{!-- Product --}}
-  <div class="flex flex-row flex-middle flex-grow">
+  <div class="product flex flex-row flex-middle flex-grow">
     <i class="ico ico-bag xl"></i>
     {{> inputReference viewModel=viewModel.vmProduct cssClass="flex-grow" }}
   </div>
   <span class="h-divider"></span>
   {{!-- Project Skill --}}
-  <div class="flex flex-row flex-middle flex-grow">
+  <div class="project-skill flex flex-row flex-middle flex-grow">
     <i class="ico ico-skill xl"></i>
     {{> inputReference viewModel=viewModel.vmProjectSkill cssClass="flex-grow" }}
   </div>
-  {{!-- Complications --}}
+</div>
+{{!-- Complications --}}
+<div class="complications">
   <span class="h-divider"></span>
   {{#with viewModel.vmComplications.clazz.TEMPLATE as |template|}}
   {{> (template) viewModel=../viewModel.vmComplications }}

@@ -10,8 +10,8 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * @extends FoundrySchemaFields.SchemaField
  */
 export default class DriverHistoryEntryField extends FoundrySchemaFields.SchemaField {
-  constructor(fields = {}, { initialValue = null, ...options } = {}) {
-    fields = {
+  constructor(options = {}) {
+    const fields = {
       index: new FoundrySchemaFields.NumberField({
         nullable: false,
         initial: 0,
@@ -22,9 +22,7 @@ export default class DriverHistoryEntryField extends FoundrySchemaFields.SchemaF
       oldValue: new FoundrySchemaFields.HTMLField({
         nullable: true,
       }),
-      ...fields
     };
-    Object.entries(fields).forEach(([k, v]) => !v ? delete fields[k] : null);
     super(fields, options);
   }
 }

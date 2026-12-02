@@ -1,5 +1,6 @@
 import { INJURY_STATES } from "../../../../business/model/domain/const/injury-states.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import VisibilityRule from "../../../model/visibility-rule.mjs";
 import { ChoicesUtil } from "../../../util/choices-utility.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
 import InputSplitNumberSpinnerViewModel from "../../component/input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
@@ -16,6 +17,20 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
 
   /** @override */
   get clazz() { return InjuryHeaderViewModel; }
+
+  /** @override */
+  get visibilityRules() {
+    return super.visibilityRules.concat([
+      new VisibilityRule({
+        selector: "> .progress",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+      new VisibilityRule({
+        selector: "> .state",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+    ]);
+  }
 
   /**
    * @param {Object} args
@@ -34,9 +49,9 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmHealingProgress = new InputSplitNumberSpinnerViewModel({
       id: "vmHealingProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.injury.healProgress"),
+        element: "> div > .progress",
       }),
       current: {
         value: this.document.healProgress.current,
@@ -59,7 +74,6 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmState = new InputDropDownViewModel({
       id: "vmState",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.format(
           StringUtil.getLoca("system.item.injury.state.stateWithCurrent"),

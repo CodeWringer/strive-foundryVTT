@@ -5,10 +5,9 @@
  */
 export const ITEM_TYPES = {
   asset: "asset",
-  /**
-   * Expertises are only pseudo-items. They don't actually have their own 
-   * Item document instances. 
-   */
+  /** Complications are synthetic. */
+  complication: "complication",
+  /** Expertises are synthetic. */
   expertise: "expertise",
   fate_card: "fateCard",
   health_condition: "healthCondition",

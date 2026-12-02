@@ -1,7 +1,28 @@
 import { ValidationUtil } from "../../common/util/validation-utility.mjs";
 import BaseAnim from "./base-anim.mjs";
 
+/**
+ * Represents a "vertical sliding" transition animation, which displaces one 
+ * element with another. 
+ * 
+ * @extends TransitionAnim
+ * 
+ * @example
+ * ```JS
+ * const elmA = $("body > p.classA");
+ * const elmb = $("body > p.classB");
+ * await new SlideDisplaceAnim({
+ *   displacingElement: elmA,
+ *   displacedElement: elmB,
+ * }).execute();
+ * elmA.removeClass("hidden");
+ * elmB.addClass("hidden");
+ * ```
+ */
 export class SlideDisplaceAnim extends BaseAnim {
+  /** @override */
+  get duration() { return 500; }
+
   /** @override */
   get cssClass() { return "displace-anim"; }
 
@@ -18,42 +39,27 @@ export class SlideDisplaceAnim extends BaseAnim {
    */
   constructor(args = {}) {
     super({
+      ...args,
       elements: [
         args.displacingElement,
         args.displacedElement,
       ],
     });
     ValidationUtil.validateOrThrow(args, ["displacingElement", "displacedElement"]);
-    this.displacingElement = args.displacingElement;
-    this.displacedElement = args.displacedElement;
     this.keepCurrentDisplacedVisibility = args.keepCurrentDisplacedVisibility ?? false;
   }
 
   /** @override @inheritdoc */
-  _setup(elements) {
-    super._setup(elements);
+  _onExecute(clonedElements) {
+    const displacingElement = clonedElements[0];
+    const displacedElement = clonedElements[1];
 
-    this._displacingElement = this._elements[0];
-    this._displacedElement = this._elements[1];
-  }
-
-  /** @override @inheritdoc */
-  async _execute() {
-    $(this._displacingElement).addClass("enter");
-    $(this._displacingElement).removeClass("hidden");
+    $(displacingElement).addClass("enter");
+    $(displacingElement).removeClass("hidden");
+    $(displacedElement).addClass("exit");
 
     if (!this.keepCurrentDisplacedVisibility) {
-      $(this._displacedElement).removeClass("hidden");
+      $(displacedElement).removeClass("hidden");
     }
-    $(this._displacedElement).addClass("exit");
-
-    await new Promise(resolve => setTimeout(resolve, 500));
-  }
-
-  /** @override @inheritdoc */
-  _complete() {
-    $(this.displacingElement).removeClass("hidden");
-    $(this.displacedElement).addClass("hidden");
-    super._complete();
   }
 }

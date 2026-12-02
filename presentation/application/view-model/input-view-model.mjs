@@ -62,11 +62,19 @@ export default class InputViewModel extends ValueViewModel {
         new SlideDisplaceAnim({
           displacingElement: editElement,
           displacedElement: readElement,
+          onComplete: () => {
+            editElement.removeClass("hidden");
+            readElement.addClass("hidden");
+          },
         }).execute();
       } else {
         new SlideDisplaceAnim({
           displacingElement: readElement,
           displacedElement: editElement,
+          onComplete: () => {
+            readElement.removeClass("hidden");
+            editElement.addClass("hidden");
+          },
         }).execute();
       }
     } else {
@@ -81,36 +89,12 @@ export default class InputViewModel extends ValueViewModel {
   }
 
   /**
-   * Returns the current value. 
-   * 
-   * @type {Any}
-   */
-  get value() { return super.value; }
-  /**
-   * Sets the current value. 
-   * 
-   * @param {Any} newValue
-   */
-  set value(newValue) {
-    if (this.isDisposed) return;
-
-    super.value = newValue;
-
-    // Update the read-mode value. The edit-mode value is usually already up-to-date as that is 
-    // what the user interacted with to make the value change. 
-    if (ValidationUtil.isDefined(this.inputElement) && this.inputElement.length > 0) {
-      const readElement = this.element.find("> .read-mode");
-      readElement.html(newValue);
-    }
-  }
-
-  /**
    * Returns the actual input element, which may be nested within `this.element`. 
    * @type {JQuery | HTMLElement}
    * @readonly
    * @virtual
    */
-  get inputElement() { return this.element.find("input"); }
+  get inputElement() { return $(this.element).find("input"); }
 
   /**
    * @param {Object} args
@@ -156,16 +140,24 @@ export default class InputViewModel extends ValueViewModel {
     this._suppressAnims = args.suppressAnims ?? false;
 
     this.onInput = new Callbacks();
-    this.onInput.add(args.onInput);
+    if (ValidationUtil.isFunction(args.onInput)) {
+      this.onInput.add(args.onInput);
+    }
 
     this.onFocus = new Callbacks();
-    this.onFocus.add(args.onFocus);
+    if (ValidationUtil.isFunction(args.onFocus)) {
+      this.onFocus.add(args.onFocus);
+    }
 
     this.onFocusLost = new Callbacks();
-    this.onFocusLost.add(args.onFocusLost);
+    if (ValidationUtil.isFunction(args.onFocusLost)) {
+      this.onFocusLost.add(args.onFocusLost);
+    }
 
     this.onClick = new Callbacks();
-    this.onClick.add(args.onClick);
+    if (ValidationUtil.isFunction(args.onClick)) {
+      this.onClick.add(args.onClick);
+    }
   }
 
   /** @override */
@@ -220,5 +212,13 @@ export default class InputViewModel extends ValueViewModel {
     }
 
     this.value = newValue;
+  }
+
+  /** @override */
+  _updateReadModeValue() {
+    if (ValidationUtil.isDefined(this.inputElement) && this.inputElement.length > 0) {
+      const readElement = this.element.find("> .read-mode");
+      readElement.html(this.value);
+    }
   }
 }

@@ -32,7 +32,6 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),
@@ -44,9 +43,9 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmTreatmentObstacle = new InputTextFieldViewModel({
       id: "vmTreatmentObstacle",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.treatment.obstacle"),
+        element: "> div > div > .treatment-obstacle",
       }),
       value: this.document.treatment.obstacle,
       onChange: (newValue) => {
@@ -56,9 +55,9 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmTreatmentSkill = new InputReferenceViewModel({
       id: "vmTreatmentSkill",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.treatment.skill"),
+        element: "> div > div > .treatment-skill",
       }),
       acceptedTypes: [ITEM_TYPES.skill],
       value: this.document.treatment.skill,
@@ -69,9 +68,9 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmTreatmentSuppliesAmount = new InputNumberSpinnerViewModel({
       id: "vmTreatmentSuppliesAmount",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.treatment.supplies.amount"),
+        element: "> div > div > .treatment-supplies > .amount",
       }),
       value: this.document.treatment.requiredSupplies.amount,
       min: 0,
@@ -82,7 +81,6 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmTreatmentSuppliesAsset = new InputReferenceViewModel({
       id: "vmTreatmentSuppliesAsset",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.treatment.supplies.asset"),
       }),

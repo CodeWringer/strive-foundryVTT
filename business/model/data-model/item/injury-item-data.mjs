@@ -20,7 +20,10 @@ export default class InjuryItemData extends BaseItemData {
           initial: "",
           trim: true,
         }),
-        skill: new ReferenceField(),
+        skill: new ReferenceField({
+          nullable: true,
+          initial: null,
+        }),
         requiredSupplies: new FoundrySchemaFields.SchemaField({
           amount: new FoundrySchemaFields.NumberField({
             nullable: false,
@@ -29,7 +32,10 @@ export default class InjuryItemData extends BaseItemData {
             integer: true,
             min: 0,
           }),
-          asset: new ReferenceField(),
+          asset: new ReferenceField({
+            nullable: true,
+            initial: null,
+          }),
         }),
       }),
       healProgress: new FoundrySchemaFields.SchemaField({

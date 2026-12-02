@@ -68,7 +68,7 @@ export default class AbilityLevelViewModel extends InputViewModel {
    * 
    * @param {Number | undefined} args.diceCount Number of dice to display as rollable. 
    * @param {Function | undefined} args.onRoll Invoked when the roll button is clicked. 
-   * @param {ViewModelToolTipDefinition | undefined} args.levelToolTip 
+   * @param {ViewModelToolTipDefinition | undefined} args.toolTip 
    * @param {ViewModelToolTipDefinition | undefined} args.rollButtonToolTip 
    */
   constructor(args = {}) {
@@ -88,7 +88,6 @@ export default class AbilityLevelViewModel extends InputViewModel {
       id: "vmLevelEditMode",
       parent: this,
       value: this.value,
-      toolTip: args.levelToolTip,
       onChange: (newValue) => {
         this.value = newValue;
       },
@@ -96,7 +95,6 @@ export default class AbilityLevelViewModel extends InputViewModel {
     this.vmLevelReadMode = new ViewModel({
       id: "vmLevelReadMode",
       parent: this,
-      toolTip: args.levelToolTip,
     });
 
     this.vmRollReadMode = new TextButtonViewModel({

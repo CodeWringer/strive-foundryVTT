@@ -1,5 +1,6 @@
 import ProjectDocument from "../../../../business/model/document/item/project-document.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import VisibilityRule from "../../../model/visibility-rule.mjs";
 import InputSplitNumberSpinnerViewModel from "../../component/input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
@@ -11,6 +12,16 @@ export default class ProjectHeaderViewModel extends BaseItemHeaderViewModel {
 
   /** @override */
   get clazz() { return ProjectHeaderViewModel; }
+
+  /** @override */
+  get visibilityRules() {
+    return super.visibilityRules.concat([
+      new VisibilityRule({
+        selector: "> .progress",
+        shouldBeHidden: () => !this.isEmbedded,
+      }),
+    ]);
+  }
 
   /**
    * @param {Object} args
@@ -29,9 +40,9 @@ export default class ProjectHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmProgress = new InputSplitNumberSpinnerViewModel({
       id: "vmProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.project.progress.progress"),
+        element: "> .progress",
       }),
       current: {
         value: this.document.progress.current,

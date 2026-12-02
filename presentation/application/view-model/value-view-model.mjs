@@ -13,6 +13,9 @@ import ViewModel from "./view-model.mjs";
  * * `static get TEMPLATE`
  * * `get clazz`
  * 
+ * Inheritors _should_ override:
+ * * `_updateReadModeValue()`
+ * 
  * @property {String} id Unique ID of this view model instance. 
  * * Read-only
  * @property {ViewModel | undefined} parent Optional. Parent ViewModel instance of this instance. 
@@ -66,15 +69,16 @@ export default class ValueViewModel extends ViewModel {
     const oldValue = this.#value;
     this.#value = newValue;
 
-    if (ValidationUtil.isDefined(oldValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.remove)) {
+    if (ValidationUtil.isDefined(oldValue) && ValidationUtil.isDefined(oldValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.remove)) {
       oldValue.onChange.remove(this._onValueInternalChangeId);
     }
-    if (ValidationUtil.isDefined(newValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.add)) {
+    if (ValidationUtil.isDefined(newValue) && ValidationUtil.isDefined(newValue.onChange) && ValidationUtil.isDefined(oldValue.onChange.add)) {
       this._onValueInternalChangeId = newValue.onChange.add((fieldName, newValue, oldValue) => {
         this.onChange.invoke(fieldName, newValue, oldValue);
       });
     }
 
+    this._updateReadModeValue();
     this.onChange.invoke(newValue, oldValue);
   }
 
@@ -110,4 +114,12 @@ export default class ValueViewModel extends ViewModel {
     this.onChange = new Callbacks();
     this.onChange.add(args.onChange);
   }
+
+  /**
+   * Update the read-mode value. The edit-mode value is usually already up-to-date as that is 
+   * what the user interacted with to make the value change. 
+   * @virtual
+   * @protected
+   */
+  _updateReadModeValue() { }
 }

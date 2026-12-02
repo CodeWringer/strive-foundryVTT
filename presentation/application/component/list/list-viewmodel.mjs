@@ -1,14 +1,23 @@
 import { Search, SEARCH_MODES, SearchItem } from "../../../../business/search/search.mjs";
+import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
+import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../business/setting/list-item-expansion-modes.mjs";
+import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
+import { FadeAnim } from "../../../animation/fade-anim.mjs";
+import { SlideFromRightAnim } from "../../../animation/slide-from-right-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
+import BaseItemContentViewModel from "../../item/base/base-item-content-viewmodel.mjs";
+import BaseItemHeaderViewModel from "../../item/base/base-item-header-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs"
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs"
 import ButtonDropDownViewModel from "../button-dropdown/button-dropdown-viewmodel.mjs";
 import { DropDownOption } from "../button-dropdown/dropdown-option.mjs";
+import DynamicComponent from "../dynamic-component/dynamic-component.mjs";
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs";
+import { LIST_HEADER_TYPES, ListHeaderType } from "./list-header-types.mjs";
 import ListItemViewModel from "./list-item-viewmodel.mjs"
 import ListItem from "./list-item.mjs";
 import ListSeparator from "./list-separator.mjs";
@@ -18,6 +27,14 @@ import ListSeparator from "./list-separator.mjs";
  * may be arbitrary. 
  * 
  * @extends ViewModel
+ * 
+ * @virtual Inheritors _should_ override:
+ * * `get contextMenuOptions`
+ * * `_title`
+ * * `_items`
+ * * `_separators`
+ * * `_itemContextMenuOptions`
+ * * `_mapDocument()`
  */
 export default class ListViewModel extends ViewModel {
   /** @override */
@@ -105,7 +122,7 @@ export default class ListViewModel extends ViewModel {
    */
   _itemContextMenuOptions;
   get itemContextMenuOptions() { return this._itemContextMenuOptions; }
-  
+
 
   /**
    * @type {Array<DropDownOption>}
@@ -113,40 +130,69 @@ export default class ListViewModel extends ViewModel {
    */
   #contextMenuOptions;
   get contextMenuOptions() { return this.#contextMenuOptions; }
-  
+
   /**
    * @type {ListItemExpansionMode}
    * @protected
    */
   _itemExpansionMode;
   get itemExpansionMode() { return this._itemExpansionMode; }
-  
+
   /**
    * @type {Boolean}
    * @protected
    */
   _itemsInitiallyExpanded;
   get itemsInitiallyExpanded() { return this._itemsInitiallyExpanded; }
-  
+
   /**
    * @type {Boolean}
    * @protected
    */
   _enableFilter;
   get enableFilter() { return this._enableFilter; }
-  
+
   /**
    * @type {String}
    * @protected
    */
   _searchTerm;
   get searchTerm() { return this._searchTerm; }
+  set searchTerm(value) {
+    this._searchTerm = value;
+    this.#filter();
+  }
+
+  /**
+   * @type {Array<String>}
+   * @protected
+   */
+  _listItemIds = [];
+
+  /**
+   * @type {Boolean}
+   * @protected
+   */
+  _isFirstRender = true;
+
+  /**
+   * @type {Boolean}
+   * @readonly
+   * @protected
+   */
+  get isH1() { return this._headerType.name === LIST_HEADER_TYPES.h1.name; }
 
   /**
    * @type {Array<ListItemViewModel>}
    * @private
    */
   #listItemViewModels = [];
+
+  /**
+   * @type {Array<String>}
+   * @private
+   */
+  #newListItemIds = [];
 
   /**
    * @param {Object} args The arguments object. 
@@ -177,10 +223,14 @@ export default class ListViewModel extends ViewModel {
    * @param {Array<DropDownOption> | undefined} args.contextMenuOptions
    * @param {Array<DropDownOption> | undefined} args.itemContextMenuOptions
    * @param {ListItemExpansionMode | undefined} args.itemExpansionMode
+   * * default is fetched from `GameSystemSettings` -> `GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE` or, 
+   * if that is undefined, `LIST_ITEM_EXPANSION_MODES.window`
    * @param {Boolean | undefined} args.itemsInitiallyExpanded
    * * default `false`
    * @param {Boolean | undefined} args.enableFilter
    * * default `true`
+   * @param {ListHeaderType | undefined} args.headerType
+   * * default `LIST_HEADER_TYPES.h1`
    */
   constructor(args = {}) {
     super(args);
@@ -188,9 +238,18 @@ export default class ListViewModel extends ViewModel {
     this._title = args.title;
     this._separators = args.separators ?? [];
     this._itemContextMenuOptions = args.itemContextMenuOptions ?? [];
-    this._itemExpansionMode = args.itemExpansionMode ?? LIST_ITEM_EXPANSION_MODES.window;
+    this.viewState.register("_listItemIds");
+    this.viewState.register("_isFirstRender");
+    
+    this._itemExpansionMode = args.itemExpansionMode;
+    const settingExpansionMode = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
+    if (ValidationUtil.isDefined(settingExpansionMode)) {
+      this._itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === settingExpansionMode) ?? LIST_ITEM_EXPANSION_MODES.window;
+    }
+
     this._itemsInitiallyExpanded = args.itemsInitiallyExpanded ?? false;
     this._enableFilter = args.enableFilter ?? true;
+    this._headerType = args.headerType ?? LIST_HEADER_TYPES.h1;
     this._items = args.items ?? [];
     this.toSearchableTerm = args.toSearchableTerm ?? ((listItem) => listItem.document.name);
 
@@ -215,19 +274,32 @@ export default class ListViewModel extends ViewModel {
       visible: this.enableFilter,
       onChange: (newValue) => {
         this.searchTerm = newValue;
-        this.#filter(false);
       },
       onFocus: () => {
-        this.element.find(".list-header-start").stop(true, false);
-        this.element.find(".list-header-start").animate({
-          width: "0%",
-        }, 300);
+        if (this.isH1) {
+          this.element.find(".list-header-start").stop(true, false);
+          this.element.find(".list-header-start").animate({
+            width: "0%",
+          }, 300);
+        } else {
+          this.element.find(".list-header-center").stop(true, false);
+          this.element.find(".list-header-center").animate({
+            width: "50%",
+          }, 300);
+        }
       },
       onFocusLost: () => {
-        this.element.find(".list-header-start").stop(true, false);
-        this.element.find(".list-header-start").animate({
-          width: "25%",
-        }, 300);
+        if (this.isH1) {
+          this.element.find(".list-header-start").stop(true, false);
+          this.element.find(".list-header-start").animate({
+            width: "25%",
+          }, 300);
+        } else {
+          this.element.find(".list-header-center").stop(true, false);
+          this.element.find(".list-header-center").animate({
+            width: "75%",
+          }, 300);
+        }
       },
     });
   }
@@ -261,7 +333,7 @@ export default class ListViewModel extends ViewModel {
    */
   setItemExpanded(idOrIndex, state) {
     if (this.itemExpansionMode.name === LIST_ITEM_EXPANSION_MODES.inline_locked.name) return;
-    
+
     const vm = this.getListItemViewModel(idOrIndex);
     vm.isExpanded = state;
   }
@@ -278,17 +350,67 @@ export default class ListViewModel extends ViewModel {
   }
 
   /**
+   * Maps the given `document` to a `ListItem` instance. 
+   * @param {Object} args
+   * @param {Document} args.document The document instance to map to a `ListItem` instance. 
+   * @param {ActorSheet | ItemSheet} args.sheet A currently opened sheet instance. 
+   * @param {BaseItemHeaderViewModel} args.headerViewModelClass The header view model class. 
+   * @param {BaseItemContentViewModel} args.contentViewModelClass The content view model class. 
+   * @param {String | undefined} args.headerTemplateOverride The header template to use. 
+   * * default `BaseItemHeaderViewModel.TEMPLATE`
+   * @param {String | undefined} args.contentTemplateOverride The content template to use. 
+   * * default `BaseItemContentViewModel.TEMPLATE`
+   * @returns {ListItem}
+   * 
+   * @protected
+   * @virtual
+   */
+  _mapDocument(args = {}) {
+    return new ListItem({
+      id: args.document.id,
+      document: args.document,
+      openSheet: async () => {
+        if (ValidationUtil.isFunction(args.document.openSheet)) {
+          return await args.document.openSheet(true);
+        } else {
+          game.strive.logger.warning("openSheet undefined");
+        }
+      },
+      header: new DynamicComponent({
+        template: (args.headerTemplateOverride ?? BaseItemHeaderViewModel.TEMPLATE),
+        viewModelFactory: (parent) => new args.headerViewModelClass({
+          id: "header",
+          parent: parent,
+          document: args.document,
+          sheet: args.sheet,
+        }),
+      }),
+      content: new DynamicComponent({
+        template: (args.contentTemplateOverride ?? BaseItemContentViewModel.TEMPLATE),
+        viewModelFactory: (parent) => new args.contentViewModelClass({
+          id: "content",
+          parent: parent,
+          document: args.document,
+          sheet: args.sheet,
+        }),
+      }),
+    });
+  }
+
+  /**
    * @returns {Promise<void>}
    * @async
    */
   async #render() {
     await this.#prepareItems();
     await this.#renderList();
-    this.#filter(true);
+    this.#applyNewItemAnimations();
+    this.#filter();
   }
 
   /**
    * @returns {Promise<void>}
+   * @private
    * @async
    */
   async #prepareItems() {
@@ -297,14 +419,20 @@ export default class ListViewModel extends ViewModel {
       viewModel.dispose();
     });
 
-    this.#listItemViewModels = this.items.map(item => new ListItemViewModel({
-      id: `listitem-${item.id}`,
-      parent: this,
-      item: item,
-      contextMenuOptions: this.itemContextMenuOptions,
-      expansionMode: this.itemExpansionMode,
-      isExpanded: this.itemsInitiallyExpanded,
-    }));
+    this.#newListItemIds = [];
+    this.#listItemViewModels = this.items.map(item => {
+      if (!ArrayUtil.arrayContains(this._listItemIds, item.id)) {
+        this.#newListItemIds.push(item.id);
+      }
+      return new ListItemViewModel({
+        id: `listitem-${item.id}`,
+        parent: this,
+        item: item,
+        contextMenuOptions: this.itemContextMenuOptions,
+        expansionMode: this.itemExpansionMode,
+        isExpanded: this.itemsInitiallyExpanded,
+      });
+    });
 
     // Prepared items from separators. 
     const preparedSeparators = [];
@@ -342,6 +470,7 @@ export default class ListViewModel extends ViewModel {
 
   /**
    * @returns {Promise<void>}
+   * @private
    * @async
    */
   async #renderList() {
@@ -366,23 +495,61 @@ export default class ListViewModel extends ViewModel {
   }
 
   /**
+   * @returns {Promise<void>}
+   * @private
+   */
+  #applyNewItemAnimations() {
+    const listElm = this.element.find("ul");
+    for (const viewModel of this.#listItemViewModels) {
+
+      const isNew = ArrayUtil.arrayContains(this.#newListItemIds, viewModel.item.id);
+      if (!isNew) continue;
+
+      // Move from new to old list.
+      const i = this.#newListItemIds.indexOf(viewModel.item.id);
+      this.#newListItemIds.splice(i, 1);
+      if (!ArrayUtil.arrayContains(this._listItemIds, viewModel.item.id)) {
+        this._listItemIds.push(viewModel.item.id);
+      }
+
+      // Apply animation
+      if (!this._isFirstRender) {
+        const itemElm = listElm.find(`#${viewModel.id}`);
+        new SlideFromRightAnim({
+          elm: itemElm,
+        }).enter();
+      }
+    };
+    this._isFirstRender = false;
+    this.viewState.write();
+  }
+
+  /**
    * Applies the current `searchTerm` as filter on the items, toggling their 
    * visibility. 
+   * @private
    */
   #filter() {
-    this.#listItemViewModels.forEach(viewModel => {
-      viewModel.visible = true;
-    });
+    if (ValidationUtil.isBlankOrUndefined(this.searchTerm)) {
+      // Reset visibilities 
+      this.#listItemViewModels.forEach(viewModel => {
+        if (!viewModel.visible) {
+          new FadeAnim({
+            elm: viewModel.element,
+            onComplete: () => {
+              viewModel.visible = true;
+            },
+          }).enter();
+        }
+      });
+      return;
+    };
+
     // Map SearchItems
-    const searchItems = [];
-    this.#listItemViewModels.forEach(viewModel => {
-      if (ValidationUtil.isDefined(viewModel.contentViewModel)) {
-        searchItems.push(new SearchItem({
-          id: viewModel.independentId,
-          term: this.toSearchableTerm(viewModel.item),
-        }));
-      }
-    });
+    const searchItems = this.#listItemViewModels.map(viewModel => new SearchItem({
+      id: viewModel.independentId,
+      term: this.toSearchableTerm(viewModel.item),
+    }));
 
     // Search
     const searchResults = new Search().search({
@@ -394,7 +561,22 @@ export default class ListViewModel extends ViewModel {
     // Filter
     searchResults.forEach(searchResult => {
       const viewModel = this.#listItemViewModels.find(it => it.independentId === searchResult.id);
-      viewModel.visible = searchResult.score > 0;
+
+      if (searchResult.score < 1 && viewModel.visible) {
+        new FadeAnim({
+          elm: viewModel.element,
+          onComplete: () => {
+            viewModel.visible = false;
+          },
+        }).exit();
+      } else if (searchResult.score > 0 && !viewModel.visible) {
+        new FadeAnim({
+          elm: viewModel.element,
+          onComplete: () => {
+            viewModel.visible = true;
+          },
+        }).enter();
+      }
     });
   }
 }

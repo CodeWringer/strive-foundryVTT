@@ -77,8 +77,15 @@ export default class GeneralApplication extends FoundryWrapper.HandlebarsApplica
     throw new Error("Not implemented");
   }
 
-  constructor() {
+  /**
+   * 
+   * @param {Object} args 
+   * @param {Function<void> | undefined} args.onClose Invoked when the `GeneralApplication` is closed. 
+   */
+  constructor(args = {}) {
     super();
+
+    this.onClose = args.onClose ?? (() => {});
   }
 
   /**
@@ -92,6 +99,7 @@ export default class GeneralApplication extends FoundryWrapper.HandlebarsApplica
 
   /** @override */
   async close() {
+    this.onClose();
     if (ValidationUtil.isDefined(this.viewModel)) {
       this.viewModel.dispose();
       this.viewModel = null;

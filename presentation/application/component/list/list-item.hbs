@@ -2,7 +2,7 @@
 viewModel: ListItemViewModel
 --}}
 <li id="{{viewModel.id}}" class="list-item">
-  <div class="header flex flex-row flex-middle border-b-sm">
+  <div class="header flex flex-row flex-middle border-b-sm border-t-sm">
     {{!-- Header --}}
     {{#if viewModel.hasHeaderViewModel}}
     {{#with viewModel.item.header.template as | template |}}

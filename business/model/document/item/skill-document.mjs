@@ -1,5 +1,7 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { Attribute, ATTRIBUTES } from "../../domain/const/attributes.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import { TARGETING_TYPES } from "../../domain/const/targeting-types.mjs";
 import GradedEffect from "../../domain/graded-effect.mjs";
 import Reference from "../../domain/reference.mjs";
@@ -82,7 +84,7 @@ import MomentumActionDocument from "./momentum-action-document.mjs";
  * * Read-only.
  * @property {Boolean} opposedBy.enabled If `true`, this Skill may be opposed only 
  * by a specific other Ability. 
- * @property {Reference} opposedBy.current References another Skill or Expertise 
+ * @property {Reference | null} opposedBy.current References another Skill or Expertise 
  * that may oppose this Skill. 
  * @property {Object} advancement
  * * Read-only.
@@ -107,7 +109,13 @@ export default class SkillDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/skill-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.skill.skill"); }
+
+  /** @override */
   get clazz() { return SkillDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.skill; }
 
   /**
    * @type {Array<Attribute>}
@@ -222,7 +230,7 @@ export default class SkillDocument extends AuthenticDocument {
       set enabled(value) { thiz._opposedBy.enabled.value = value; },
 
       /**
-       * @type {Reference}
+       * @type {Reference | null}
        */
       get current() { return thiz._opposedBy.current.value; },
       set current(value) { thiz._opposedBy.current.value = value; },
@@ -391,6 +399,7 @@ export default class SkillDocument extends AuthenticDocument {
       current: new DataFieldBridge({
         document: this,
         dataPath: "system.obstacle.current",
+        default: "",
         onChange: (newValue, oldValue) => {
           this._onChangeCallbacks.invoke("obstacle.current", newValue, oldValue);
         },
@@ -407,13 +416,9 @@ export default class SkillDocument extends AuthenticDocument {
       current: new DataFieldBridge({
         document: this,
         dataPath: "system.opposedBy.current",
-        default: new Reference(),
-        fromDto: (dto) => {
-          return Reference.fromDto(dto);
-        },
-        toDto: (value) => {
-          return value.toDto();
-        },
+        default: null,
+        fromDto: (dto) => Reference.fromDto(dto),
+        toDto: (value) => Reference.toDto(value),
         onChange: (newValue, oldValue) => {
           this._onChangeCallbacks.invoke("opposedBy.current", newValue, oldValue);
         },

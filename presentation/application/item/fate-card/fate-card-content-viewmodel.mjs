@@ -30,7 +30,6 @@ export default class FateCardContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),
@@ -45,6 +44,7 @@ export default class FateCardContentViewModel extends BaseItemContentViewModel {
       value: this.document.cost.miFP,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.fateCard.mifp"),
+        element: "> div > div > .mifp",
       }),
       onChange: (newValue) => {
         this.document.cost.miFP = newValue;
@@ -56,6 +56,7 @@ export default class FateCardContentViewModel extends BaseItemContentViewModel {
       value: this.document.cost.maFP,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.fateCard.mafp"),
+        element: "> div > div > .mafp",
       }),
       onChange: (newValue) => {
         this.document.cost.maFP = newValue;
@@ -67,6 +68,7 @@ export default class FateCardContentViewModel extends BaseItemContentViewModel {
       value: this.document.cost.AFP,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.fateCard.afp"),
+        element: "> div > div > .afp",
       }),
       onChange: (newValue) => {
         this.document.cost.AFP = newValue;

@@ -7,9 +7,13 @@ cssClass: String | undefined
   <div class="auto-margin-v-md flex flex-column pad-t-md">
     <div class="flex flex-row flex-middle">
       {{!-- Empty spacer left --}}
-      <div class="list-header-start" style="width: 25%;"></div>
+      <div class="list-header-start" style="width: {{#if viewModel.isH1}}25%{{else}}0%{{/if}};"></div>
       {{!-- Center with text --}}
+      {{#if viewModel.isH1}}
       <div class="list-header-center flex flex-center" style="width: 50%;">
+      {{else}}
+      <div class="list-header-center flex" style="width: 75%;">
+      {{/if}}
         <h2 class="strive-regular-font">{{viewModel.title}}</h2>
       </div>
       {{!-- Search and context menu right --}}
@@ -22,12 +26,16 @@ cssClass: String | undefined
       </div>
     </div>
     {{!-- Header underline --}}
+    {{#if viewModel.isH1}}
     <div class="flex flex-row flex-middle">
       {{{themedImage "image.underline.h1.left" "" "width: calc(50% - 1.0625rem); height: 1.25rem;"}}}
       {{{themedImage "image.underline.h1.center" "" "width: 2.125; height: 1.25rem;"}}}
       {{{themedImage "image.underline.h1.right" "" "width: calc(50% - 1.0625rem); height: 1.25rem;"}}}
     </div>
+    {{else}}
+      {{{themedImage "image.underline.h2Secondary" "" "min-width: 500px; max-width: 500px;"}}}
+    {{/if}}
   </div>
   {{!-- List items - filled by the view model --}}
-  <ul class="strive auto-margin-v-md border-t-sm"></ul>
+  <ul class="strive"></ul>
 </div>

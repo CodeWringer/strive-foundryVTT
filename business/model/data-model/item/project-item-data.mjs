@@ -32,7 +32,10 @@ export default class ProjectItemData extends BaseItemData {
           min: 0,
         }),
       }),
-      projectSkill: new ReferenceField(),
+      projectSkill: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
       pushes: new FoundrySchemaFields.NumberField({
         nullable: false,
         integer: true,

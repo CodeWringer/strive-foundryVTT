@@ -1,4 +1,6 @@
 import { common } from "../../../../common/_module.mjs";
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
+import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import { LANGUAGE_GRADES, LanguageGrade } from "../../domain/const/language-grades.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
@@ -50,7 +52,13 @@ export default class LanguageDocument extends AuthenticDocument {
   get defaultImg() { return "systems/strive/presentation/image/language-light.svg"; }
 
   /** @override */
+  get defaultName() { return StringUtil.getLoca("system.item.language.language"); }
+
+  /** @override */
   get clazz() { return LanguageDocument; }
+
+  /** @override */
+  get type() { return ITEM_TYPES.language; }
 
   /**
    * @type {LanguageGrade}

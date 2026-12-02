@@ -49,7 +49,11 @@ export class Callbacks {
    */
   invoke() {
     for (const handler of this.#handlers.values()) {
-      handler(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4]);
+      if (ValidationUtil.isFunction(handler)) {
+        handler(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4]);
+      } else {
+        game.strive.logger.warning("Handler is not a function");
+      }
     }
   }
 }

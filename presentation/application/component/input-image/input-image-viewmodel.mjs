@@ -22,25 +22,6 @@ export default class InputImageViewModel extends InputViewModel {
   /** @override */
   get clazz() { return InputImageViewModel; }
 
-  /** @override */
-  get value() { return super.value; }
-  /**
-   * @param {String | Number} newValue The new value to set.
-   * Supports integer numbers and arithmetic formulae, e. g.
-   * `"33 - (7 / 2)"`
-   * @override
-   */
-  set value(newValue) {
-    if (this.isDisposed) return;
-
-    super.value = newValue;
-
-    const readElement = this.element.find("> .read-mode > img");
-    readElement.attr("src", newValue);
-    const editElement = this.element.find("> .edit-mode > img");
-    editElement.attr("src", newValue);
-  }
-
   /**
    * Registers the Handlebars partial for this component. 
    * 
@@ -71,11 +52,11 @@ export default class InputImageViewModel extends InputViewModel {
   /** @override */
   async activateListeners(html) {
     await super.activateListeners(html);
-    
+
     const editModeImgElement = this.element.find("> .edit-mode > img");
     editModeImgElement.click(this._onClick.bind(this));
   }
-  
+
   /**
    * @param {Event} event 
    * 
@@ -95,5 +76,13 @@ export default class InputImageViewModel extends InputViewModel {
       },
     });
     return fp.browse();
+  }
+
+  /** @override */
+  _updateReadModeValue() {
+    const readElement = this.element.find("> .read-mode > img");
+    readElement.attr("src", this.value);
+    const editElement = this.element.find("> .edit-mode > img");
+    editElement.attr("src", this.value);
   }
 }

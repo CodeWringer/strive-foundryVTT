@@ -20,6 +20,10 @@ import Document from "./document.mjs";
  * * `get clazz`
  * * `get type`
  * * `openSheet()`
+ * 
+ * Inheritors _should_ override:
+ * * `get defaultImg`
+ * * `get defaultName`
  * * `toDto()`
  * 
  * @property {String} img
@@ -152,6 +156,7 @@ export default class SyntheticDocument extends Document {
     this._img = new DataFieldBridge({
       document: this,
       dataPath: "system.img",
+      default: this.defaultImg,
       onChange: (newValue, oldValue) => {
         this._onChangeCallbacks.invoke("img", newValue, oldValue);
       },
@@ -159,7 +164,7 @@ export default class SyntheticDocument extends Document {
     this._name = new DataFieldBridge({
       document: this,
       dataPath: "system.name",
-      default: "Unknown",
+      default: this.defaultName,
       onChange: (newValue, oldValue) => {
         this._onChangeCallbacks.invoke("name", newValue, oldValue);
       },
@@ -210,7 +215,15 @@ export default class SyntheticDocument extends Document {
    * references!
    * 
    * @returns {Object}
-   * @abstract
+   * @virtual
    */
-  toDto() { throw new Error("Not implemented"); }
+  toDto() {
+    return {
+      id: this.id,
+      img: this.img,
+      name: this.name,
+      description: this.description,
+      gmNotes: this.gmNotes,
+    };
+  }
 }

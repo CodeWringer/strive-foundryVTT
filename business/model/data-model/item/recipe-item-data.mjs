@@ -17,7 +17,10 @@ static defineSchema() {
         initial: 0,
         min: 0,
       }),
-      projectSkill: new ReferenceField(),
+      projectSkill: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
       quality: new FoundrySchemaFields.NumberField({
         nullable: false,
         integer: true,
@@ -29,7 +32,10 @@ static defineSchema() {
         initial: 1,
         min: 0,
       }),
-      product: new ReferenceField(),
+      product: new ReferenceField({
+        nullable: true,
+        initial: null,
+      }),
     }
   }
 }

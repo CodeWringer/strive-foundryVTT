@@ -26,10 +26,6 @@ import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-mod
  * <a id={{viewModel.id}}-button>Click me!</a>
  * ```
  * 
- * Additionally, this base class handles visibility of any content that is only to be shown when 
- * this Item is embedded on an Actor. Add the CSS class `"context-embedded"` to all elements 
- * that should only be visible when embedded. 
- * 
  * @extends DocumentViewModel
  * 
  * @abstract Inheritors MUST override:
@@ -53,12 +49,9 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
    * 
    * @param {AuthenticDocument} args.document The represented transient document instance. 
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
-   * @param {Function | undefined} args.onNameClick Invoked when the name input is clicked. 
    */
   constructor(args = {}) {
     super(args);
-
-    this.onNameClick = args.onNameClick;
 
     this.vmImg = new InputImageViewModel({
       id: "vmImg",
@@ -83,7 +76,6 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
       onChange: (newValue) => {
         this.document.name = newValue;
       },
-      onClick: this.onNameClick,
     });
   }
 }

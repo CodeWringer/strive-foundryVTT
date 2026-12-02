@@ -1,6 +1,4 @@
 import { TARGETING_TYPES } from "../../../../business/model/domain/const/targeting-types.mjs";
-import ExpertiseDocument from "../../../../business/model/document/item/expertise-document.mjs";
-import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
@@ -14,10 +12,10 @@ import InputTextFieldViewModel from "../../component/input-textfield/input-textf
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
-import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
-import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import MomentumActionListViewModel from "../momentum-action/momentum-action-list.mjs";
 import ExpertiseListViewModel from "../expertise/expertise-list.mjs";
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 
 export default class SkillContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -29,7 +27,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
   get hasDynamicContent() {
     return this.document.gradedEffects.entries > 0
       || this.document.actionPoints.current > 0
-      || this.document.distance.current !== 0
+      || !this.document.distance.current === 0
       || this.document.targetingType.enabled
       || this.document.obstacle.enabled
       ;
@@ -39,28 +37,36 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
   get visibilityRules() {
     return super.visibilityRules.concat([
       new VisibilityRule({
-        selector: "> div > .dynamic-content",
+        selector: "> div > .divider1",
         shouldBeHidden: () => !this.isEditable && !this.hasDynamicContent,
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .graded-effects",
-        shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries < 1,
+        selector: "> div > .divider2",
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .action-points",
+        selector: "> div > .graded-effects",
+        shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries.length < 1,
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .action-points",
         shouldBeHidden: () => !this.isEditable && this.document.actionPoints.current < 1,
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .distance",
+        selector: "> div > div > .distance",
         shouldBeHidden: () => !this.isEditable && this.document.distance.current === 0,
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .targeting-type",
+        selector: "> div > div > .targeting-type",
         shouldBeHidden: () => !this.isEditable && this.document.targetingType.current.name === TARGETING_TYPES.none.name,
       }),
       new VisibilityRule({
-        selector: "> div > .dynamic-content > div > .obstacle",
-        shouldBeHidden: () => !this.isEditable && !this.document.obstacle.enabled,
+        selector: "> div > div > .obstacle",
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current),
+      }),
+      new VisibilityRule({
+        selector: "> div > div > .opposed-by",
+        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
       new VisibilityRule({
         selector: "> .expertises",
@@ -90,7 +96,6 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),
@@ -105,6 +110,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.actionPoints.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.actionPoints"),
+        element: "> div > div > .action-points",
       }),
       onChange: (newValue) => {
         this.document.actionPoints.current = newValue;
@@ -116,6 +122,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.distance.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.distance"),
+        element: "> div > div > .distance",
       }),
       onChange: (newValue) => {
         this.document.distance.current = newValue;
@@ -138,6 +145,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
           StringUtil.getLoca("system.domain.targetingType.targetingTypeOf"),
           currentTargetingType.localizedValue,
         ),
+        element: "> div > div > .targeting-type",
       }),
       onChange: (newValue) => {
         this.document.targetingType.current = TARGETING_TYPES[newValue.value];
@@ -150,6 +158,7 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       value: this.document.obstacle.current,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.obstacle"),
+        element: "> div > div > .obstacle",
       }),
       onChange: (newValue) => {
         this.document.obstacle.current = newValue;
@@ -159,8 +168,10 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
       id: "vmOpposedBy",
       parent: this,
       value: this.document.opposedBy.current,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.skill.opposedBy"),
+        element: "> div > div > .opposed-by",
       }),
       onChange: (newValue) => {
         this.document.opposedBy.current = newValue;
@@ -178,28 +189,18 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
 
     // Lists
 
-    let itemsInitiallyExpanded = false;
-    const itemExpansionModeRaw = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
-    let itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === itemExpansionModeRaw) ?? LIST_ITEM_EXPANSION_MODES.window;
-    if (!this.isEmbedded && itemExpansionModeRaw === LIST_ITEM_EXPANSION_MODES.inline.name) {
-      itemExpansionMode = LIST_ITEM_EXPANSION_MODES.inline_locked;
-      itemsInitiallyExpanded = true;
-    }
-
     this.vmExpertises = new ExpertiseListViewModel({
       id: "vmExpertises",
       parent: this,
-      itemExpansionMode: itemExpansionMode,
-      itemsInitiallyExpanded: itemsInitiallyExpanded,
       document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
 
     this.vmMomentumActions = new MomentumActionListViewModel({
       id: "vmMomentumActions",
       parent: this,
-      itemExpansionMode: itemExpansionMode,
-      itemsInitiallyExpanded: itemsInitiallyExpanded,
       document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

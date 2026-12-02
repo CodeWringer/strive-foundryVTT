@@ -5,11 +5,9 @@ import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { DropDownOption } from "../../component/button-dropdown/dropdown-option.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
-import ListItem from "../../component/list/list-item.mjs";
 import ListViewModel from "../../component/list/list-viewmodel.mjs";
 import ConfirmableModalDialog from "../../dialog/confirmable-modal-dialog/confirmable-modal-dialog.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs"
-import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
 import MomentumActionContentViewModel from "./momentum-action-content-viewmodel.mjs";
 import MomentumActionHeaderViewModel from "./momentum-action-header-viewmodel.mjs";
 
@@ -117,19 +115,35 @@ export default class MomentumActionListViewModel extends ListViewModel {
    * * default `true`
    * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
    * 
-   * @param {Document} args.document
+   * @param {String | undefined} args.searchTerm
    * @param {ListItemExpansionMode | undefined} args.itemExpansionMode
    * @param {Boolean | undefined} args.itemsInitiallyExpanded
    * * default `false`
+   * @param {Boolean | undefined} args.enableFilter
+   * * default `true`
+   * @param {ListHeaderType | undefined} args.headerType
+   * * default `LIST_HEADER_TYPES.h1`
+   * 
+   * @param {Document} args.document
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
    */
   constructor(args = {}) {
-    super(args);
+    super({
+      ...args,
+      title: StringUtil.getLoca("system.item.momentumAction.momentumActions"),
+    });
     ValidationUtil.validateOrThrow(args, ["document"]);
 
     this.document = args.document;
-    this._title = StringUtil.getLoca("system.item.momentumAction.momentumActions");
-    this._items = args.document.momentumActions.map(it => this.#mapDocument(it, args.sheet));
+
+    this._items = args.document.momentumActions.map(it => this._mapDocument({
+      document: it,
+      sheet: args.sheet,
+      headerViewModelClass: MomentumActionHeaderViewModel,
+      headerTemplateOverride: MomentumActionHeaderViewModel.TEMPLATE,
+      contentViewModelClass: MomentumActionContentViewModel,
+    }));
+
     this._itemContextMenuOptions = [
       new DropDownOption({
         localizedValue: StringUtil.getLoca("system.item.momentumAction.delete"),
@@ -161,7 +175,13 @@ export default class MomentumActionListViewModel extends ListViewModel {
     // Listen for data changes and update the list accordingly.
     this._callbackId = args.document.onChange((propertyName, newValue) => {
       if (propertyName === "momentumActions") {
-        this.items = newValue.map(momentumAction => this.#mapDocument(momentumAction, args.sheet));
+        this.items = newValue.map(it => this._mapDocument({
+          document: it,
+          sheet: args.sheet,
+          headerViewModelClass: MomentumActionHeaderViewModel,
+          headerTemplateOverride: MomentumActionHeaderViewModel.TEMPLATE,
+          contentViewModelClass: MomentumActionContentViewModel,
+        }));
       }
     });
   }
@@ -170,46 +190,5 @@ export default class MomentumActionListViewModel extends ListViewModel {
   dispose() {
     this.document.offChange(this._callbackId);
     super.dispose();
-  }
-
-  /**
-   * @param {MomentumActionDocument} document 
-   * @param {ActorSheet | ItemSheet} sheet 
-   * @returns {ListItem}
-   * @private
-   */
-  #mapDocument(document, sheet) {
-    return new ListItem({
-      id: document.id,
-      document: document,
-      openSheet: async () => {
-        if (ValidationUtil.isFunction(document.openSheet)) {
-          return await document.openSheet(true);
-        } else {
-          game.strive.logger.warning("openSheet undefined");
-        }
-      },
-      header: new DynamicComponent({
-        template: MomentumActionHeaderViewModel.TEMPLATE,
-        viewModelFactory: (parent) => new MomentumActionHeaderViewModel({
-          id: "header",
-          parent: parent,
-          document: document,
-          sheet: sheet,
-          onNameClick: () => {
-            this.toggleItemExpanded(document.id);
-          },
-        }),
-      }),
-      content: new DynamicComponent({
-        template: BaseItemContentViewModel.TEMPLATE,
-        viewModelFactory: (parent) => new MomentumActionContentViewModel({
-          id: "content",
-          parent: parent,
-          document: document,
-          sheet: sheet,
-        }),
-      }),
-    });
   }
 }

@@ -6,7 +6,7 @@ import Reference from "../reference.mjs";
  * Represents an asset slot. 
  * 
  * @property {String} name Internal name of the asset slot, e.g. "clothing".
- * @property {Reference} containedAsset Identifies the currently alotted asset. 
+ * @property {Reference | null} containedAsset Identifies the currently alotted asset. 
  * @property {String | null} group If not null, the name of an asset slot group. All asset 
  * slots in the same group may share the same asset, if its bulk is too much for just 
  * one slot to hold. 
@@ -50,7 +50,7 @@ export default class AssetSlot extends Persistable {
     common.util.validation.validateOrThrow(args, ["name"]);
 
     this.name = args.name;
-    this.containedAsset = args.containedAsset ?? new Reference();
+    this.containedAsset = args.containedAsset ?? null;
     this.group = args.group ?? null;
     this.acceptedTypes = args.acceptedTypes ?? [];
     this.maximumBulk = args.maximumBulk ?? 0;
@@ -64,7 +64,7 @@ export default class AssetSlot extends Persistable {
   toDto() {
     return {
       name: this.name,
-      containedAsset: this.containedAsset.toDto(),
+      containedAsset: Reference.toDto(this.containedAsset),
       group: this.group,
       acceptedTypes: this.acceptedTypes,
       maximumBulk: this.maximumBulk,
