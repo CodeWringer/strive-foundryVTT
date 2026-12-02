@@ -199,7 +199,7 @@ export default class ListItemViewModel extends ViewModel {
       contentElm.removeClass("hidden");
     }
 
-    this.element.click(async (event) => {
+    this.element.find("> .header").click(async (event) => {
       event.preventDefault(); // Prevents side-effects from event-bubbling. 
 
       if (this.#isInteractible) {
@@ -234,10 +234,10 @@ export default class ListItemViewModel extends ViewModel {
   #updateInteractibility() {
     if (this.expansionMode.name !== LIST_ITEM_EXPANSION_MODES.inline_locked.name && !this.isEditable) {
       this.#isInteractible = true;
-      this.element.addClass("interactible");
+      this.element.find("> .header").addClass("interactible");
     } else {
       this.#isInteractible = false;
-      this.element.removeClass("interactible");
+      this.element.find("> .header").removeClass("interactible");
     }
   }
 }

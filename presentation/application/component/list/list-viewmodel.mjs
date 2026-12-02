@@ -1,4 +1,6 @@
 import { Search, SEARCH_MODES, SearchItem } from "../../../../business/search/search.mjs";
+import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
+import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
@@ -200,6 +202,8 @@ export default class ListViewModel extends ViewModel {
    * @param {Array<DropDownOption> | undefined} args.contextMenuOptions
    * @param {Array<DropDownOption> | undefined} args.itemContextMenuOptions
    * @param {ListItemExpansionMode | undefined} args.itemExpansionMode
+   * * default is fetched from `GameSystemSettings` -> `GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE` or, 
+   * if that is undefined, `LIST_ITEM_EXPANSION_MODES.window`
    * @param {Boolean | undefined} args.itemsInitiallyExpanded
    * * default `false`
    * @param {Boolean | undefined} args.enableFilter
@@ -213,7 +217,13 @@ export default class ListViewModel extends ViewModel {
     this._title = args.title;
     this._separators = args.separators ?? [];
     this._itemContextMenuOptions = args.itemContextMenuOptions ?? [];
-    this._itemExpansionMode = args.itemExpansionMode ?? LIST_ITEM_EXPANSION_MODES.window;
+    
+    this._itemExpansionMode = args.itemExpansionMode;
+    const settingExpansionMode = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
+    if (ValidationUtil.isDefined(settingExpansionMode)) {
+      this._itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === settingExpansionMode) ?? LIST_ITEM_EXPANSION_MODES.window;
+    }
+
     this._itemsInitiallyExpanded = args.itemsInitiallyExpanded ?? false;
     this._enableFilter = args.enableFilter ?? true;
     this._headerType = args.headerType ?? LIST_HEADER_TYPES.h1;

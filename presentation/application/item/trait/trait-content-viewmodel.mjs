@@ -1,9 +1,7 @@
-import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
-import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
-import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
@@ -52,20 +50,11 @@ export default class TraitContentViewModel extends BaseItemContentViewModel {
       },
     });
 
-    let itemsInitiallyExpanded = false;
-    const itemExpansionModeRaw = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
-    let itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === itemExpansionModeRaw) ?? LIST_ITEM_EXPANSION_MODES.window;
-    if (!this.isEmbedded && itemExpansionModeRaw === LIST_ITEM_EXPANSION_MODES.inline.name) {
-      itemExpansionMode = LIST_ITEM_EXPANSION_MODES.inline_locked;
-      itemsInitiallyExpanded = true;
-    }
-
     this.vmMomentumActions = new MomentumActionListViewModel({
       id: "vmMomentumActions",
       parent: this,
-      itemExpansionMode: itemExpansionMode,
-      itemsInitiallyExpanded: itemsInitiallyExpanded,
       document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

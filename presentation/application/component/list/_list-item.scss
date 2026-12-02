@@ -2,12 +2,6 @@
   > .content {
     overflow: hidden;
   }
-
-  &.interactible {
-    > .header {
-      cursor: pointer;
-    }
-  }
 }
 
 .theme-dark {
@@ -15,28 +9,12 @@
     &:hover {
       background-color: $c-bg-hover-dark;
     }
-    
-    &.interactible:hover {
-      > .header {
-        color: $c-text-dark-highlight;
-        text-shadow: 0 0 0.3rem $c-bg-themed;
-        filter: drop-shadow(0 0 4px $c-bg-themed);
-      }
-    }
   }
 }
 .theme-light {
   .list-item {
     &:hover {
       background-color: $c-bg-hover-light;
-    }
-
-    &.interactible:hover {
-      > .header {
-        color: $c-text-light-highlight;
-        text-shadow: 0 0 0.3rem $c-bg-themed;
-        filter: drop-shadow(0 0 4px $c-bg-themed);
-      }
     }
   }
 }

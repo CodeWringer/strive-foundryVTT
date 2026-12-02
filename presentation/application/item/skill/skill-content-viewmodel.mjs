@@ -1,5 +1,4 @@
 import { TARGETING_TYPES } from "../../../../business/model/domain/const/targeting-types.mjs";
-import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
@@ -13,11 +12,10 @@ import InputTextFieldViewModel from "../../component/input-textfield/input-textf
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
-import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
-import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import MomentumActionListViewModel from "../momentum-action/momentum-action-list.mjs";
 import ExpertiseListViewModel from "../expertise/expertise-list.mjs";
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 
 export default class SkillContentViewModel extends BaseItemContentViewModel {
   /** @override */
@@ -191,28 +189,18 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
 
     // Lists
 
-    let itemsInitiallyExpanded = false;
-    const itemExpansionModeRaw = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
-    let itemExpansionMode = LIST_ITEM_EXPANSION_MODES.asArray().find(it => it.name === itemExpansionModeRaw) ?? LIST_ITEM_EXPANSION_MODES.window;
-    if (!this.isEmbedded && itemExpansionModeRaw === LIST_ITEM_EXPANSION_MODES.inline.name) {
-      itemExpansionMode = LIST_ITEM_EXPANSION_MODES.inline_locked;
-      itemsInitiallyExpanded = true;
-    }
-
     this.vmExpertises = new ExpertiseListViewModel({
       id: "vmExpertises",
       parent: this,
       document: this.document,
-      itemExpansionMode: itemExpansionMode,
-      itemsInitiallyExpanded: itemsInitiallyExpanded,
+      headerType: LIST_HEADER_TYPES.h1,
     });
 
     this.vmMomentumActions = new MomentumActionListViewModel({
       id: "vmMomentumActions",
       parent: this,
-      itemExpansionMode: itemExpansionMode,
-      itemsInitiallyExpanded: itemsInitiallyExpanded,
       document: this.document,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }
