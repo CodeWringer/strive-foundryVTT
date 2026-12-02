@@ -4,7 +4,7 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
  * Declares a reference to a document which may be identifiable by uuid 
  * and/or name. 
  * 
- * @param {FoundrySchemaFields.DocumentUUIDField} uuid
+ * @param {FoundrySchemaFields.StringField} uuid
  * @param {FoundrySchemaFields.StringField} name
  * 
  * @extends FoundrySchemaFields.SchemaField
@@ -12,7 +12,7 @@ import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrap
 export default class ReferenceField extends FoundrySchemaFields.SchemaField {
   constructor(options = {}) {
     const fields = {
-      uuid: new FoundrySchemaFields.DocumentUUIDField({
+      uuid: new FoundrySchemaFields.StringField({
         nullable: true,
         required: false,
         initial: null,
