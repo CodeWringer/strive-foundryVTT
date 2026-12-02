@@ -49,7 +49,6 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmHealingProgress = new InputSplitNumberSpinnerViewModel({
       id: "vmHealingProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.injury.healProgress"),
         element: "> div > .progress",
@@ -75,7 +74,6 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmState = new InputDropDownViewModel({
       id: "vmState",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.format(
           StringUtil.getLoca("system.item.injury.state.stateWithCurrent"),

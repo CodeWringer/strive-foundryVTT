@@ -56,7 +56,6 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmQuality = new InputNumberSpinnerViewModel({
       id: "vmQuality",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.quality"),
         element: "> div > div > .quality",
@@ -69,7 +68,6 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmRequiredProgress = new InputNumberSpinnerViewModel({
       id: "vmRequiredProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.progress.required"),
         element: "> div > div > .required-progress",

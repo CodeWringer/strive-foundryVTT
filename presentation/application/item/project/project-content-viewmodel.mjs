@@ -1,3 +1,4 @@
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
 import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
@@ -45,7 +46,6 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),
@@ -57,7 +57,6 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmQuality = new InputNumberSpinnerViewModel({
       id: "vmQuality",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.quality"),
         element: "> div > div > .quality",
@@ -71,7 +70,6 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmPushes = new InputNumberSpinnerViewModel({
       id: "vmPushes",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.project.pushes"),
         element: "> div > div > .pushes",
@@ -85,7 +83,6 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmProgressIncrement = new InputNumberSpinnerViewModel({
       id: "vmProgressIncrement",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.progress.increment.increment"),
         element: "> div > div > .progress-increment",
@@ -99,10 +96,10 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmProjectSkill = new InputReferenceViewModel({
       id: "vmProjectSkill",
       parent: this,
-      isEditable: this.isEditable,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.skill"),
-        element: "> div > div > .project-skill",
+        element: "> div > .project-skill",
       }),
       value: this.document.projectSkill,
       onChange: (newValue) => {
@@ -112,7 +109,6 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
     this.vmWorkRate = new InputNumberSpinnerViewModel({
       id: "vmWorkRate",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.workRate"),
         element: "> div > div > .work-rate",

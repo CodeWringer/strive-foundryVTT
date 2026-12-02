@@ -40,7 +40,6 @@ export default class ProjectHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmProgress = new InputSplitNumberSpinnerViewModel({
       id: "vmProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.project.progress.progress"),
         element: "> .progress",

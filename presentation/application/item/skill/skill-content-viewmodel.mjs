@@ -98,7 +98,6 @@ export default class SkillContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),

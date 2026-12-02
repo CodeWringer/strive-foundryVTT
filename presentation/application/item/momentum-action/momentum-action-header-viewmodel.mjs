@@ -34,7 +34,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmImgDesperate = new InputImageViewModel({
       id: "vmImgDesperate",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.desperate.img"),
       }),
@@ -46,7 +45,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmNameDesperate = new InputTextFieldViewModel({
       id: "vmNameDesperate",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.desperate.name"),
       }),
@@ -59,7 +57,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmMomentumShiftDesperate = new InputNumberSpinnerViewModel({
       id: "vmMomentumShiftDesperate",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.desperate.momentumChange"),
       }),
@@ -73,7 +70,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmImgHeroic = new InputImageViewModel({
       id: "vmImgHeroic",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.heroic.img"),
       }),
@@ -85,7 +81,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmNameHeroic = new InputTextFieldViewModel({
       id: "vmNameHeroic",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.heroic.name"),
       }),
@@ -98,7 +93,6 @@ export default class MomentumActionHeaderViewModel extends DocumentViewModel {
     this.vmMomentumShiftHeroic = new InputNumberSpinnerViewModel({
       id: "vmMomentumShiftHeroic",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.momentumAction.heroic.momentumChange"),
       }),

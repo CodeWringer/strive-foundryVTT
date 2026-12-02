@@ -39,7 +39,6 @@ export default class IllnessHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmHealingProgress = new InputSplitNumberSpinnerViewModel({
       id: "vmHealingProgress",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.illness.healProgress"),
         element: "> .progress",

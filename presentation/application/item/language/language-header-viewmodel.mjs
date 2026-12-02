@@ -47,7 +47,6 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmGrade = new InputDropDownViewModel({
       id: "vmGrade",
       parent: this,
-      isEditable: this.isEditable,
       value: gradeOptions.find(it => it.value === this.document.grade.name),
       options: gradeOptions,
       toolTip: new ViewModelToolTipDefinition({
@@ -63,7 +62,6 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
     this.vmReadAndWrite = new InputDropDownViewModel({
       id: "vmReadAndWrite",
       parent: this,
-      isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.format(
           StringUtil.getLoca("system.item.language.readAndWrite.readAndWriteWithCurrent"),
