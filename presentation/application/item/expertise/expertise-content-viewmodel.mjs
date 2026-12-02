@@ -40,7 +40,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       }),
       new VisibilityRule({
         selector: "> div > .divider2",
-        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
       new VisibilityRule({
         selector: "> div > .graded-effects",
@@ -60,10 +60,10 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       }),
       new VisibilityRule({
         selector: "> div > div > .obstacle",
-        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.obstacle.current),
+        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current),
       }),
       new VisibilityRule({
-        selector: "> div > div > .opposedBy",
+        selector: "> div > div > .opposed-by",
         shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.opposedBy.current),
       }),
     ]);

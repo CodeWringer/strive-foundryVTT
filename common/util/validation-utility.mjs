@@ -128,7 +128,7 @@ export const ValidationUtil = {
   },
   
   /**
-   * Returns true, if the given string value is blank or undefined. 
+   * Returns true, if the given string value is blank, `null` or `undefined`. 
    * 
    * @param {String} value 
    * 
@@ -143,7 +143,7 @@ export const ValidationUtil = {
   },
   
   /**
-   * Returns true, if the given value is **not** blank or undefined. 
+   * Returns true, if the given value is **not** blank, `null` or `undefined`. 
    * 
    * @param {String | Number} value 
    * 

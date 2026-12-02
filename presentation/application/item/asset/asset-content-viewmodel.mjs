@@ -4,6 +4,7 @@ import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-ite
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
@@ -85,6 +86,7 @@ export default class AssetContentViewModel extends BaseItemContentViewModel {
       document: this.document,
       itemExpansionMode: itemExpansionMode,
       itemsInitiallyExpanded: itemsInitiallyExpanded,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

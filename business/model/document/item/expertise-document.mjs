@@ -5,6 +5,7 @@ import ExpertiseItemSheet from "../../../../presentation/application/item/expert
 import { ITEM_TYPES } from "../../domain/const/item-types.mjs";
 import { TARGETING_TYPES } from "../../domain/const/targeting-types.mjs";
 import GradedEffect from "../../domain/graded-effect.mjs";
+import Reference from "../../domain/reference.mjs";
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs";
 import DataFieldBridge from "../data-bridge/data-field-bridge.mjs";
 import SyntheticDocument from "../synthetic-document.mjs";
@@ -49,7 +50,7 @@ import SyntheticDocument from "../synthetic-document.mjs";
  * @property {Object} opposedBy
  * * Read-only.
  * @property {Boolean} opposedBy.enabled
- * @property {String} opposedBy.current
+ * @property {Reference | null} opposedBy.current
  * @property {Object} gradedEffects
  * * Read-only.
  * @property {Boolean} gradedEffects.enabled
@@ -175,7 +176,7 @@ export default class ExpertiseDocument extends SyntheticDocument {
       set enabled(value) { thiz._opposedBy.enabled.value = value; },
 
       /**
-       * @type {String}
+       * @type {Reference | null}
        */
       get current() { return thiz._opposedBy.current.value; },
       set current(value) { thiz._opposedBy.current.value = value; },
@@ -286,7 +287,12 @@ export default class ExpertiseDocument extends SyntheticDocument {
       current: new DataFieldBridge({
         document: this,
         dataPath: "system.opposedBy.current",
-        default: "",
+        default: null,
+        fromDto: (dto) => Reference.fromDto(dto),
+        toDto: (value) => Reference.toDto(value),
+        onChange: (newValue, oldValue) => {
+          this._onChangeCallbacks.invoke("system.opposedBy.current", newValue, oldValue);
+        },
       }),
     };
     this._gradedEffects = {
@@ -327,7 +333,7 @@ export default class ExpertiseDocument extends SyntheticDocument {
       },
       opposedBy: {
         enabled: this.opposedBy.enabled,
-        current: this.opposedBy.current,
+        current: Reference.toDto(this.opposedBy.current),
       },
       gradedEffects: {
         enabled: this.gradedEffects.enabled,

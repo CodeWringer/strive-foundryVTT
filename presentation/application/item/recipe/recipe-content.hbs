@@ -9,19 +9,19 @@ viewModel: RecipeContentViewModel
     {{!-- Quality --}}
     <div class="quality flex flex-row flex-middle">
       <i class="ico ico-quality xl"></i>
-      {{> inputNumberSpinner viewModel=viewModel.vmQuality cssClass="width-lg" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmQuality cssClass="max-width-lg" }}
     </div>
     {{!-- Required Progress --}}
     <div class="required-progress flex flex-row flex-middle auto-margin-h-md">
       <span class="v-divider"></span>
       <span class="font-size-lg">{{localize "system.item.projectAndRecipe.progress.increment.abbreviation"}}</span>
-      {{> inputNumberSpinner viewModel=viewModel.vmRequiredProgress cssClass="width-lg" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmRequiredProgress cssClass="max-width-lg" }}
     </div>
     {{!-- Work-Rate --}}
     <div class="work-rate flex flex-row flex-middle auto-margin-h-md">
       <span class="v-divider"></span>
       <i class="ico ico-time xl"></i>
-      {{> inputNumberSpinner viewModel=viewModel.vmWorkRate cssClass="width-md" }}
+      {{> inputNumberSpinner viewModel=viewModel.vmWorkRate cssClass="max-width-md" }}
       <span class="font-size-lg margin-l-sm">/ {{localize "system.general.quarterOfDay.abbreviation"}}</span>
     </div>
   </div>

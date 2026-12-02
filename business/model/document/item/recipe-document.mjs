@@ -1,4 +1,3 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import ComplicationDocument from "./complication-document.mjs";
 import Reference from "../../domain/reference.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
@@ -137,7 +136,7 @@ export default class RecipeDocument extends AuthenticDocument {
     });
     this._workRate = new DataFieldBridge({
       document: this,
-      dataPath: "system.workRate.value",
+      dataPath: "system.workRate",
       default: 1,
     });
     this._product = new DataFieldBridge({

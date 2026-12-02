@@ -7,6 +7,7 @@ import VisibilityRule from "../../../model/visibility-rule.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
@@ -114,9 +115,9 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
         element: "> div > div > .work-rate",
       }),
       min: 0,
-      value: this.document.workRate.value,
+      value: this.document.workRate,
       onChange: (newValue) => {
-        this.document.workRate.value = newValue;
+        this.document.workRate = newValue;
       },
     });
 
@@ -136,6 +137,7 @@ export default class ProjectContentViewModel extends BaseItemContentViewModel {
       document: this.document,
       itemExpansionMode: itemExpansionMode,
       itemsInitiallyExpanded: itemsInitiallyExpanded,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

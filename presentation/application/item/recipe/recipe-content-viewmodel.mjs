@@ -1,3 +1,4 @@
+import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import GameSystemSettings from "../../../../business/setting/game-system-settings.mjs";
 import { GameSystemUserSettings } from "../../../../business/setting/game-system-user-settings.mjs";
 import { LIST_ITEM_EXPANSION_MODES } from "../../../../business/setting/list-item-expansion-modes.mjs";
@@ -6,6 +7,7 @@ import VisibilityRule from "../../../model/visibility-rule.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
 import BaseItemContentViewModel from "../base/base-item-content-viewmodel.mjs";
@@ -85,14 +87,15 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
         element: "> div > div > .work-rate",
       }),
       min: 0,
-      value: this.document.workRate.value,
+      value: this.document.workRate,
       onChange: (newValue) => {
-        this.document.workRate.value = newValue;
+        this.document.workRate = newValue;
       },
     });
     this.vmProduct = new InputReferenceViewModel({
       id: "vmProduct",
       parent: this,
+      acceptedTypes: [ITEM_TYPES.asset],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.recipe.product"),
         element: "> div > .product",
@@ -105,6 +108,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
     this.vmProjectSkill = new InputReferenceViewModel({
       id: "vmProjectSkill",
       parent: this,
+      acceptedTypes: [ITEM_TYPES.skill],
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.item.projectAndRecipe.skill"),
         element: "> div > .project-skill",
@@ -131,6 +135,7 @@ export default class RecipeContentViewModel extends BaseItemContentViewModel {
       document: this.document,
       itemExpansionMode: itemExpansionMode,
       itemsInitiallyExpanded: itemsInitiallyExpanded,
+      headerType: LIST_HEADER_TYPES.h1,
     });
   }
 }

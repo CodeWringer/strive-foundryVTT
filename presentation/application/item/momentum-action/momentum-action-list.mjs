@@ -115,10 +115,16 @@ export default class MomentumActionListViewModel extends ListViewModel {
    * * default `true`
    * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
    * 
-   * @param {Document} args.document
+   * @param {String | undefined} args.searchTerm
    * @param {ListItemExpansionMode | undefined} args.itemExpansionMode
    * @param {Boolean | undefined} args.itemsInitiallyExpanded
    * * default `false`
+   * @param {Boolean | undefined} args.enableFilter
+   * * default `true`
+   * @param {ListHeaderType | undefined} args.headerType
+   * * default `LIST_HEADER_TYPES.h1`
+   * 
+   * @param {Document} args.document
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
    */
   constructor(args = {}) {

@@ -7,7 +7,6 @@ import ComplicationHeaderViewModel from "./complication-header-viewmodel.mjs";
 import ComplicationContentViewModel from "./complication-content-viewmodel.mjs";
 import ConfirmableModalDialog from "../../dialog/confirmable-modal-dialog/confirmable-modal-dialog.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
-import { LIST_HEADER_TYPES } from "../../component/list/list-header-types.mjs";
 
 export default class ComplicationListViewModel extends ListViewModel {
   /** @override */
@@ -79,17 +78,22 @@ export default class ComplicationListViewModel extends ListViewModel {
    * * default `true`
    * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
    * 
-   * @param {Document} args.document
+   * @param {String | undefined} args.searchTerm
    * @param {ListItemExpansionMode | undefined} args.itemExpansionMode
    * @param {Boolean | undefined} args.itemsInitiallyExpanded
    * * default `false`
+   * @param {Boolean | undefined} args.enableFilter
+   * * default `true`
+   * @param {ListHeaderType | undefined} args.headerType
+   * * default `LIST_HEADER_TYPES.h1`
+   * 
+   * @param {Document} args.document
    * @param {ActorSheet | ItemSheet} args.sheet The parent sheet instance. 
    */
   constructor(args = {}) {
     super({
       ...args,
       title: StringUtil.getLoca("system.item.complication.complications"),
-      headerType: LIST_HEADER_TYPES.h2,
     });
     ValidationUtil.validateOrThrow(args, ["document"]);
     

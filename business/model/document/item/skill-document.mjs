@@ -399,6 +399,7 @@ export default class SkillDocument extends AuthenticDocument {
       current: new DataFieldBridge({
         document: this,
         dataPath: "system.obstacle.current",
+        default: "",
         onChange: (newValue, oldValue) => {
           this._onChangeCallbacks.invoke("obstacle.current", newValue, oldValue);
         },

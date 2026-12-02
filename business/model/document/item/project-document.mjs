@@ -173,7 +173,7 @@ export default class ProjectDocument extends AuthenticDocument {
     });
     this._workRate = new DataFieldBridge({
       document: this,
-      dataPath: "system.workRate.value",
+      dataPath: "system.workRate",
       default: 1,
     });
   }

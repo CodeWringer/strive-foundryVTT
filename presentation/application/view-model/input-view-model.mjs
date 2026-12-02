@@ -140,16 +140,24 @@ export default class InputViewModel extends ValueViewModel {
     this._suppressAnims = args.suppressAnims ?? false;
 
     this.onInput = new Callbacks();
-    this.onInput.add(args.onInput);
+    if (ValidationUtil.isFunction(args.onInput)) {
+      this.onInput.add(args.onInput);
+    }
 
     this.onFocus = new Callbacks();
-    this.onFocus.add(args.onFocus);
+    if (ValidationUtil.isFunction(args.onFocus)) {
+      this.onFocus.add(args.onFocus);
+    }
 
     this.onFocusLost = new Callbacks();
-    this.onFocusLost.add(args.onFocusLost);
+    if (ValidationUtil.isFunction(args.onFocusLost)) {
+      this.onFocusLost.add(args.onFocusLost);
+    }
 
     this.onClick = new Callbacks();
-    this.onClick.add(args.onClick);
+    if (ValidationUtil.isFunction(args.onClick)) {
+      this.onClick.add(args.onClick);
+    }
   }
 
   /** @override */
