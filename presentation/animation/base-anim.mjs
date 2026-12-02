@@ -78,10 +78,12 @@ export default class BaseAnimation {
 
   /**
    * Contains all elements selected to be part of the animation. 
-   * @type {Array<JQuery | HTMLElement>}
+   * @type {Map<JQuery | HTMLElement, Boolean>} 
+   * * key - Original element
+   * * value - The original element's visibility, before animation setup. 
    * @private
    */
-  #originalElements = [];
+  #originalElements = new Map();
 
   /**
    * Contains the cloned elements of the animation. 
@@ -107,7 +109,10 @@ export default class BaseAnimation {
    */
   constructor(args = {}) {
     this.#id = args.id ?? UuidUtil.createUuid();
-    this.#originalElements = args.elements ?? [];
+    for (const element of (args.elements ?? [])) {
+      const isVisible = !($(element).hasClass("hidden"));
+      this.#originalElements.set(element, isVisible);
+    }
     this.onComplete = args.onComplete ?? (() => { });
     this.onCancel = args.onCancel ?? (() => { });
   }
@@ -186,12 +191,12 @@ export default class BaseAnimation {
     const measurements = this.#getMeasurements();
     let style = `width: ${measurements.width}px; height: ${measurements.height}px;`;
     const str = `<div id="anim-${this.id}" class="strive ${this.cssClass}" style="${style}"></div>`;
-    const firstElement = this.#originalElements[0];
+    const firstElement = this.#originalElements.keys().next().value;
     $(str).insertBefore(firstElement);
     this.#container = $(`div#anim-${this.id}`);
 
     // Create the element clones. 
-    for (const element of this.#originalElements) {
+    for (const element of this.#originalElements.keys()) {
       $(element).addClass("hidden");
       const clone = $(element).clone();
       clone.appendTo(this.#container);
@@ -209,7 +214,7 @@ export default class BaseAnimation {
   #getMeasurements() {
     let width = 0;
     let height = 0;
-    for (const element of this.#originalElements) {
+    for (const element of this.#originalElements.keys()) {
       const jElm = $(element);
       const isHidden = jElm.hasClass("hidden");
       if (isHidden) {
@@ -248,6 +253,12 @@ export default class BaseAnimation {
       this.#container.remove();
       this.#container = null;
     }
+
+    for (const [element, wasVisible] of this.#originalElements.entries()) {
+      if (wasVisible) {
+        $(element).removeClass("hidden");
+      }
+    }
   }
 
   /**
@@ -257,7 +268,7 @@ export default class BaseAnimation {
    */
   #cancelConflictingAnims() {
     for (const anim of game.strive.activeAnims) {
-      for (const element of this.#originalElements) {
+      for (const element of this.#originalElements.keys()) {
         if (anim.#hasElement(element)) {
           anim.cancel();
           break;
@@ -276,7 +287,7 @@ export default class BaseAnimation {
    */
   #hasElement(element) {
     const nonJqueryElm = ValidationUtil.isDefined(element.length) ? element[0] : element;
-    for (const element of this.#originalElements) {
+    for (const element of this.#originalElements.keys()) {
       const nonJqueryThisElm = ValidationUtil.isDefined(element.length) ? element[0] : element;
       if (nonJqueryElm == nonJqueryThisElm) {
         return true;

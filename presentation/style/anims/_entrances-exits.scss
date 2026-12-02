@@ -1,8 +1,7 @@
 $duration-snappy: 0.3s;
 $duration-notable: 0.5s;
 
-// Displacement
-
+// # Displacement
 .displace-anim {
   overflow: hidden !important;
   position: relative;
@@ -18,7 +17,6 @@ $duration-notable: 0.5s;
     position: relative;
   }
 }
-
 $initialDisplaceIn: -150%;
 $finalDisplaceIn: 0%;
 @-webkit-keyframes displace-in {
@@ -41,7 +39,6 @@ $finalDisplaceIn: 0%;
             transform: translateY($finalDisplaceIn);
   }
 }
-
 $initialDisplaceOut: -100%;
 $finalDisplaceOut: 150%;
 @-webkit-keyframes displace-out {
@@ -65,8 +62,13 @@ $finalDisplaceOut: 150%;
   }
 }
 
-// Slide
+// # Slide
 
+$percent150: 150%;
+$percent1: 0.1%;
+$percentNegative150: -150%;
+
+// ## top
 .slide-from-top-anim {
   overflow: hidden !important;
   position: relative;
@@ -81,7 +83,48 @@ $finalDisplaceOut: 150%;
             animation: slide-out-to-top $duration-snappy ease-in-out both;
   }
 }
+@-webkit-keyframes slide-in-from-top {
+  0% {
+    -webkit-transform: translateY($percentNegative150);
+            transform: translateY($percentNegative150);
+  }
+  100% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+}
+@keyframes slide-in-from-top {
+  0% {
+    -webkit-transform: translateY($percentNegative150);
+            transform: translateY($percentNegative150);
+  }
+  100% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+}
+@-webkit-keyframes slide-out-to-top {
+  0% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+  100% {
+    -webkit-transform: translateY($percentNegative150);
+            transform: translateY($percentNegative150);
+  }
+}
+@keyframes slide-out-to-top {
+  0% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+  100% {
+    -webkit-transform: translateY($percentNegative150);
+            transform: translateY($percentNegative150);
+  }
+}
 
+// ## bottom
 .slide-from-bottom-anim {
   overflow: hidden !important;
   position: relative;
@@ -96,93 +139,159 @@ $finalDisplaceOut: 150%;
             animation: slide-out-to-bottom $duration-snappy ease-in-out both;
   }
 }
-
-$maximumSlideValue: 150%;
-$minimumSlideValue: 1%;
-
-@-webkit-keyframes slide-in-from-top {
-  0% {
-    -webkit-transform: translateY(calc($maximumSlideValue * -1));
-            transform: translateY(calc($maximumSlideValue * -1));
-  }
-  100% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
-  }
-}
-@keyframes slide-in-from-top {
-  0% {
-    -webkit-transform: translateY(calc($maximumSlideValue * -1));
-            transform: translateY(calc($maximumSlideValue * -1));
-  }
-  100% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
-  }
-}
-
 @-webkit-keyframes slide-in-from-bottom {
   0% {
-    -webkit-transform: translateY($maximumSlideValue);
-            transform: translateY($maximumSlideValue);
+    -webkit-transform: translateY($percent150);
+            transform: translateY($percent150);
   }
   100% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
   }
 }
 @keyframes slide-in-from-bottom {
   0% {
-    -webkit-transform: translateY($maximumSlideValue);
-    transform: translateY($maximumSlideValue);
+    -webkit-transform: translateY($percent150);
+    transform: translateY($percent150);
   }
   100% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
   }
 }
-
 @-webkit-keyframes slide-out-to-bottom {
   0% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
   }
   100% {
-    -webkit-transform: translateY($maximumSlideValue);
-            transform: translateY($maximumSlideValue);
+    -webkit-transform: translateY($percent150);
+            transform: translateY($percent150);
   }
 }
 @keyframes slide-out-to-bottom {
   0% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
   }
   100% {
-    -webkit-transform: translateY($maximumSlideValue);
-            transform: translateY($maximumSlideValue);
+    -webkit-transform: translateY($percent150);
+            transform: translateY($percent150);
   }
 }
 
-@-webkit-keyframes slide-out-to-top {
-  0% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
+// ## right
+.slide-from-right-anim {
+  overflow: hidden !important;
+  position: relative;
+  
+  .enter {
+    -webkit-animation: slide-in-from-right $duration-notable ease-in-out both;
+            animation: slide-in-from-right $duration-notable ease-in-out both;
   }
-  100% {
-    -webkit-transform: translateY(calc($maximumSlideValue * -1));
-            transform: translateY(calc($maximumSlideValue * -1));
-  }
-}
-@keyframes slide-out-to-top {
-  0% {
-    -webkit-transform: translateY($minimumSlideValue);
-            transform: translateY($minimumSlideValue);
-  }
-  100% {
-    -webkit-transform: translateY(calc($maximumSlideValue * -1));
-            transform: translateY(calc($maximumSlideValue * -1));
+
+  .exit {
+    -webkit-animation: slide-out-to-right $duration-notable ease-in-out both;
+            animation: slide-out-to-right $duration-notable ease-in-out both;
   }
 }
+@-webkit-keyframes slide-in-from-right {
+  0% {
+    -webkit-transform: translateY($percent150);
+            transform: translateY($percent150);
+  }
+  100% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+}
+@keyframes slide-in-from-right {
+  0% {
+    -webkit-transform: translateX($percent150);
+    transform: translateX($percent150);
+  }
+  100% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+}
+@-webkit-keyframes slide-out-to-right {
+  0% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+  100% {
+    -webkit-transform: translateX($percent150);
+            transform: translateX($percent150);
+  }
+}
+@keyframes slide-out-to-right {
+  0% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+  100% {
+    -webkit-transform: translateX($percent150);
+            transform: translateX($percent150);
+  }
+}
+
+// ## left
+.slide-from-left-anim {
+  overflow: hidden !important;
+  position: relative;
+  
+  .enter {
+    -webkit-animation: slide-in-from-left $duration-notable ease-in-out both;
+            animation: slide-in-from-left $duration-notable ease-in-out both;
+  }
+
+  .exit {
+    -webkit-animation: slide-out-to-left $duration-notable ease-in-out both;
+            animation: slide-out-to-left $duration-notable ease-in-out both;
+  }
+}
+@-webkit-keyframes slide-in-from-left {
+  0% {
+    -webkit-transform: translateY($percentNegative150);
+            transform: translateY($percentNegative150);
+  }
+  100% {
+    -webkit-transform: translateY($percent1);
+            transform: translateY($percent1);
+  }
+}
+@keyframes slide-in-from-left {
+  0% {
+    -webkit-transform: translateX($percentNegative150);
+    transform: translateX($percentNegative150);
+  }
+  100% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+}
+@-webkit-keyframes slide-out-to-left {
+  0% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+  100% {
+    -webkit-transform: translateX($percentNegative150);
+            transform: translateX($percentNegative150);
+  }
+}
+@keyframes slide-out-to-left {
+  0% {
+    -webkit-transform: translateX($percent1);
+            transform: translateX($percent1);
+  }
+  100% {
+    -webkit-transform: translateX($percentNegative150);
+            transform: translateX($percentNegative150);
+  }
+}
+
 
 // Scale
 
@@ -197,19 +306,12 @@ $minimumSlideValue: 1%;
             animation: scale-v-shrink $duration-snappy ease-in-out both;
   }
 }
-
 /* ----------------------------------------------
  * Generated by Animista on 2026-11-10 1:10:22
  * Licensed under FreeBSD License.
  * See http://animista.net/license for more info. 
  * w: http://animista.net, t: @cssanimista
  * ---------------------------------------------- */
-
-/**
- * ----------------------------------------
- * animation scale-v-grow
- * ----------------------------------------
- */
 $scaleMinimum: 0.0;
 $scaleMaximum: 1.0;
 @-webkit-keyframes scale-v-grow {
@@ -240,12 +342,6 @@ $scaleMaximum: 1.0;
             transform-origin: 100% 0%;
   }
 }
-
-/**
- * ----------------------------------------
- * animation scale-v-shrink
- * ----------------------------------------
- */
 $scaleMinimum: 0.0;
 $scaleMaximum: 1.0;
 @-webkit-keyframes scale-v-shrink {
@@ -277,8 +373,6 @@ $scaleMaximum: 1.0;
   }
 }
 
-
-
 /* ----------------------------------------------
  * Generated by Animista on 2026-11-30 21:6:50
  * Licensed under FreeBSD License.
@@ -299,12 +393,6 @@ $scaleMaximum: 1.0;
             animation: fade-out-bck $duration-notable ease-out both;
   }
 }
-
-/**
- * ----------------------------------------
- * animation fade-out-bck
- * ----------------------------------------
- */
 @-webkit-keyframes fade-out-bck {
   0% {
     -webkit-transform: translateZ(0);
@@ -329,12 +417,6 @@ $scaleMaximum: 1.0;
     opacity: 0;
   }
 }
-
-/**
- * ----------------------------------------
- * animation fade-in-fwd
- * ----------------------------------------
- */
 @-webkit-keyframes fade-in-fwd {
   0% {
     -webkit-transform: translateZ(-80px);
