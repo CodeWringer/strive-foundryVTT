@@ -164,6 +164,25 @@ export default class ListViewModel extends ViewModel {
   }
 
   /**
+   * @type {Array<String>}
+   * @protected
+   */
+  _listItemIds = [];
+
+  /**
+   * @type {Boolean}
+   * @protected
+   */
+  _isFirstRender = true;
+
+  /**
+   * @type {Boolean}
+   * @readonly
+   * @protected
+   */
+  get isH1() { return this._headerType.name === LIST_HEADER_TYPES.h1.name; }
+
+  /**
    * @type {Array<ListItemViewModel>}
    * @private
    */
@@ -171,21 +190,9 @@ export default class ListViewModel extends ViewModel {
 
   /**
    * @type {Array<String>}
-   * @protected
-   */
-  _listItemIds = [];
-
-  /**
-   * @type {Array<String>}
    * @private
    */
   #newListItemIds = [];
-
-  /**
-   * @type {Boolean}
-   * @readonly
-   */
-  get isH1() { return this._headerType.name === LIST_HEADER_TYPES.h1.name; }
 
   /**
    * @param {Object} args The arguments object. 
@@ -232,6 +239,7 @@ export default class ListViewModel extends ViewModel {
     this._separators = args.separators ?? [];
     this._itemContextMenuOptions = args.itemContextMenuOptions ?? [];
     this.viewState.register("_listItemIds");
+    this.viewState.register("_isFirstRender");
     
     this._itemExpansionMode = args.itemExpansionMode;
     const settingExpansionMode = GameSystemSettings.get(GameSystemUserSettings.KEY_LIST_ITEM_EXPANSION_MODE);
@@ -505,11 +513,14 @@ export default class ListViewModel extends ViewModel {
       }
 
       // Apply animation
-      const itemElm = listElm.find(`#${viewModel.id}`);
-      new SlideFromRightAnim({
-        elm: itemElm,
-      }).enter();
+      if (!this._isFirstRender) {
+        const itemElm = listElm.find(`#${viewModel.id}`);
+        new SlideFromRightAnim({
+          elm: itemElm,
+        }).enter();
+      }
     };
+    this._isFirstRender = false;
     this.viewState.write();
   }
 
