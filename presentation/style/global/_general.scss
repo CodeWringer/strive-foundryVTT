@@ -77,6 +77,10 @@
   font-weight: bold;
 }
 
+.interactible {
+  cursor: pointer;
+}
+
 .theme-dark {
 
   .v-divider,
@@ -152,6 +156,12 @@
       color: $c-text-light;
     }
   }
+
+  .interactible:hover {
+    color: $c-text-dark-highlight;
+    text-shadow: 0 0 0.3rem $c-bg-themed;
+    filter: drop-shadow(0 0 4px $c-bg-themed);
+  }
 }
 
 .theme-light {
@@ -223,6 +233,12 @@
       background-color: $c-border-light;
       color: $c-text-dark;
     }
+  }
+
+  .interactible:hover {
+    color: $c-text-light-highlight;
+    text-shadow: 0 0 0.3rem $c-bg-themed;
+    filter: drop-shadow(0 0 4px $c-bg-themed);
   }
 }
 

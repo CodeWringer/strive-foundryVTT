@@ -91,10 +91,16 @@ export default class InputReferenceViewModel extends InputViewModel {
   #isHoveringMenu = false;
 
   /**
-   * @type {Document | null}
+   * @type {GameSystemItem | GameSystemActor | null}
    * @private
    */
   #referencedDocument = null;
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #isInteractible = false;
 
   /**
    * @param {Object} args
@@ -136,11 +142,11 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.acceptedTypes = args.acceptedTypes ?? [];
     this.dragDropHandler = new DragDropHandler({
       mayReceive: (data) => {
-        if (this.acceptedTypes.length > 0 && !ArrayUtil.arrayContains(this.acceptedTypes, data.type)) return false;
+        if (!ValidationUtil.isDefined(data) || !this.#getIsAcceptedType(data.type)) return false;
         return this.isEditable;
       },
       onReceive: (event, data) => {
-        if (ValidationUtil.isDefined(data.id) || ValidationUtil.isDefined(data.name)) {
+        if (ValidationUtil.isDefined(data) && (ValidationUtil.isDefined(data.id) || ValidationUtil.isDefined(data.name))) {
           this.value = new Reference({
             uuid: data.id,
             name: data.name,
@@ -198,6 +204,14 @@ export default class InputReferenceViewModel extends InputViewModel {
     this.#clearButtonElement.click(() => {
       this.value = null;
       this.closeMenu();
+    });
+
+    const readModeElement = this.element.find("> .read-mode");
+    readModeElement.click((event) => {
+      event.preventDefault();
+      if (this.#isInteractible) {
+        this.#referencedDocument.sheet.render(true);
+      }
     });
   }
 
@@ -271,6 +285,7 @@ export default class InputReferenceViewModel extends InputViewModel {
       this.#referencedDocument = null;
     }
     this.#updateIcon();
+    this.#updateInteractibility();
   }
 
   /**
@@ -290,6 +305,21 @@ export default class InputReferenceViewModel extends InputViewModel {
   /**
    * @private
    */
+  #updateInteractibility() {
+    const readModeElement = this.element.find("> .read-mode");
+
+    if (ValidationUtil.isDefined(this.#referencedDocument)) {
+      readModeElement.addClass("interactible");
+      this.#isInteractible = true;
+    } else {
+      readModeElement.removeClass("interactible");
+      this.#isInteractible = false;
+    }
+  }
+
+  /**
+   * @private
+   */
   #setUpMenu() {
     this.#menuElement = $(this.element).find(`menu#${this.id}-menu`);
     for (let i = 0; i < this.maxNumberOfSuggestions; i++) {
@@ -301,7 +331,7 @@ export default class InputReferenceViewModel extends InputViewModel {
         const id = $(menuItem).attr("data-id");
         const selected = this._searchableItems.find(it => it.id === id);
 
-        if (this.acceptedTypes.length > 0 && !ArrayUtil.arrayContains(this.acceptedTypes, selected.type)) return;
+        if (this.#getIsAcceptedType(selected.type)) return;
 
         this.value = new Reference({
           uuid: selected.id,
