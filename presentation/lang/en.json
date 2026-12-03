@@ -146,6 +146,11 @@
         "worldCompendia": "World Compendia",
         "world": "World"
       },
+      "collectionPrecedence": {
+        "world": "World",
+        "system": "System",
+        "modules": "Modules"
+      },
       "custom": "Custom",
       "clearCurrentValue": "Clear the current value",
       "comparisonOperator": {

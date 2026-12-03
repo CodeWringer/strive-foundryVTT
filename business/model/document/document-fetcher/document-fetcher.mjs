@@ -1,5 +1,6 @@
-import { common } from "../../../../common/_module.mjs";
+import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import { DOCUMENT_COLLECTION_PRECEDENCES, DocumentCollectionPrecedence } from "./document-collection-precedence.mjs";
 import { DOCUMENT_COLLECTION_SOURCES, DocumentCollectionSource } from "./document-collection-source.mjs";
 import { DocumentIndex } from "./document-index.mjs";
 
@@ -15,7 +16,21 @@ export default class DocumentFetcher {
    * @static
    * @readonly
    */
-  static get WORLD_COLLECTIONS() { return [game.items, game.actors, game.journal, game.tables]; }
+  static get #WORLD_COLLECTIONS() { return [game.items, game.actors, game.journal, game.tables]; }
+
+  /**
+   * @type {Array<DocumentCollectionPrecedence>}
+   * @private
+   * @static
+   * @readonly
+   */
+  static get #DEFAULT_SEARCH_ORDER() {
+    return [
+      DOCUMENT_COLLECTION_PRECEDENCES.system,
+      DOCUMENT_COLLECTION_PRECEDENCES.modules,
+      DOCUMENT_COLLECTION_PRECEDENCES.world,
+    ];
+  }
 
   /**
    * Returns a document that matches the given filter parameters. 
@@ -42,6 +57,9 @@ export default class DocumentFetcher {
    * @param {DocumentCollectionSource | undefined} filter.source A document source to 
    * filter by. 
    * * Default `DOCUMENT_COLLECTION_SOURCES.all`.
+   * @param {Array<DocumentCollectionPrecedence> | undefined} filter.searchPrecedence Determines 
+   * the order in which selected `source`s will be searched in.
+   * * Default `DocumentFetcher.#DEFAULT_SEARCH_ORDER`.
    * @param {String | undefined} filter.sourcePackId ID of a specific compendium pack to search in. 
    * @param {Boolean | undefined} filter.searchEmbedded If `true`, will also look for embedded 
    * documents. 
@@ -59,23 +77,22 @@ export default class DocumentFetcher {
    * @async
    */
   async find(filter = {}) {
-    if (!common.util.validation.isDefined(filter.id) && !common.util.validation.isDefined(filter.name)) {
+    if (!ValidationUtil.isDefined(filter.id) && !ValidationUtil.isDefined(filter.name)) {
       throw new Error("InvalidArgumentException: Either `id` or `name` must be defined");
     }
 
-    filter = this._fixupFilter(filter);
+    filter = this.#fixupFilter(filter);
 
-    // Search compendia
-    if (this._shouldSearchCompendia(filter) === true) {
-      const document = await this._findInCompendia(filter);
+    if (this.#shouldSearchWorld(filter)) {
+      // Search world
+      const document = this.#findInWorld(filter);
       if (ValidationUtil.isDefined(document)) {
         return document;
       }
     }
-
-    // Search world
-    if (this._shouldSearchWorld(filter) === true) {
-      const document = this._findInWorld(filter);
+    if (this.#shouldSearchCompendia(filter)) {
+      // Search compendia
+      const document = await this.#findInCompendia(filter);
       if (ValidationUtil.isDefined(document)) {
         return document;
       }
@@ -121,23 +138,23 @@ export default class DocumentFetcher {
   async findAll(filter = {}) {
     let result = [];
 
-    filter = this._fixupFilter(filter);
+    filter = this.#fixupFilter(filter);
 
     // Search compendia
-    if (this._shouldSearchCompendia(filter) === true) {
-      const documents = await this._findAllInCompendia(filter);
+    if (this.#shouldSearchCompendia(filter) === true) {
+      const documents = await this.#findAllInCompendia(filter);
       result = result.concat(documents);
     }
 
     // Search world
-    if (this._shouldSearchWorld(filter) === true) {
-      const documents = this._findAllInWorld(filter);
+    if (this.#shouldSearchWorld(filter) === true) {
+      const documents = this.#findAllInWorld(filter);
       result = result.concat(documents);
     }
 
     return result;
   }
-  
+
   /**
    * Returns all document indices that match the given filter parameters. 
    * 
@@ -159,29 +176,110 @@ export default class DocumentFetcher {
    * @throws {Error} Thrown, if neither `documentType`, nor `contentType` are defined. 
    */
   getIndices(filter = {}) {
-    if (!common.util.validation.isDefined(filter.documentType) && !common.util.validation.isDefined(filter.contentType)) {
+    if (!ValidationUtil.isDefined(filter.documentType) && !ValidationUtil.isDefined(filter.contentType)) {
       throw new Error("InvalidArgumentException: Either `documentType` or `contentType` must be defined");
     }
 
     let result = [];
 
-    filter = this._fixupFilter(filter);
+    filter = this.#fixupFilter(filter);
 
     // Search compendia
-    if (this._shouldSearchCompendia(filter)) {
-      const indices = this._getIndicesInCompendia(filter);
+    if (this.#shouldSearchCompendia(filter)) {
+      const indices = this.#getIndicesInCompendia(filter);
       result = result.concat(indices);
     }
 
     // Search world
-    if (this._shouldSearchWorld(filter)) {
-      const indices = this._getIndicesInWorld(filter);
+    if (this.#shouldSearchWorld(filter)) {
+      const indices = this.#getIndicesInWorld(filter);
       result = result.concat(indices);
     }
 
     return result;
   }
-  
+
+  /**
+   * Returns a document that matches the given filter parameters. 
+   * 
+   * Searches in compendium packs. 
+   * 
+   * @param {Object} filter 
+   * @param {String | undefined} filter.id The id of the document to fetch. 
+   * @param {String | undefined} filter.name The name of the document to fetch. 
+   * * If `id` is undefined, will pick the _first_ document whose name matches this. 
+   * @param {String | undefined} filter.documentType A document type. 
+   * * E. g. `"Item"` or `"Actor"`
+   * @param {ITEM_TYPES | String | undefined} filter.contentType A content type. 
+   * * E. g. `"skill"` or `"npc"`
+   * @param {Boolean | undefined} filter.searchEmbedded If `true`, will also look for embedded 
+   * documents. 
+   * * Default `false`. 
+   * * Note, that this setting may slow searches down, **significantly**. 
+   * @param {DocumentCollectionSource} filter.source A document source to 
+   * filter by. 
+   * @param {Array<DocumentCollectionPrecedence> | undefined} filter.searchPrecedence Determines 
+   * the order in which selected `source`s will be searched in.
+   * @param {String | undefined} filter.sourcePackId ID of a specific compendium pack to search in. 
+   * @param {Boolean | undefined} filter.includeLocked If `true`, will also search in locked 
+   * copendium packs. 
+   * * Only relevant, if compendium packs are searched. 
+   * * Default `true`.
+   * 
+   * @returns {Promise<Document | null>} 
+   * 
+   * @private
+   * @async
+   */
+  async #findInCompendia(filter = {}) {
+    const systemCompendia = [];
+    const moduleCompendia = [];
+    const worldCompendia = [];
+
+    for (const pack of game.packs) {
+      // Skip empty packs. 
+      if (pack.index.size < 1) continue;
+
+      // Skip, if the pack represents the wrong source.
+      if (!this.#packSourceFilterMatches(filter, pack)) continue;
+
+      const type = pack.metadata.packageType.toLowerCase();
+      if (type === "system") {
+        systemCompendia.push(pack);
+      } else if (type === "module") {
+        moduleCompendia.push(pack);
+      } else if (type === "world") {
+        worldCompendia.push(pack);
+      }
+    }
+
+    for (const precedence of filter.searchPrecedence) {
+      if (precedence.name === DOCUMENT_COLLECTION_PRECEDENCES.system.name) {
+        for (const pack of systemCompendia) {
+          const document = await this.#findInCompendium(filter, pack);
+          if (ValidationUtil.isDefined(document)) {
+            return document;
+          }
+        }
+      } else if (precedence.name === DOCUMENT_COLLECTION_PRECEDENCES.modules.name) {
+        for (const pack of moduleCompendia) {
+          const document = await this.#findInCompendium(filter, pack);
+          if (ValidationUtil.isDefined(document)) {
+            return document;
+          }
+        }
+      } else if (precedence.name === DOCUMENT_COLLECTION_PRECEDENCES.world.name) {
+        for (const pack of worldCompendia) {
+          const document = await this.#findInCompendium(filter, pack);
+          if (ValidationUtil.isDefined(document)) {
+            return document;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   /**
    * Returns a document that matches the given filter parameters. 
    * 
@@ -212,60 +310,42 @@ export default class DocumentFetcher {
    * @private
    * @async
    */
-  async _findInCompendia(filter = {}) {
-    common.util.validation.validateOrThrow(filter, ["source"]);
+  async #findInCompendium(filter = {}, pack) {
+    ValidationUtil.validateOrThrow(filter, ["source"]);
 
-    for (const pack of game.packs) {
-      // Skip empty packs. 
-      if (pack.index.size < 1) continue;
+    // The document type of the pack. E. g. `"Actor"` -> `"actor"`. 
+    const packDocumentType = pack.metadata.type.toLowerCase();
 
-      // Skip, if the pack represents the wrong source.
-      if (this._packSourceFilterMatches(filter, pack) !== true) continue;
+    for (const index of pack.index) {
+      const id = index._id;
+      const type = (index.type ?? "").toLowerCase();
 
-      // The document type of the pack. E. g. `"Actor"`. 
-      const packDocumentType = pack.metadata.type.toLowerCase();
-
-      // Look through embedded documents, if desired. 
-      // This loop is expected to be SLOW.
-      if (filter.searchEmbedded === true && packDocumentType == "actor") {
-        for (const index of pack.index) {
-          const id = index._id;
-          const actor = await pack.getDocument(id);
-
-          let document = actor.items.find(it => (it.id ?? it._id) === filter.id);
-          if (ValidationUtil.isDefined(document)) {
-            return document;
-          } else {
-            document = actor.items.find(it => it.name === filter.name);
-          }
-        }
+      const isIdOrNameMatch = (ValidationUtil.isDefined(filter.id) && filter.id === id) 
+        || (ValidationUtil.isDefined(filter.name) && filter.name.toLowerCase() === index.name.toLowerCase());
+      
+      let isPackOfCorrectType = true;
+      if (ValidationUtil.isDefined(filter.documentType) && packDocumentType !== filter.documentType) {
+        isPackOfCorrectType = false;
+      }
+      
+      let isContentTypeMatch = true;
+      if (ValidationUtil.isDefined(filter.contentType) && type !== filter.contentType) {
+        isContentTypeMatch = false;
       }
 
-      // Skip, if the pack is of the wrong document type. 
-      // This skip must happen _after_ the embedded document search. Even if the current 
-      // search does not target actor type packs, those actors could still contain 
-      // the targeted document instance. 
-      if (ValidationUtil.isDefined(filter.documentType) 
-        && packDocumentType !== filter.documentType) {
-        continue;
-      }
-
-      for (const index of pack.index) {
-        const id = index._id;
-
-        // Skip, if the entry is of the wrong content type. 
-        if (common.util.validation.isDefined(filter.contentType)
-          && common.util.validation.isDefined(index.type)
-          && index.type.toLowerCase() !== filter.contentType) {
-          continue;
-        }
-        
-        // Skip, if neither id nor name match. 
-        if (ValidationUtil.isDefined(filter.id) && filter.id !== id) continue;
-        if (ValidationUtil.isDefined(filter.name) && filter.name.toLowerCase() !== index.name.toLowerCase()) continue;
-
+      if (isIdOrNameMatch && isPackOfCorrectType && isContentTypeMatch) {
         // Get a loaded instance of the document from the data base. 
         return await pack.getDocument(id);
+      } else if (filter.searchEmbedded === true && packDocumentType == "actor") {
+        const actor = await pack.getDocument(id);
+
+        const embeddedDocument = actor.items.find(it => 
+          (ValidationUtil.isDefined(filter.id) && ((it.id ?? it._id) === filter.id))
+          || (ValidationUtil.isDefined(filter.name) && filter.name.toLowerCase() === it.name.toLowerCase())
+        );
+        if (ValidationUtil.isDefined(embeddedDocument)) {
+          return embeddedDocument;
+        }
       }
     }
     return null;
@@ -293,8 +373,8 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _findInWorld(filter = {}) {
-    for (const worldCollection of DocumentFetcher.WORLD_COLLECTIONS) {
+  #findInWorld(filter = {}) {
+    for (const worldCollection of DocumentFetcher.#WORLD_COLLECTIONS) {
       // Skip empty collection. 
       if (worldCollection.size < 1) continue;
 
@@ -315,7 +395,7 @@ export default class DocumentFetcher {
       }
 
       // Skip, if the collection is of the wrong document type. 
-      if (ValidationUtil.isDefined(filter.documentType) 
+      if (ValidationUtil.isDefined(filter.documentType)
         && collectionDocumentType != filter.documentType) {
         continue;
       }
@@ -323,7 +403,7 @@ export default class DocumentFetcher {
       const entries = worldCollection.values();
       for (const entry of entries) {
         // Skip, if the entry is of the wrong content type. 
-        if (ValidationUtil.isDefined(filter.contentType) 
+        if (ValidationUtil.isDefined(filter.contentType)
           && entry.type.toLowerCase() != filter.contentType) {
           continue;
         }
@@ -337,7 +417,7 @@ export default class DocumentFetcher {
     }
     return null;
   }
-  
+
   /**
    * Returns a document that matches the given filter parameters. 
    * 
@@ -368,8 +448,8 @@ export default class DocumentFetcher {
    * @private
    * @async
    */
-  async _findAllInCompendia(filter = {}) {
-    common.util.validation.validateOrThrow(filter, ["source"]);
+  async #findAllInCompendia(filter = {}) {
+    ValidationUtil.validateOrThrow(filter, ["source"]);
 
     let result = [];
 
@@ -378,7 +458,7 @@ export default class DocumentFetcher {
       if (pack.index.size < 1) continue;
 
       // Skip, if the pack represents the wrong source.
-      if (this._packSourceFilterMatches(filter, pack) !== true) continue;
+      if (this.#packSourceFilterMatches(filter, pack) !== true) continue;
 
       // The document type of the pack. E. g. `"Actor"`. 
       const packDocumentType = pack.metadata.type.toLowerCase();
@@ -390,8 +470,8 @@ export default class DocumentFetcher {
           const id = index._id;
           const actor = await pack.getDocument(id);
 
-          const documents = actor.items.filter(it => (it.id ?? it._id) === filter.id 
-            || it.name === filter.name 
+          const documents = actor.items.filter(it => (it.id ?? it._id) === filter.id
+            || it.name === filter.name
             || it.type.toLowerCase() === filter.contentType
           );
           result = result.concat(documents);
@@ -402,7 +482,7 @@ export default class DocumentFetcher {
       // This skip must happen _after_ the embedded document search. Even if the current 
       // search does not target actor type packs, those actors could still contain 
       // the targeted document(s). 
-      if (ValidationUtil.isDefined(filter.documentType) 
+      if (ValidationUtil.isDefined(filter.documentType)
         && packDocumentType !== filter.documentType) {
         continue;
       }
@@ -411,11 +491,11 @@ export default class DocumentFetcher {
         const id = index._id;
 
         // Skip, if the entry is of the wrong content type. 
-        if (ValidationUtil.isDefined(filter.contentType) 
+        if (ValidationUtil.isDefined(filter.contentType)
           && index.type.toLowerCase() !== filter.contentType) {
           continue;
         }
-        
+
         // Skip, if neither id nor name match. 
         if (ValidationUtil.isDefined(filter.id) && filter.id !== id) continue;
         if (ValidationUtil.isDefined(filter.name) && filter.name.toLowerCase() !== index.name.toLowerCase()) continue;
@@ -427,7 +507,7 @@ export default class DocumentFetcher {
     }
     return result;
   }
-  
+
   /**
    * Returns a document that matches the given filter parameters. 
    * 
@@ -450,10 +530,10 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _findAllInWorld(filter = {}) {
+  #findAllInWorld(filter = {}) {
     let result = [];
 
-    for (const worldCollection of DocumentFetcher.WORLD_COLLECTIONS) {
+    for (const worldCollection of DocumentFetcher.#WORLD_COLLECTIONS) {
       // Skip empty collection. 
       if (worldCollection.size < 1) continue;
 
@@ -464,8 +544,8 @@ export default class DocumentFetcher {
       // This loop is expected to be SLOW.
       if (filter.searchEmbedded === true && collectionDocumentType == "actor") {
         for (const actor of worldCollection) {
-          const documents = actor.items.filter(it => (it.id ?? it._id) === filter.id 
-            || it.name === filter.name 
+          const documents = actor.items.filter(it => (it.id ?? it._id) === filter.id
+            || it.name === filter.name
             || it.type.toLowerCase() === filter.contentType
           );
           result = result.concat(documents);
@@ -473,7 +553,7 @@ export default class DocumentFetcher {
       }
 
       // Skip, if the collection is of the wrong document type. 
-      if (ValidationUtil.isDefined(filter.documentType) 
+      if (ValidationUtil.isDefined(filter.documentType)
         && collectionDocumentType !== filter.documentType) {
         continue;
       }
@@ -481,7 +561,7 @@ export default class DocumentFetcher {
       const entries = worldCollection.values();
       for (const entry of entries) {
         // Skip, if the entry is of the wrong content type. 
-        if (ValidationUtil.isDefined(filter.contentType) 
+        if (ValidationUtil.isDefined(filter.contentType)
           && entry.type.toLowerCase() != filter.contentType) {
           continue;
         }
@@ -522,7 +602,7 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _getIndicesInCompendia(filter = {}) {
+  #getIndicesInCompendia(filter = {}) {
     const result = [];
 
     for (const pack of game.packs) {
@@ -530,10 +610,10 @@ export default class DocumentFetcher {
       if (pack.index.size < 1) continue;
 
       // Skip, if the pack represents the wrong source.
-      if (this._packSourceFilterMatches(filter, pack) !== true) continue;
+      if (this.#packSourceFilterMatches(filter, pack) !== true) continue;
 
       // Skip, if the pack is of the wrong document type. 
-      if (ValidationUtil.isDefined(filter.documentType)  
+      if (ValidationUtil.isDefined(filter.documentType)
         && pack.metadata.type.toLowerCase() != filter.documentType) {
         continue;
       }
@@ -548,7 +628,7 @@ export default class DocumentFetcher {
 
       for (const index of pack.index) {
         // Skip, if the entry is of the wrong content type. 
-        if (common.util.validation.isDefined(filter.contentType) 
+        if (ValidationUtil.isDefined(filter.contentType)
           && index.type.toLowerCase() != filter.contentType) {
           continue;
         }
@@ -563,7 +643,7 @@ export default class DocumentFetcher {
     }
     return result;
   }
-  
+
   /**
    * Returns all document indices that match the given filter parameters. 
    * 
@@ -581,15 +661,15 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _getIndicesInWorld(filter = {}) {
+  #getIndicesInWorld(filter = {}) {
     const result = [];
 
-    for (const worldCollection of DocumentFetcher.WORLD_COLLECTIONS) {
+    for (const worldCollection of DocumentFetcher.#WORLD_COLLECTIONS) {
       // Skip empty collection. 
       if (worldCollection.size < 1) continue;
 
       // Skip, if the collection is of the wrong document type. 
-      if (ValidationUtil.isDefined(filter.documentType) 
+      if (ValidationUtil.isDefined(filter.documentType)
         && worldCollection.documentName.toLowerCase() != filter.documentType) {
         continue;
       }
@@ -597,7 +677,7 @@ export default class DocumentFetcher {
       const entries = worldCollection.values();
       for (const entry of entries) {
         // Skip, if the entry is of the wrong content type. 
-        if (ValidationUtil.isDefined(filter.contentType) 
+        if (ValidationUtil.isDefined(filter.contentType)
           && entry.type.toLowerCase() != filter.contentType) {
           continue;
         }
@@ -631,6 +711,8 @@ export default class DocumentFetcher {
    * @param {DocumentCollectionSource | undefined} filter.source A document source to 
    * filter by. 
    * * Default `DOCUMENT_COLLECTION_SOURCES.all`.
+   * @param {Array<DocumentCollectionPrecedence> | undefined} filter.searchPrecedence Determines 
+   * the order in which selected `source`s will be searched in.
    * @param {Boolean | undefined} filter.searchEmbedded If `true`, will also look for embedded 
    * documents. 
    * * Default `false`. 
@@ -644,8 +726,8 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _fixupFilter(filter) {
-    filter.source = filter.source ?? DOCUMENT_COLLECTION_SOURCES.all; 
+  #fixupFilter(filter) {
+    filter.source = filter.source ?? DOCUMENT_COLLECTION_SOURCES.all;
     filter.includeLocked = filter.includeLocked ?? true;
 
     // Convert the type string to lowercase, for easier comparisons. 
@@ -657,6 +739,7 @@ export default class DocumentFetcher {
     }
 
     filter.searchEmbedded = filter.searchEmbedded ?? false;
+    filter.searchPrecedence = filter.searchPrecedence ?? DocumentFetcher.#DEFAULT_SEARCH_ORDER;
 
     return filter;
   }
@@ -675,7 +758,7 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _shouldSearchCompendia(filter) {
+  #shouldSearchCompendia(filter) {
     const sourceId = filter.source.name;
     if (sourceId == DOCUMENT_COLLECTION_SOURCES.all.name
       || sourceId == DOCUMENT_COLLECTION_SOURCES.allCompendia.name
@@ -684,8 +767,8 @@ export default class DocumentFetcher {
       || sourceId == DOCUMENT_COLLECTION_SOURCES.systemAndModuleCompendia.name
       || sourceId == DOCUMENT_COLLECTION_SOURCES.worldCompendia.name
       || sourceId == DOCUMENT_COLLECTION_SOURCES.worldAndWorldCompendia.name
-      || common.util.validation.isDefined(filter.sourcePackId)
-      ) {
+      || ValidationUtil.isDefined(filter.sourcePackId)
+    ) {
       return true;
     }
     return false;
@@ -704,10 +787,12 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _shouldSearchWorld(filter) {
+  #shouldSearchWorld(filter) {
     const sourceId = filter.source.name;
-    if (sourceId == DOCUMENT_COLLECTION_SOURCES.all.name
-      || sourceId == DOCUMENT_COLLECTION_SOURCES.world.name
+    const isSearchPrecedenceDefined = ValidationUtil.isDefined(filter.searchPrecedence.find(it => it.name === DOCUMENT_COLLECTION_PRECEDENCES.world.name));
+    if ((sourceId == DOCUMENT_COLLECTION_SOURCES.all.name
+      || sourceId == DOCUMENT_COLLECTION_SOURCES.world.name)
+      && isSearchPrecedenceDefined
     ) {
       return true;
     }
@@ -727,7 +812,7 @@ export default class DocumentFetcher {
    * 
    * @private
    */
-  _packSourceFilterMatches(filter, pack) {
+  #packSourceFilterMatches(filter, pack) {
     const type = pack.metadata.packageType.toLowerCase();
     const filterId = filter.source.name;
 
@@ -737,24 +822,24 @@ export default class DocumentFetcher {
     }
 
     // Check by specific ID, if desired.
-    if (common.util.validation.isDefined(filter.sourcePackId) && pack.collection !== filter.sourcePackId) {
+    if (ValidationUtil.isDefined(filter.sourcePackId) && pack.collection !== filter.sourcePackId) {
       return false;
     }
 
     if (filterId === DOCUMENT_COLLECTION_SOURCES.all.name
       || filterId === DOCUMENT_COLLECTION_SOURCES.allCompendia.name) {
       return true;
-    } else if ((filterId === DOCUMENT_COLLECTION_SOURCES.systemCompendia.name 
+    } else if ((filterId === DOCUMENT_COLLECTION_SOURCES.systemCompendia.name
       || filterId === DOCUMENT_COLLECTION_SOURCES.systemAndModuleCompendia.name)
       && (type === "system")) {
       return true;
-    } else if ((filterId === DOCUMENT_COLLECTION_SOURCES.moduleCompendia.name 
+    } else if ((filterId === DOCUMENT_COLLECTION_SOURCES.moduleCompendia.name
       || filterId === DOCUMENT_COLLECTION_SOURCES.systemAndModuleCompendia.name)
       && (type === "module")) {
       return true;
     } else if ((filterId === DOCUMENT_COLLECTION_SOURCES.worldCompendia.name
       || filterId === DOCUMENT_COLLECTION_SOURCES.world.name
-      || filterId === DOCUMENT_COLLECTION_SOURCES.worldAndWorldCompendia) 
+      || filterId === DOCUMENT_COLLECTION_SOURCES.worldAndWorldCompendia)
       && (type === "world")) {
       return true;
     }
