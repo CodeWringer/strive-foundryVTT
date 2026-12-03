@@ -1,5 +1,5 @@
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 
 /**
@@ -47,7 +47,7 @@ export default class DynamicComponent {
     if (ValidationUtil.isDefined(this.html)) {
       rendered = this.html;
     } else {
-      rendered = await FoundryWrapper.renderTemplate(this.template, {
+      rendered = await HandlebarsWrapper.renderTemplate(this.template, {
         viewModel: viewModel,
         cssClass: this.cssClass,
       });

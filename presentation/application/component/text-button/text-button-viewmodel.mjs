@@ -1,4 +1,4 @@
-import { HANDLEBARS_GLOBALS } from "../../../util/handlebars-globals.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 
@@ -15,6 +15,6 @@ export default class TextButtonViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    HANDLEBARS_GLOBALS.registerPartial('textButton', `{{> "${TextButtonViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('textButton', `{{> "${TextButtonViewModel.TEMPLATE}"}}`);
   }
 }

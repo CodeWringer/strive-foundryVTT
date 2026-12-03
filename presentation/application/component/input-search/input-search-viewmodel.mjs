@@ -1,3 +1,4 @@
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 
 /**
@@ -22,7 +23,7 @@ export default class InputSearchTextViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputSearch', `{{> "${InputSearchTextViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputSearch', `{{> "${InputSearchTextViewModel.TEMPLATE}"}}`);
   }
 
   /**

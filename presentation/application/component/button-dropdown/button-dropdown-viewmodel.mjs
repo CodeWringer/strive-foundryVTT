@@ -1,5 +1,6 @@
 import { UuidUtil } from "../../../../common/util/uuid-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { MODIFIER_KEY_CODES } from "../../../util/keyboard/key-codes.mjs";
 import { KEYBOARD } from "../../../util/keyboard/keyboard.mjs";
 import { SheetUtil } from "../../../util/sheet-utility.mjs";
@@ -32,7 +33,7 @@ export default class ButtonDropDownViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonDropDown', `{{> "${ButtonDropDownViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonDropDown', `{{> "${ButtonDropDownViewModel.TEMPLATE}"}}`);
   }
 
   /**

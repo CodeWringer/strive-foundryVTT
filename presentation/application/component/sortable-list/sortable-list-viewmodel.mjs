@@ -1,5 +1,6 @@
 import { ArrayUtil } from "../../../common/util/array-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 import SortControlsViewModel from "../sort-controls/sort-controls-viewmodel.mjs";
@@ -21,7 +22,7 @@ export default class SortableListViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('sortableList', `{{> "${SortableListViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('sortableList', `{{> "${SortableListViewModel.TEMPLATE}"}}`);
   }
 
   /**

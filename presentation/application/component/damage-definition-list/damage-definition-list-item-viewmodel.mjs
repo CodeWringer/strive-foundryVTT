@@ -2,6 +2,7 @@ import { DAMAGE_TYPES } from "../../../business/ruleset/damage-types.mjs"
 import DamageAndType from "../../../business/ruleset/skill/damage-and-type.mjs"
 import { StringUtil } from "../../../common/util/string-utility.mjs"
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs"
 import InputViewModel from "../../view-model/input-view-model.mjs"
 import ViewModel from "../../view-model/view-model.mjs"
 import ButtonViewModel from "../button/button-viewmodel.mjs"
@@ -39,7 +40,7 @@ export default class DamageDefinitionListItemViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('damageDefinitionListItem', `{{> "${DamageDefinitionListItemViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('damageDefinitionListItem', `{{> "${DamageDefinitionListItemViewModel.TEMPLATE}"}}`);
   }
 
   /**

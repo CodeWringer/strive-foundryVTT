@@ -1,4 +1,5 @@
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 
@@ -27,7 +28,7 @@ export default class InputSliderViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputSlider', `{{> "${InputSliderViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputSlider', `{{> "${InputSliderViewModel.TEMPLATE}"}}`);
   }
 
   /**

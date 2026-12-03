@@ -1,9 +1,9 @@
 import GradedEffect from "../../../../business/model/domain/graded-effect.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
 import { SlideFromBottomAnim } from "../../../animation/slide-from-bottom-anim.mjs";
 import { SlideFromTopAnim } from "../../../animation/slide-from-top-anim.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ValueViewModel from "../../view-model/value-view-model.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
@@ -145,7 +145,7 @@ export default class GradedEffectListViewModel extends ValueViewModel {
     ulElm.empty();
 
     for await (const vm of this.#entryViewModels) {
-      const rendered = await FoundryWrapper.renderTemplate(vm.clazz.TEMPLATE, {
+      const rendered = await HandlebarsWrapper.renderTemplate(vm.clazz.TEMPLATE, {
         viewModel: vm,
       });
       ulElm.append(rendered);

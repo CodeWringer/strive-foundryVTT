@@ -1,5 +1,6 @@
 import { ValidationUtil } from "../../../../../common/util/validation-utility.mjs";
 import ChoiceOption from "../../../../model/choice-option.mjs";
+import HandlebarsWrapper from "../../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../../templates.mjs";
 import ButtonDropDownViewModel from "../../button-dropdown/button-dropdown-viewmodel.mjs";
 import { DropDownOption } from "../../button-dropdown/dropdown-option.mjs";
@@ -39,7 +40,7 @@ export default class InputDropDownViewModel extends InputChoiceViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputDropDown', `{{> "${InputDropDownViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputDropDown', `{{> "${InputDropDownViewModel.TEMPLATE}"}}`);
   }
 
   /** @override */

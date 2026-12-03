@@ -1,4 +1,5 @@
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 
@@ -28,7 +29,7 @@ export default class InputImageViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputImage', `{{> "${InputImageViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputImage', `{{> "${InputImageViewModel.TEMPLATE}"}}`);
   }
 
   /** @override */

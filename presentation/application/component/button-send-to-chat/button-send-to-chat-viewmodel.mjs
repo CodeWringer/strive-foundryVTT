@@ -1,4 +1,5 @@
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import SendToChatHandler from "../../utility/send-to-chat-handler.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 
@@ -22,7 +23,7 @@ export default class ButtonSendToChatViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonSendToChat', `{{> "${ButtonSendToChatViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonSendToChat', `{{> "${ButtonSendToChatViewModel.TEMPLATE}"}}`);
   }
 
   /**

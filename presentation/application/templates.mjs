@@ -1,5 +1,5 @@
 import { ValidationUtil } from "../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../foundry-interop/foundry-wrapper.mjs";
+import HandlebarsWrapper from "../util/handlebars-wrapper.mjs";
 
 /**
  * String partial `"systems/strive"`. 
@@ -188,6 +188,6 @@ export const TEMPLATES = {
     };
 
     const templates = _collectTemplatesInObj(TEMPLATES.application);
-    return await FoundryWrapper.loadTemplates(templates);
+    return await HandlebarsWrapper.loadTemplates(templates);
   },
 }

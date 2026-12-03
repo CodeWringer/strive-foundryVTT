@@ -1,4 +1,5 @@
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 import ButtonAddViewModel from "../button-add/button-add-viewmodel.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
@@ -19,7 +20,7 @@ export default class ListFooterViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('listFooter', `{{> "${ListFooterViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('listFooter', `{{> "${ListFooterViewModel.TEMPLATE}"}}`);
   }
 
   /**

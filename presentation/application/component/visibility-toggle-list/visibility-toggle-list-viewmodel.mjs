@@ -1,3 +1,4 @@
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { HealthConditionVisibilityItem } from "../../application/dialog/settings/health-settings/health-settings-visibility-item.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 import VisibilityToggleListItemViewModel from "./visibility-toggle-list-item-viewmodel.mjs";
@@ -40,7 +41,7 @@ export default class VisibilityToggleListViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('visibilityToggleList', `{{> "${VisibilityToggleListViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('visibilityToggleList', `{{> "${VisibilityToggleListViewModel.TEMPLATE}"}}`);
   }
 
   get itemTemplate() { return VisibilityToggleListItemViewModel.TEMPLATE; }

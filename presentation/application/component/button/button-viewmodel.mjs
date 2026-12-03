@@ -1,3 +1,4 @@
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 
@@ -33,7 +34,7 @@ export default class ButtonViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('button', `{{> "${ButtonViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('button', `{{> "${ButtonViewModel.TEMPLATE}"}}`);
   }
 
   /**

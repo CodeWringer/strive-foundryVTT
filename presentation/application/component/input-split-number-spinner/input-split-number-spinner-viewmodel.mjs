@@ -1,5 +1,6 @@
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
 import { SlideDisplaceAnim } from "../../../animation/slide-displace-anim.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 import InputNumberSpinnerViewModel from "../input-number-spinner/input-number-spinner-viewmodel.mjs";
@@ -20,7 +21,7 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputSplitNumberSpinner', `{{> "${InputSplitNumberSpinnerViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputSplitNumberSpinner', `{{> "${InputSplitNumberSpinnerViewModel.TEMPLATE}"}}`);
   }
 
   /** @override */

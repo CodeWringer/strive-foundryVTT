@@ -2,6 +2,7 @@ import DocumentFetcher from "../../../business/model/document/document-fetcher/d
 import { ITEM_TYPES } from "../../../business/model/document/item/item-types.mjs"
 import AssetDocument from "../../../business/model/document/item/transient-asset.mjs"
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs"
 import DynamicInputDefinition from "../../dialog/dynamic-input-dialog/dynamic-input-definition.mjs"
 import DynamicInputDialog from "../../dialog/dynamic-input-dialog/dynamic-input-dialog.mjs"
 import ButtonViewModel from "../button/button-viewmodel.mjs"
@@ -44,7 +45,7 @@ export default class ButtonTakeItemViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonTakeItem', `{{> "${ButtonTakeItemViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonTakeItem', `{{> "${ButtonTakeItemViewModel.TEMPLATE}"}}`);
   }
 
   /**

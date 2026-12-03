@@ -1,4 +1,5 @@
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 
@@ -26,7 +27,7 @@ export default class InputRichTextViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputRichText', `{{> "${InputRichTextViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputRichText', `{{> "${InputRichTextViewModel.TEMPLATE}"}}`);
   }
 
   /** @override */
@@ -79,7 +80,7 @@ export default class InputRichTextViewModel extends InputViewModel {
         relativeTo: this,
       }
     );
-    const rendered = await FoundryWrapper.renderTemplate(TEMPLATES.application.component.richText.lazy, {
+    const rendered = await HandlebarsWrapper.renderTemplate(TEMPLATES.application.component.richText.lazy, {
       viewModel: this,
     });
     this.element.append(rendered);
