@@ -74,7 +74,7 @@ export default class DamageDefinitionListViewModel extends InputViewModel {
         parent: this,
         value: damageDefinition,
         localizedLabel: game.i18n.localize(damageDefinition.damageType.localizableName),
-        iconClass: damageDefinition.damageType.iconClass,
+        icon: damageDefinition.damageType.icon,
         onChange: (newItemValue) => {
           if (ValidationUtil.isDefined(newItemValue) !== true) return;
           

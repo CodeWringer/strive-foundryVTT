@@ -1,18 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
  * Represents an injury state. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} icon CSS class of an icon. 
- * * E. g. `"fas fa-virus"`
  */
-export class InjuryState {
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.icon = args.icon;
-  }
-}
+export class InjuryState extends LocalizableConstantEntry {}
 
 /**
  * Represents the defined injury states.

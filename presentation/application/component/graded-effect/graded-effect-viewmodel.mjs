@@ -1,6 +1,6 @@
 import ComparisonTarget from "../../../../business/model/domain/comparison-target.mjs";
 import { COMPARISON_TARGET_TYPES } from "../../../../business/model/domain/const/comparison-target-types.mjs";
-import { COMPARISON_TYPES } from "../../../../business/model/domain/const/comparison-types.mjs";
+import { COMPARISON_OPERATORS } from "../../../../business/model/domain/const/comparison-operators.mjs";
 import GradedEffect from "../../../../business/model/domain/graded-effect.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
@@ -78,22 +78,22 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       this.onChange(fieldName, newValue, oldValue);
     }
 
-    const comparisonTypeOptions = ChoicesUtil.getAsChoices(COMPARISON_TYPES, "lg");
-    let comparisonTypeOption = comparisonTypeOptions[0];
-    if (ValidationUtil.isDefined(this.document.comparisonType)) {
-      comparisonTypeOption = comparisonTypeOptions.find(it => it.value === this.document.comparisonType.name);
+    const comparisonOperatorOptions = ChoicesUtil.getAsChoices(COMPARISON_OPERATORS, "lg");
+    let comparisonOperatorOption = comparisonOperatorOptions[0];
+    if (ValidationUtil.isDefined(this.document.comparisonOperator)) {
+      comparisonOperatorOption = comparisonOperatorOptions.find(it => it.value === this.document.comparisonOperator.name);
     }
-    this.vmComparisonType = new InputDropDownViewModel({
-      id: "vmComparisonType",
+    this.vmComparisonOperator = new InputDropDownViewModel({
+      id: "vmComparisonOperator",
       parent: this,
-      value: comparisonTypeOption,
-      options: comparisonTypeOptions,
+      value: comparisonOperatorOption,
+      options: comparisonOperatorOptions,
       showValue: false,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.comparisonType.comparisonType"),
+        localized: StringUtil.getLoca("system.general.comparisonOperator.comparisonOperator"),
       }),
       onChange: (newVal) => {
-        this.document.comparisonType = COMPARISON_TYPES[newVal.value];
+        this.document.comparisonOperator = COMPARISON_OPERATORS[newVal.value];
       },
     });
 

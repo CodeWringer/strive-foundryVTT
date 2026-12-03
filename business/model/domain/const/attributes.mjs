@@ -1,26 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
  * Represents a character attribute. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} localizableAbbreviation Localization key for the abbreviation. 
- * @property {String} icon
-*/
-export class Attribute {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name Internal name. 
-   * @param {String} args.localizableName Localization key. 
-   * @param {String} args.localizableAbbreviation Localization key for the abbreviation. 
-   * @param {String} args.icon 
-   */
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.localizableAbbreviation = args.localizableAbbreviation;
-    this.icon = args.icon;
-  }
-}
+ */
+export class Attribute extends LocalizableConstantEntry {}
 
 /**
  * Represents the defined character attributes.

@@ -6,7 +6,7 @@ rolls: Array<Object> = {
   rollTotal: String
   formula: String
   localizedLabel: String
-  iconClass: String
+  icon: String
   diceResults: Array<Object> = {
     value: String
     isDiceResult: Boolean
@@ -38,7 +38,7 @@ diceFacesTemplate: String
               {{> verticalLine}}
             </div>
             <div class="flex flex-middle flex-grow auto-margin-h-md">
-              <i class="ico interactible {{roll.iconClass}} dark"></i>
+              <i class="ico interactible {{roll.icon}} dark"></i>
               <span>{{roll.localizedLabel}}</span>
             </div>
           </span>

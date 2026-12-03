@@ -4,7 +4,7 @@ import { TARGETING_TYPES, TargetingType } from "./targeting-types.mjs";
 import { ATTRIBUTE_TYPES, AttributeType } from "./attribute-types.mjs";
 import { Attribute, ATTRIBUTES } from "./attributes.mjs";
 import { CHARACTER_TEST_TYPES, CharacterTestType } from "./character-test-types.mjs";
-import { COMPARISON_TYPES, ComparisonType } from "./comparison-types.mjs";
+import { COMPARISON_OPERATORS, ComparisonOperator } from "./comparison-operators.mjs";
 import { DAMAGE_TYPES, DamageType } from "./damage-types.mjs";
 import { INJURY_SHRUG_OFF_STATES, InjuryShrugOffState } from "./injury-shrug-off-states.mjs";
 import { INJURY_STATES, InjuryState } from "./injury-states.mjs";
@@ -14,11 +14,14 @@ import { LANGUAGE_READ_WRITE, LanguageReadWriteState } from "./language-read-wri
 import { TIME_UNITS, TimeUnit } from "./time-units.mjs";
 import { VISIBILITY_MODES, VisibilityMode } from "./visibility-modes.mjs";
 import { COMPARISON_TARGET_TYPES, ComparisonTargetType } from "./comparison-target-types.mjs";
+import { ConstantEntry, LocalizableConstantEntry } from "./constant-entry.mjs";
 
 /**
  * Wraps the `business.model.const` module.
  */
 export const constants = {
+  ConstantEntry: ConstantEntry,
+  LocalizableConstantEntry: LocalizableConstantEntry,
   ITEM_TYPES: ITEM_TYPES,
   ACTOR_TYPES: ACTOR_TYPES,
   TimeUnit: TimeUnit,
@@ -43,8 +46,8 @@ export const constants = {
   LANGUAGE_GRADES: LANGUAGE_GRADES,
   LanguageReadWriteState: LanguageReadWriteState,
   LANGUAGE_READ_WRITE: LANGUAGE_READ_WRITE,
-  ComparisonType: ComparisonType,
-  COMPARISON_TYPES: COMPARISON_TYPES,
+  ComparisonOperator: ComparisonOperator,
+  COMPARISON_TYPES: COMPARISON_OPERATORS,
   ComparisonTargetType: ComparisonTargetType,
   COMPARISON_TARGETS: COMPARISON_TARGET_TYPES,
   init: () => {
@@ -53,7 +56,7 @@ export const constants = {
     common.util.constants.enrichConstant(TIME_UNITS);
     common.util.constants.enrichConstant(TARGETING_TYPES);
     common.util.constants.enrichConstant(ATTRIBUTE_TYPES);
-    common.util.constants.enrichConstant(COMPARISON_TYPES);
+    common.util.constants.enrichConstant(COMPARISON_OPERATORS);
     common.util.constants.enrichConstant(COMPARISON_TARGET_TYPES);
     common.util.constants.enrichConstant(ATTRIBUTES);
     common.util.constants.enrichConstant(CHARACTER_TEST_TYPES);

@@ -1,20 +1,9 @@
-import { common } from "../../../../common/_module.mjs";
+import { LocalizableConstantEntry } from "../const/constant-entry.mjs";
 
 /**
- * Represents a roll dice modifying type. 
- * 
- * This adjusts how many dice are rolled. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
+ * Represents a roll dice modifying type, which adjusts how many dice are rolled. 
  */
-export class RollDiceModifierType {
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    common.util.validation.validateOrThrow(args, ["name", "localizableName"]);
-  }
-}
+export class RollDiceModifierType extends LocalizableConstantEntry {}
 
 /**
  * Represents all defined roll types. 

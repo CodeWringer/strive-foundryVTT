@@ -1,27 +1,12 @@
-import { common } from "../../../../common/_module.mjs";
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
 
 /**
  * Represents a character test type. 
  * 
  * This is the type of test a character can undergo, to determine 
  * the outcome of an action. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
  */
-export class CharacterTestType {
-  /**
-   * @param {Object} args
-   * @param {String} args.name Internal name. 
-   * @param {String} args.localizableName Localization key. 
-   */
-  constructor(args = {}) {
-    common.util.validation.validateOrThrow(args, ["name", "localizableName"]);
-
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+export class CharacterTestType extends LocalizableConstantEntry {}
 
 /**
  * Represents all defined test types. 

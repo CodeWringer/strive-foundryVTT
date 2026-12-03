@@ -1,18 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
-*/
-export class ComparisonTargetType {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name Internal name. 
-   * @param {String} args.localizableName Localization key. 
-   */
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+ * A technical comparison type for use in graded effects. 
+ */
+export class ComparisonTargetType extends LocalizableConstantEntry {}
 
 /**
  * @constant

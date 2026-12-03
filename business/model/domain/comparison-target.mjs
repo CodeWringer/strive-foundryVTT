@@ -1,9 +1,9 @@
 import { COMPARISON_TARGET_TYPES } from "./const/comparison-target-types.mjs";
-import { ComparisonType } from "./const/comparison-types.mjs";
+import { ComparisonOperator } from "./const/comparison-operators.mjs";
 import Persistable from "./persistable.mjs";
 
 /**
- * @property {ComparisonType} type
+ * @property {ComparisonOperator} type
  * @property {String | null} data
  */
 export default class ComparisonTarget extends Persistable {
@@ -17,7 +17,7 @@ export default class ComparisonTarget extends Persistable {
 
   /**
    * @param {Object} args 
-   * @param {ComparisonType | undefined} args.type 
+   * @param {ComparisonOperator | undefined} args.type 
    * @param {String | undefined} args.data An at-referencable string, if necessary. 
    */
   constructor(args = {}) {
