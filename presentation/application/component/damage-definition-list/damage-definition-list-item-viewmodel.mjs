@@ -20,7 +20,7 @@ import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmode
  * @property {String} localizedLabel Returns the localized label of the roll total. 
  * I. e. the localized damage type. 
  * * Read-only. 
- * @property {String} iconClass Returns the localized label of the roll total. 
+ * @property {String} icon Returns the localized label of the roll total. 
  * I. e. the localized damage type. 
  * * Read-only. 
  * 
@@ -69,7 +69,7 @@ export default class DamageDefinitionListItemViewModel extends InputViewModel {
    * @readonly
    */
   get damageTypeIconClass() {
-    return this.value.damageType.iconClass;
+    return this.value.damageType.icon;
   }
 
   /**
@@ -80,7 +80,7 @@ export default class DamageDefinitionListItemViewModel extends InputViewModel {
    * @param {String | undefined} args.id Optional. Unique ID of this view model instance. 
    * @param {String | undefined} args.localizedLabel Returns the localized label of the roll total. 
    * I. e. the localized damage type. 
-   * @param {String | undefined} args.iconClass Returns the icon representation of the roll. 
+   * @param {String | undefined} args.icon Returns the icon representation of the roll. 
    * I. e. the damage type icon. 
    * @param {Function | undefined} args.onChange Callback that is invoked 
    * when the value changes. Receives two arguments: 
@@ -94,7 +94,7 @@ export default class DamageDefinitionListItemViewModel extends InputViewModel {
     ValidationUtil.validateOrThrow(args, ["value", "resolveFormula"]);
 
     this.localizedLabel = args.localizedLabel;
-    this.iconClass = args.iconClass;
+    this.icon = args.icon;
     this.resolveFormula = args.resolveFormula;
     this.onDelete = args.onDelete ?? (async () => {});
 

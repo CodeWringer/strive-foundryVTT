@@ -1,6 +1,6 @@
 import { FoundrySchemaFields } from "../../../../foundry-interop/data-model-wrapper.mjs";
 import { COMPARISON_TARGET_TYPES } from "../../domain/const/comparison-target-types.mjs";
-import { COMPARISON_TYPES } from "../../domain/const/comparison-types.mjs";
+import { COMPARISON_OPERATORS } from "../../domain/const/comparison-operators.mjs";
 import ModifierField from "./modifier-field.mjs";
 
 /**
@@ -10,7 +10,7 @@ import ModifierField from "./modifier-field.mjs";
  * Attribute threshold bound effects of an ability. 
  * 
  * @property {FoundrySchemaFields.StringField} comparison 
- * See `ComparisonType`
+ * See `ComparisonOperator`
  * @property {FoundrySchemaFields.NumberField} threshold 
  * @property {FoundrySchemaFields.StringField} comparisonTarget 
  * E. g. `"hit"` or `"agility"`
@@ -24,9 +24,9 @@ import ModifierField from "./modifier-field.mjs";
 export default class GradedEffectField extends FoundrySchemaFields.SchemaField {
   constructor(options = {}) {
     const fields = {
-      comparisonType: new FoundrySchemaFields.StringField({
+      comparisonOperator: new FoundrySchemaFields.StringField({
         nullable: false,
-        initial: COMPARISON_TYPES.less_equals.name,
+        initial: COMPARISON_OPERATORS.less_equals.name,
       }),
       threshold: new FoundrySchemaFields.NumberField({
         nullable: false,

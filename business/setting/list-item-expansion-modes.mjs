@@ -1,18 +1,9 @@
-import { ValidationUtil } from "../../common/util/validation-utility.mjs";
+import { LocalizableConstantEntry } from "../model/domain/const/constant-entry.mjs";
 
-export class ListItemExpansionMode {
-  /**
-   * @param {Object} args
-   * @param {String} args.name Internal name. 
-   * @param {String} args.localizableName Localization key. 
-   */
-  constructor(args = {}) {
-    ValidationUtil.validateOrThrow(args, ["name", "localizableName"]);
-
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+/**
+ * Represents a list expansion mode.
+ */
+export class ListItemExpansionMode extends LocalizableConstantEntry {}
 
 export const LIST_ITEM_EXPANSION_MODES = {
   /** Expand into a separate window. */

@@ -1,23 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
- * Represents an attack type. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} icon
+ * Represents an attack's targeting type. 
  */
-export class TargetingType {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name 
-   * @param {String} args.localizableName 
-   * @param {String} args.icon 
-   */
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.icon = args.icon;
-  }
-}
+export class TargetingType extends LocalizableConstantEntry {}
 
 /**
  * Represents the defined attack types.

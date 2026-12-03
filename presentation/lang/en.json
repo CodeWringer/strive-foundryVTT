@@ -148,8 +148,8 @@
       },
       "custom": "Custom",
       "clearCurrentValue": "Clear the current value",
-      "comparisonType": {
-        "comparisonType": "Comparison Type",
+      "comparisonOperator": {
+        "comparisonOperator": "Comparison Operator",
         "lessThan": "Less",
         "lessEquals": "Less or equals",
         "equals": "Equals",

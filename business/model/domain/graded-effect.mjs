@@ -1,5 +1,5 @@
 import Persistable from "./persistable.mjs";
-import { COMPARISON_TYPES, ComparisonType } from "./const/comparison-types.mjs";
+import { COMPARISON_OPERATORS, ComparisonOperator } from "./const/comparison-operators.mjs";
 import { COMPARISON_TARGET_TYPES } from "./const/comparison-target-types.mjs";
 import ComparisonTarget from "./comparison-target.mjs";
 import Modifier from "./modifier.mjs";
@@ -7,7 +7,7 @@ import Modifier from "./modifier.mjs";
 /**
  * Represents a graded effect. 
  * 
- * @property {ComparisonType} comparisonType 
+ * @property {ComparisonOperator} comparisonOperator 
  * @property {Number} threshold 
  * @property {ComparisonTarget} comparisonTarget 
  * @property {String | null} unstructured Free form text that may represent 
@@ -21,7 +21,7 @@ export default class GradedEffect extends Persistable {
   /** @override */
   static fromDto(dto) {
     return new GradedEffect({
-      comparisonType: COMPARISON_TYPES[dto.comparisonType],
+      comparisonOperator: COMPARISON_OPERATORS[dto.comparisonOperator],
       threshold: dto.threshold,
       comparisonTarget: ComparisonTarget.fromDto(dto.comparisonTarget),
       unstructured: dto.unstructured,
@@ -30,15 +30,15 @@ export default class GradedEffect extends Persistable {
   }
 
   /**
-   * @type {ComparisonType}
+   * @type {ComparisonOperator}
    * @private
    */
-  #comparisonType = null;
-  get comparisonType() { return this.#comparisonType; }
-  set comparisonType(value) {
-    const old = this.#comparisonType;
-    this.#comparisonType = value;
-    this.onChange("comparisonType", value, old);
+  #comparisonOperator = null;
+  get comparisonOperator() { return this.#comparisonOperator; }
+  set comparisonOperator(value) {
+    const old = this.#comparisonOperator;
+    this.#comparisonOperator = value;
+    this.onChange("comparisonOperator", value, old);
   }
 
   /**
@@ -79,7 +79,7 @@ export default class GradedEffect extends Persistable {
 
   /**
    * @param {Object} args 
-   * @param {ComparisonType | undefined} args.comparisonType 
+   * @param {ComparisonOperator | undefined} args.comparisonOperator 
    * @param {Number | undefined} args.threshold 
    * @param {ComparisonTarget | undefined} args.comparisonTarget 
    * @param {String | undefined} args.unstructured Free form text that may represent 
@@ -94,7 +94,7 @@ export default class GradedEffect extends Persistable {
   constructor(args = {}) {
     super(args);
     
-    this.#comparisonType = args.comparisonType ?? COMPARISON_TYPES.less_equals;
+    this.#comparisonOperator = args.comparisonOperator ?? COMPARISON_OPERATORS.less_equals;
     this.#threshold = args.threshold ?? 0;
     this.#comparisonTarget = args.comparisonTarget ?? new ComparisonTarget({
       type: COMPARISON_TARGET_TYPES.hit,
@@ -107,7 +107,7 @@ export default class GradedEffect extends Persistable {
   /** @override */
   toDto() {
     return {
-      comparisonType: this.comparisonType.name,
+      comparisonOperator: this.comparisonOperator.name,
       threshold: this.threshold,
       comparisonTarget: this.comparisonTarget.toDto(),
       unstructured: this.unstructured,

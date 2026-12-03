@@ -1,23 +1,9 @@
-import { common } from "../../../../common/_module.mjs";
+import { LocalizableConstantEntry } from "../../domain/const/constant-entry.mjs";
 
 /**
  * Represents a document collection source. 
- * 
- * @property {String} name Internal name. 
- * @property {String | undefined} localizableName Localization key. 
 */
-export class DocumentCollectionSource {
-  /**
-   * @param {Object} args 
-   * @property {String} args.name Internal name. 
-   * @property {String | undefined} args.localizableName Localization key. 
-   */
-  constructor(args = {}) {
-    common.util.validation.validateOrThrow(args, ["name"]);
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+export class DocumentCollectionSource extends LocalizableConstantEntry {}
 
 /**
  * Represents the defined document collection sources. 

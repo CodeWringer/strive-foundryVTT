@@ -9,26 +9,21 @@ import RollData from "../roll-data.mjs";
 import { ROLL_DICE_MODIFIER_TYPES } from "../roll-dice-modifier-types.mjs";
 import RollQueryData from "../roll-query-data.mjs";
 import { RollSchema } from "../roll-schema.mjs";
+import { LocalizableConstantEntry } from "../../const/constant-entry.mjs";
 
 /**
  * Defines the roll data of a derived attribute. 
  * 
  * @property {Number} derivedAttributeValue Sets the number of dice. 
- * @property {String} internalName 
- * @property {String} localizableName 
  */
-export class DerivedAttributeRollData {
+export class DerivedAttributeRollData extends LocalizableConstantEntry {
   /**
    * @param {Object} args 
    * @param {Number} args.derivedAttributeValue Sets the number of dice. 
-   * @param {String} args.internalName 
-   * @param {String} args.localizableName 
-   * to roll. 
    */
   constructor(args = {}) {
+    super(args);
     this.derivedAttributeValue = args.derivedAttributeValue;
-    this.internalName = args.internalName;
-    this.localizableName = args.localizableName;
   }
 }
 
@@ -150,12 +145,12 @@ export class DerivedAttributeRollSchema extends RollSchema {
   /**
    * Returns the dice components that comprise the attribute. 
    * 
-   * @param {DerivedAttributeRollData} document 
+   * @param {DerivedAttributeRollData} rollData 
    * @returns {Array<SumComponent>}
    */
-  _getDiceComponents(document) {
+  _getDiceComponents(rollData) {
     return [
-      new SumComponent(document.internalName, document.localizableName, document.derivedAttributeValue),
+      new SumComponent(rollData.name, rollData.localizableName, rollData.derivedAttributeValue),
     ];
   }
 }

@@ -41,7 +41,7 @@ export default class DiceRollListViewModel extends ViewModel {
    * which represents a roll formula. E. g. `"5D5 + 2"` or e. g. `"@SI + 5D3"`. 
    * * These view models *should* expose:
    * * * A property named `localizedLabel`, which returns a `String`, which represents the localized label of the roll total. 
-   * * * A property named `iconClass`, which returns a `String`, which is an icon class. 
+   * * * A property named `icon`, which returns a `String`, which is an icon class. 
    * @param {String} args.formulaListItemTemplate Template of the formula list item. 
    * @param {String} args.chatMessageTemplate Template of the results chat message. 
    * @param {Function} args.chatMessageDataProvider An async function that is queried upon rendering of the 

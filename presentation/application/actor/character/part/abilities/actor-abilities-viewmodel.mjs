@@ -145,7 +145,7 @@ export default class ActorAbilitiesViewModel extends ViewModel {
       actor: this.document,
       target: new DerivedAttributeRollData({
         derivedAttributeValue: this.document.sprintingSpeed,
-        internalName: "sprintingSpeed",
+        name: "sprintingSpeed",
         localizableName: "system.character.attribute.sprintingSpeed.label",
       }),
       rollSchema: new DerivedAttributeRollSchema({

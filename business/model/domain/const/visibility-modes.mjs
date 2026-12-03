@@ -1,18 +1,12 @@
-/**
- * Represents a chat message visibility mode. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- */
-export class VisibilityMode {
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
 
 /**
- * Represents the defined visibility modes.
+ * Represents a (chat message) visibility mode. 
+ */
+export class VisibilityMode extends LocalizableConstantEntry {}
+
+/**
+ * Represents all system-defined visibility modes. 
  * 
  * @property {VisibilityMode} public Visible to everyone. 
  * @property {VisibilityMode} self Only visible to the user themself. 

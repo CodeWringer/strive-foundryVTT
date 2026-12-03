@@ -1,19 +1,9 @@
-import { common } from "../../../../common/_module.mjs";
+import { LocalizableConstantEntry } from "../const/constant-entry.mjs";
 
 /**
  * Represents the total outcome of a dice pool roll. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
  */
-export class DicePoolRollResultType {
-  constructor(args = {}) {
-    common.util.validation.validateOrThrow(args, ["name", "localizableName"]);
-    
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+export class DicePoolRollResultType extends LocalizableConstantEntry {}
 
 /**
  * Represents all defined dice pool roll outcome types. 

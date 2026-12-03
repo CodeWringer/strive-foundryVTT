@@ -1,23 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
  * Represents a character attribute classification (whether it is core, favored, secondary or penalized). 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} icon
 */
-export class AttributeType {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name Internal name. 
-   * @param {String} args.localizableName Localization key. 
-   * @param {String} args.icon 
-   */
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.icon = args.icon;
-  }
-}
+export class AttributeType extends LocalizableConstantEntry {}
 
 /**
  * A global constant for the Attribute classifications. 

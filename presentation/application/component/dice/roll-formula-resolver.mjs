@@ -126,7 +126,7 @@ export default class RollFormulaResolver {
         rollTotal: formulaRollResult.total,
         diceResults: diceResults,
         localizedLabel: formula.localizedLabel,
-        iconClass: formula.iconClass,
+        icon: formula.icon,
       }));
     }
     return rolls;
@@ -149,7 +149,7 @@ export default class RollFormulaResolver {
       formulae.push(new Formula({
         formula: formula,
         localizedLabel: formulaContainer.localizedLabel,
-        iconClass: formulaContainer.iconClass,
+        icon: formulaContainer.icon,
       }));
     }
     return formulae;
@@ -282,7 +282,7 @@ export default class RollFormulaResolver {
  * 
  * @property {String} formula A formula. 
  * @property {String | undefined} localizedLabel A corresponding localized text. 
- * @property {String | undefined} iconClass An icon representation. 
+ * @property {String | undefined} icon An icon representation. 
  */
 export class Formula {
   /**
@@ -290,14 +290,14 @@ export class Formula {
    * @param {Object} args 
    * @param {String} args.formula A formula. 
    * @param {String | undefined} args.localizedLabel A corresponding localized text. 
-   * @param {String | undefined} args.iconClass An icon representation. 
+   * @param {String | undefined} args.icon An icon representation. 
    */
   constructor(args = {}) {
     ValidationUtil.validateOrThrow(args, ["formula"]);
 
     this.formula = args.formula;
     this.localizedLabel = args.localizedLabel;
-    this.iconClass = args.iconClass;
+    this.icon = args.icon;
   }
 }
 
@@ -328,7 +328,7 @@ export class EvaluatedDieResult {
  * @property {String} rollTotal The sum of the roll. 
  * @property {Array<EvaluatedDieResult>} diceResults Each individual dice result. 
  * @property {String | undefined} localizedLabel A localized text for display of the result sum. 
- * @property {String | undefined} iconClass An icon representation. 
+ * @property {String | undefined} icon An icon representation. 
  */
 export class EvaluatedRoll {
   /**
@@ -337,13 +337,13 @@ export class EvaluatedRoll {
    * @param {String} args.rollTotal The sum of the roll. 
    * @param {Array<EvaluatedDieResult>} args.diceResults Each individual dice result. 
    * @param {String | undefined} args.localizedLabel A localized text for display of the result sum. 
-   * @param {String | undefined} args.iconClass An icon representation. 
+   * @param {String | undefined} args.icon An icon representation. 
    */
   constructor(args = {}) {
     this.formula = args.formula;
     this.rollTotal = args.rollTotal;
     this.diceResults = args.diceResults;
     this.localizedLabel = args.localizedLabel;
-    this.iconClass = args.iconClass;
+    this.icon = args.icon;
   }
 }

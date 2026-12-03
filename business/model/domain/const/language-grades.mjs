@@ -1,32 +1,9 @@
-import { common } from "../../../../common/_module.mjs";
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
 
 /**
  * Represents a language grade. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} icon CSS class of an icon. 
- * * E. g. `"fas fa-virus"`
- * @property {Number} ordinal Numeric order constant. 
- * Usable for sorting. 
  */
-export class LanguageGrade {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name 
-   * @param {String | undefined} args.localizableName 
-   * @param {String | undefined} args.icon 
-   * @param {Number} args.ordinal
-   */
-  constructor(args = {}) {
-    common.util.validation.validateOrThrow(args, ["name", "localizableName", "ordinal"])
-
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.ordinal = args.ordinal;
-    this.icon = args.icon;
-  }
-}
+export class LanguageGrade extends LocalizableConstantEntry {}
 
 /**
  * Represents the defined injury states.

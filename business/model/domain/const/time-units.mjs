@@ -1,20 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
- * Represents a time unit. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
+ * Represents a granular time unit. 
  */
-export class TimeUnit {
-  /**
-   * @param {Object} args 
-   * @param {String} args.name 
-   * @param {String} args.localizableName 
-   */
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-  }
-}
+export class TimeUnit extends LocalizableConstantEntry {}
 
 /**
  * Represents all system-defined time units. 

@@ -1,18 +1,9 @@
+import { LocalizableConstantEntry } from "./constant-entry.mjs";
+
 /**
  * Represents a Language "Read/Write" state. 
- * 
- * @property {String} name Internal name. 
- * @property {String} localizableName Localization key. 
- * @property {String} icon CSS class of an icon. 
- * * E. g. `"fas fa-virus"`
  */
-export class LanguageReadWriteState {
-  constructor(args = {}) {
-    this.name = args.name;
-    this.localizableName = args.localizableName;
-    this.icon = args.icon;
-  }
-}
+export class LanguageReadWriteState extends LocalizableConstantEntry {}
 
 /**
  * @property {LanguageReadWriteState} able 
