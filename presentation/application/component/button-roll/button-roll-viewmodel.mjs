@@ -1,6 +1,7 @@
 import { RollResult } from "../../../business/dice/roll-result.mjs";
 import { RollSchema } from "../../../business/dice/roll-schema.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 
 /**
@@ -26,7 +27,7 @@ export default class ButtonRollViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonRoll', `{{> "${ButtonRollViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonRoll', `{{> "${ButtonRollViewModel.TEMPLATE}"}}`);
   }
 
   /**

@@ -1,4 +1,5 @@
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../../util/handlebars-wrapper.mjs";
 import ButtonViewModel from "../../button/button-viewmodel.mjs";
 import InputChoiceViewModel from "../input-choice-viewmodel.mjs";
 import StatefulChoiceOption from "../stateful-choice-option.mjs";
@@ -26,7 +27,7 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputRadioButtonGroup', `{{> "${InputRadioButtonGroupViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputRadioButtonGroup', `{{> "${InputRadioButtonGroupViewModel.TEMPLATE}"}}`);
   }
 
   /**

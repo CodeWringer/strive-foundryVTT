@@ -2,6 +2,7 @@ import ButtonViewModel from '../button/button-viewmodel.mjs';
 import { ValidationUtil } from '../../../common/util/validation-utility.mjs';
 import Expertise from '../../../business/model/document/item/skill/expertise.mjs';
 import DocumentCreationStrategy from '../../../business/model/document/creation/document-creation-strategy.mjs';
+import HandlebarsWrapper from '../../../util/handlebars-wrapper.mjs';
 
 /**
  * A button that allows adding a newly created embedded document to a specific actor. 
@@ -24,7 +25,7 @@ export default class ButtonAddViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonAdd', `{{> "${super.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonAdd', `{{> "${super.TEMPLATE}"}}`);
   }
 
   /**

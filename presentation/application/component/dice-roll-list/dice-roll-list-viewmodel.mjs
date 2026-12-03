@@ -1,6 +1,6 @@
 import RollFormulaResolver from "../../../business/dice/roll-formula-resolver.mjs"
 import { common } from "../../../common/_module.mjs"
-import FoundryWrapper from "../../../foundry-interop/foundry-wrapper.mjs"
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs"
 import { SOUNDS_CONSTANTS } from "../../audio/sounds.mjs"
 import ViewModel from "../../view-model/view-model.mjs"
 import ButtonViewModel from "../button/button-viewmodel.mjs"
@@ -30,7 +30,7 @@ export default class DiceRollListViewModel extends ViewModel {
    * @static
   */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('diceRollList', `{{> "${DiceRollListViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('diceRollList', `{{> "${DiceRollListViewModel.TEMPLATE}"}}`);
   }
 
   /**
@@ -75,7 +75,7 @@ export default class DiceRollListViewModel extends ViewModel {
           id: common.util.uuid.createUUID(),
           ...providedData,
         };
-        const renderedContent = await new FoundryWrapper().renderTemplate(this.chatMessageTemplate, renderData);
+        const renderedContent = await HandlebarsWrapper.renderTemplate(this.chatMessageTemplate, renderData);
 
         return common.util.chat.sendToChat({
           renderedContent: renderedContent,

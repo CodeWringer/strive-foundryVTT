@@ -6,6 +6,7 @@ import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { DragDropHandler } from "../../../util/drag-drop/drag-drop-handler.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { SheetUtil } from "../../../util/sheet-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
@@ -29,7 +30,7 @@ export default class InputReferenceViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputReference', `{{> "${InputReferenceViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputReference', `{{> "${InputReferenceViewModel.TEMPLATE}"}}`);
   }
 
   /**

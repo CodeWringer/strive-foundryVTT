@@ -2,7 +2,7 @@ import { Search, SEARCH_MODES, SearchItem } from "../../../business/search/searc
 import Tag from "../../../business/tags/tag.mjs";
 import { ArrayUtil } from "../../../common/util/array-utility.mjs"
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
-import FoundryWrapper from "../../../foundry-interop/foundry-wrapper.mjs"
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { SheetUtil } from "../../sheet/sheet-utility.mjs"
 import ViewModel from "../../view-model/view-model.mjs"
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs"
@@ -39,7 +39,7 @@ export default class InputTagsViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('inputTags', `{{> "${InputTagsViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('inputTags', `{{> "${InputTagsViewModel.TEMPLATE}"}}`);
   }
 
   /**
@@ -248,7 +248,7 @@ export default class InputTagsViewModel extends ViewModel {
    * @private
    */
   async _refreshToolTip() {
-    const renderedAutoCompleteContent = await new FoundryWrapper().renderTemplate(game.strive.const.TEMPLATES.COMPONENT_INPUT_TAGS_AUTOCOMPLETE, {
+    const renderedAutoCompleteContent = await HandlebarsWrapper.renderTemplate(game.strive.const.TEMPLATES.COMPONENT_INPUT_TAGS_AUTOCOMPLETE, {
       viewModel: this,
     });
     if (ValidationUtil.isDefined(this._autoCompleteTooltip)) {
@@ -344,7 +344,7 @@ export default class InputTagsViewModel extends ViewModel {
     for (let i = this.tagViewModels.length - 1; i >= 0; i--) {
       const vm = this.tagViewModels[i];
       
-      const rendered = await new FoundryWrapper().renderTemplate(InputTagPillViewModel.TEMPLATE, {
+      const rendered = await HandlebarsWrapper.renderTemplate(InputTagPillViewModel.TEMPLATE, {
         viewModel: vm,
       });
       $(this.element).prepend(`<li>${rendered}</li>`);

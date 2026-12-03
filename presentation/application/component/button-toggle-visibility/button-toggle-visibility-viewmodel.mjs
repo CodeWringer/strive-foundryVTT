@@ -1,4 +1,5 @@
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ButtonToggleIconViewModel from "../button-toggle-icon/button-toggle-icon-viewmodel.mjs";
 
 /**
@@ -38,7 +39,7 @@ export default class ButtonToggleVisibilityViewModel extends ButtonToggleIconVie
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonToggleVisibility', `{{> "${ButtonToggleVisibilityViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonToggleVisibility', `{{> "${ButtonToggleVisibilityViewModel.TEMPLATE}"}}`);
   }
 
   /**

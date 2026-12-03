@@ -1,4 +1,5 @@
 import { common } from "../../../common/_module.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 
 /**
@@ -26,7 +27,7 @@ export default class ButtonToggleIconViewModel extends ButtonViewModel {
    * @static
   */
  static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonToggleIcon', `{{> "${ButtonToggleIconViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonToggleIcon', `{{> "${ButtonToggleIconViewModel.TEMPLATE}"}}`);
   }
 
   /**

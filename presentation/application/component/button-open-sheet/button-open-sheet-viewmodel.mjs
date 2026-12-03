@@ -1,5 +1,6 @@
 import DocumentFetcher from "../../../business/model/document/document-fetcher/document-fetcher.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import ButtonViewModel from "../button/button-viewmodel.mjs";
 
 /**
@@ -18,7 +19,7 @@ export default class ButtonOpenSheetViewModel extends ButtonViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('buttonOpenSheet', `{{> "${ButtonOpenSheetViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('buttonOpenSheet', `{{> "${ButtonOpenSheetViewModel.TEMPLATE}"}}`);
   }
 
   /**

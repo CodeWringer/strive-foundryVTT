@@ -1,6 +1,7 @@
 import { Search, SEARCH_MODES } from "../../../business/search/search.mjs";
 import { StringUtil } from "../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TemplatedComponent } from "../../sheet/item/base/templated-component.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
 import ButtonDropDownViewModel from "../button-dropdown/button-dropdown-viewmodel.mjs";
@@ -18,7 +19,7 @@ export default class CompositeSortableListViewModel extends ViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('compositeSortableList', `{{> "${CompositeSortableListViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('compositeSortableList', `{{> "${CompositeSortableListViewModel.TEMPLATE}"}}`);
   }
 
   /**

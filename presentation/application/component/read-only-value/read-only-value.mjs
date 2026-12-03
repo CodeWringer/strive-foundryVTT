@@ -1,3 +1,4 @@
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs"
 
 /**
@@ -29,7 +30,7 @@ export default class ReadOnlyValueViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('readOnlyValue', `{{> "${ReadOnlyValueViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('readOnlyValue', `{{> "${ReadOnlyValueViewModel.TEMPLATE}"}}`);
   }
 
   /**

@@ -23,6 +23,7 @@ export default class FoundryWrapper {
   static mergeObject = foundry.utils.mergeObject;
   static DragDrop = foundry.applications.ux.DragDrop;
   static FilePicker = foundry.applications.apps.FilePicker.implementation;
+  static Handlebars = foundry.applications.handlebars;
 
   /**
    * 
@@ -101,35 +102,6 @@ export default class FoundryWrapper {
       .load({
         autoplay: true,
       });
-  }
-
-  /**
-   * Renders and returns a template identified by the given path. 
-   * 
-   * @param {String} templatePath Full path to the template to render. 
-   * @param {Object | undefined} args Optional arguments to pass to the template while 
-   * it is being rendered. 
-   * 
-   * @returns {Promise<String>} The rendered HTML. 
-   * 
-   * @static
-   * @async
-   */
-  static async renderTemplate(templatePath, args = {}) {
-    return await foundry.applications.handlebars.renderTemplate(templatePath, args);
-  }
-
-  /**
-   * Preloads the given array of relative Handlebars templates. 
-   * 
-   * @param {Array<String>} templateArray 
-   * @returns {Promise<Any>}
-   * 
-   * @static
-   * @async
-   */
-  static async loadTemplates(templateArray) {
-    return await foundry.applications.handlebars.loadTemplates(templateArray);
   }
 
   /**

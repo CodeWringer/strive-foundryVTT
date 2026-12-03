@@ -1,5 +1,6 @@
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs";
@@ -16,7 +17,7 @@ export default class AbilityLevelViewModel extends InputViewModel {
    * @static
    */
   static registerHandlebarsPartial() {
-    Handlebars.registerPartial('abilityLevel', `{{> "${AbilityLevelViewModel.TEMPLATE}"}}`);
+    HandlebarsWrapper.registerPartial('abilityLevel', `{{> "${AbilityLevelViewModel.TEMPLATE}"}}`);
   }
 
   /** @override */

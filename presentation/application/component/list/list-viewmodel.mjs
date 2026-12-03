@@ -5,10 +5,10 @@ import { LIST_ITEM_EXPANSION_MODES, ListItemExpansionMode } from "../../../../bu
 import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
 import { FadeAnim } from "../../../animation/fade-anim.mjs";
 import { SlideFromRightAnim } from "../../../animation/slide-from-right-anim.mjs";
 import VisibilityRule from "../../../model/visibility-rule.mjs";
+import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import BaseItemContentViewModel from "../../item/base/base-item-content-viewmodel.mjs";
 import BaseItemHeaderViewModel from "../../item/base/base-item-header-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs"
@@ -482,7 +482,7 @@ export default class ListViewModel extends ViewModel {
       if (ValidationUtil.isNotBlankOrUndefined(viewModel.html)) {
         listElm.append(viewModel.html);
       } else {
-        const rendered = await FoundryWrapper.renderTemplate(viewModel.clazz.TEMPLATE, {
+        const rendered = await HandlebarsWrapper.renderTemplate(viewModel.clazz.TEMPLATE, {
           viewModel: viewModel,
         });
         listElm.append(rendered);
