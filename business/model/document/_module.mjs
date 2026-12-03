@@ -1,12 +1,8 @@
-import { common } from "../../../common/_module.mjs";
 import BaseActorDocument from "./actor/base-actor-document.mjs";
 import TransientBaseCharacterActor from "./actor/character-actor-document.mjs";
 import PlainActorDocument from "./actor/plain-actor-document.mjs";
 import { GameSystemActor } from "./actor/actor.mjs";
 import { GameSystemItem } from "./item/item.mjs";
-import { DOCUMENT_COLLECTION_SOURCES, DocumentCollectionSource } from "./document-fetcher/document-collection-source.mjs";
-import DocumentFetcher from "./document-fetcher/document-fetcher.mjs";
-import { DocumentIndex } from "./document-fetcher/document-index.mjs";
 import AssetDocument from "./item/asset-document.mjs";
 import FateCardDocument from "./item/fate-card-document.mjs";
 import HealthConditionDocument from "./item/health-condition-document.mjs";
@@ -24,6 +20,7 @@ import { dataBridge } from "./data-bridge/_module.mjs";
 import MomentumActionDocument from "./item/momentum-action-document.mjs";
 import ExpertiseDocument from "./item/expertise-document.mjs";
 import ComplicationDocument from "./item/complication-document.mjs";
+import { documentFetcher } from "./document-fetcher/_module.mjs";
 
 /**
  * Wraps the `business.model.document` module, which contains all the transient 
@@ -34,12 +31,7 @@ import ComplicationDocument from "./item/complication-document.mjs";
  */
 export const document = {
   dataBridge: dataBridge,
-  fetcher: {
-    DocumentCollectionSource: DocumentCollectionSource,
-    DOCUMENT_COLLECTION_SOURCES: DOCUMENT_COLLECTION_SOURCES,
-    DocumentFetcher: DocumentFetcher,
-    DocumentIndex: DocumentIndex,
-  },
+  fetcher: documentFetcher,
   updater: documentUpdater,
   actor: {
     BaseActorDocument: BaseActorDocument,
@@ -66,7 +58,7 @@ export const document = {
     ComplicationDocument: ComplicationDocument,
   },
   init() {
-    common.util.constants.enrichConstant(DOCUMENT_COLLECTION_SOURCES);
+    documentFetcher.init();
     CONFIG.Actor.documentClass = GameSystemActor;
     CONFIG.Item.documentClass = GameSystemItem;
   },
