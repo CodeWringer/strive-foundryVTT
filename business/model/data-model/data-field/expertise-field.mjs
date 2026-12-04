@@ -15,23 +15,12 @@ import ReferenceField from "./reference-field.mjs";
  * @property {FoundrySchemaFields.HTMLField} gmNotes 
  * @property {FoundrySchemaFields.NumberField} requiredLevel 
  * @property {FoundrySchemaFields.SchemaField} itemOrders 
- * @property {FoundrySchemaFields.SchemaField} actionPoints 
- * @property {FoundrySchemaFields.BooleanField} actionPoints.enabled 
- * @property {FoundrySchemaFields.NumberField} actionPoints.current 
- * @property {FoundrySchemaFields.SchemaField} distance 
- * @property {FoundrySchemaFields.BooleanField} distance.enabled 
- * @property {FoundrySchemaFields.NumberField} distance.current 
- * @property {FoundrySchemaFields.SchemaField} targetingType 
- * @property {FoundrySchemaFields.BooleanField} targetingType.enabled 
- * @property {FoundrySchemaFields.StringField} targetingType.current 
- * @property {FoundrySchemaFields.SchemaField} obstacle 
- * @property {FoundrySchemaFields.BooleanField} obstacle.enabled 
- * @property {FoundrySchemaFields.StringField} obstacle.current 
- * @property {FoundrySchemaFields.SchemaField} opposedBy 
- * @property {FoundrySchemaFields.BooleanField} opposedBy.enabled 
- * @property {FoundrySchemaFields.StringField} opposedBy.current 
+ * @property {FoundrySchemaFields.NumberField} actionPoints
+ * @property {FoundrySchemaFields.NumberField} distance
+ * @property {FoundrySchemaFields.StringField} targetingType 
+ * @property {FoundrySchemaFields.StringField} obstacle
+ * @property {FoundrySchemaFields.StringField} opposedBy
  * @property {FoundrySchemaFields.SchemaField} gradedEffects 
- * @property {FoundrySchemaFields.BooleanField} gradedEffects.enabled 
  * @property {FoundrySchemaFields.ArrayField<GradedEffectField>} gradedEffects.entries 
  * 
  * @extends FoundrySchemaFields.SchemaField
@@ -68,47 +57,30 @@ export default class ExpertiseField extends FoundrySchemaFields.SchemaField {
         min: 0,
       }),
       itemOrders: new FoundrySchemaFields.SchemaField({}),
-      actionPoints: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.NumberField({
-          nullable: false,
-          required: true,
-          integer: true,
-          initial: 0,
-          min: 0,
-        }),
+      actionPoints: new FoundrySchemaFields.NumberField({
+        nullable: false,
+        required: true,
+        integer: true,
+        initial: 0,
+        min: 0,
       }),
-      distance: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.NumberField({
-          nullable: false,
-          required: true,
-          integer: true,
-          initial: 0,
-          min: 0,
-        }),
+      distance: new FoundrySchemaFields.NumberField({
+        nullable: false,
+        required: true,
+        integer: true,
+        initial: 0,
+        min: 0,
       }),
-      targetingType: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.StringField({
-          initial: TARGETING_TYPES.none.name,
-        }),
+      targetingType: new FoundrySchemaFields.StringField({
+        nullable: false,
+        initial: TARGETING_TYPES.none.name,
       }),
-      obstacle: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.StringField({}),
+      obstacle: new FoundrySchemaFields.StringField({}),
+      opposedBy: new ReferenceField({
+        nullable: true,
+        initial: null,
       }),
-      opposedBy: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new ReferenceField({
-          nullable: true,
-          initial: null,
-        }),
-      }),
-      gradedEffects: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        entries: new FoundrySchemaFields.ArrayField(new GradedEffectField()),
-      }),
+      gradedEffects: new FoundrySchemaFields.ArrayField(new GradedEffectField()),
     };
     super(fields, options);
   }

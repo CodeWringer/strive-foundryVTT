@@ -34,26 +34,32 @@ import SyntheticDocument from "../synthetic-document.mjs";
  * @property {Object} actionPoints
  * * Read-only.
  * @property {Boolean} actionPoints.enabled
+ * * Read-only.
  * @property {Number} actionPoints.current
  * @property {Object} distance
  * * Read-only.
  * @property {Boolean} distance.enabled
+ * * Read-only.
  * @property {Number} distance.current
  * @property {Object} targetingType
  * * Read-only.
  * @property {Boolean} targetingType.enabled
+ * * Read-only.
  * @property {TargetingType} targetingType.current
  * @property {Object} obstacle
  * * Read-only.
  * @property {Boolean} obstacle.enabled
+ * * Read-only.
  * @property {String} obstacle.current
  * @property {Object} opposedBy
  * * Read-only.
  * @property {Boolean} opposedBy.enabled
+ * * Read-only.
  * @property {Reference | null} opposedBy.current
  * @property {Object} gradedEffects
  * * Read-only.
  * @property {Boolean} gradedEffects.enabled
+ * * Read-only.
  * @property {Array<GradedEffect>} gradedEffects.entries
  * 
  * @extends SyntheticDocument
@@ -103,15 +109,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._actionPoints.enabled.value; },
-      set enabled(value) { thiz._actionPoints.enabled.value = value; },
+      get enabled() { return thiz._actionPoints.value !== 0; },
 
       /**
        * @type {Number}
        */
-      get current() { return thiz._actionPoints.current.value; },
-      set current(value) { thiz._actionPoints.current.value = value; },
+      get current() { return thiz._actionPoints.value; },
+      set current(value) { thiz._actionPoints.value = value; },
     };
   }
 
@@ -120,15 +126,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._distance.enabled.value; },
-      set enabled(value) { thiz._distance.enabled.value = value; },
+      get enabled() { return thiz._distance.value !== 0; },
 
       /**
        * @type {Number}
        */
-      get current() { return thiz._distance.current.value; },
-      set current(value) { thiz._distance.current.value = value; },
+      get current() { return thiz._distance.value; },
+      set current(value) { thiz._distance.value = value; },
     };
   }
 
@@ -137,15 +143,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._targetingType.enabled.value; },
-      set enabled(value) { thiz._targetingType.enabled.value = value; },
+      get enabled() { return thiz._targetingType.value.name !== TARGETING_TYPES.none.name; },
 
       /**
        * @type {TargetingType}
        */
-      get current() { return thiz._targetingType.current.value; },
-      set current(value) { thiz._targetingType.current.value = value; },
+      get current() { return thiz._targetingType.value; },
+      set current(value) { thiz._targetingType.value = value; },
     };
   }
 
@@ -154,15 +160,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._obstacle.enabled.value; },
-      set enabled(value) { thiz._obstacle.enabled.value = value; },
+      get enabled() { return ValidationUtil.isNotBlankOrUndefined(thiz._obstacle.value); },
 
       /**
        * @type {String}
        */
-      get current() { return thiz._obstacle.current.value; },
-      set current(value) { thiz._obstacle.current.value = value; },
+      get current() { return thiz._obstacle.value; },
+      set current(value) { thiz._obstacle.value = value; },
     };
   }
 
@@ -171,15 +177,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._opposedBy.enabled.value; },
-      set enabled(value) { thiz._opposedBy.enabled.value = value; },
+      get enabled() { return ValidationUtil.isDefined(thiz._opposedBy.value); },
 
       /**
        * @type {Reference | null}
        */
-      get current() { return thiz._opposedBy.current.value; },
-      set current(value) { thiz._opposedBy.current.value = value; },
+      get current() { return thiz._opposedBy.value; },
+      set current(value) { thiz._opposedBy.value = value; },
     };
   }
 
@@ -188,15 +194,15 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._gradedEffects.enabled.value; },
-      set enabled(value) { thiz._gradedEffects.enabled.value = value; },
+      get enabled() { return thiz._gradedEffects.value.length > 0; },
 
       /**
        * @type {Array<GradedEffect>}
        */
-      get entries() { return thiz._gradedEffects.entries.value; },
-      set entries(value) { thiz._gradedEffects.entries.value = value; },
+      get entries() { return thiz._gradedEffects.value; },
+      set entries(value) { thiz._gradedEffects.value = value; },
     };
   }
 
@@ -221,93 +227,51 @@ export default class ExpertiseDocument extends SyntheticDocument {
       dataPath: "system.requiredLevel",
       default: 0,
     });
-    this._actionPoints = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.actionPoints.enabled",
-        default: false,
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.actionPoints.current",
-        default: 0,
-      }),
-    };
-    this._distance = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.distance.enabled",
-        default: false,
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.distance.current",
-        default: 0,
-      }),
-    };
-    this._targetingType = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.targetingType.enabled",
-        default: false,
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.targetingType.current",
-        fromDto: (dto) => {
-          const targetingType = TARGETING_TYPES.asArray().find(it => it.name === dto);
-          if (ValidationUtil.isDefined(targetingType)) {
-            return targetingType;
-          } else {
-            return TARGETING_TYPES.none;
-          }
-        },
-        toDto: (value) => value.name,
-        default: TARGETING_TYPES.none,
-      }),
-    };
-    this._obstacle = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.obstacle.enabled",
-        default: false,
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.obstacle.current",
-        default: "",
-      }),
-    };
-    this._opposedBy = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.opposedBy.enabled",
-        default: false,
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.opposedBy.current",
-        default: null,
-        fromDto: (dto) => Reference.fromDto(dto),
-        toDto: (value) => Reference.toDto(value),
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("system.opposedBy.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._gradedEffects = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.gradedEffects.enabled",
-        default: false,
-      }),
-      entries: new ArrayDataFieldBridge({
-        document: this,
-        dataPath: "system.gradedEffects.entries",
-        dataClass: GradedEffect,
-        default: [],
-      }),
-    };
+    this._actionPoints = new DataFieldBridge({
+      document: this,
+      dataPath: "system.actionPoints",
+      default: 0,
+    });
+    this._distance = new DataFieldBridge({
+      document: this,
+      dataPath: "system.distance",
+      default: 0,
+    });
+    this._targetingType = new DataFieldBridge({
+      document: this,
+      dataPath: "system.targetingType",
+      fromDto: (dto) => {
+        const targetingType = TARGETING_TYPES.asArray().find(it => it.name === dto);
+        if (ValidationUtil.isDefined(targetingType)) {
+          return targetingType;
+        } else {
+          return TARGETING_TYPES.none;
+        }
+      },
+      toDto: (value) => value.name,
+      default: TARGETING_TYPES.none,
+    });
+    this._obstacle = new DataFieldBridge({
+      document: this,
+      dataPath: "system.obstacle",
+      default: "",
+    });
+    this._opposedBy = new DataFieldBridge({
+      document: this,
+      dataPath: "system.opposedBy",
+      default: null,
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("system.opposedBy", newValue, oldValue);
+      },
+    });
+    this._gradedEffects = new ArrayDataFieldBridge({
+      document: this,
+      dataPath: "system.gradedEffects",
+      dataClass: GradedEffect,
+      default: [],
+    });
   }
 
   /** @override */
@@ -315,30 +279,12 @@ export default class ExpertiseDocument extends SyntheticDocument {
     return {
       ...super.toDto(),
       requiredLevel: this.requiredLevel,
-      actionPoints: {
-        enabled: this.actionPoints.enabled,
-        current: this.actionPoints.current,
-      },
-      distance: {
-        enabled: this.distance.enabled,
-        current: this.distance.current,
-      },
-      targetingType: {
-        enabled: this.targetingType.enabled,
-        current: this.targetingType.current,
-      },
-      obstacle: {
-        enabled: this.obstacle.enabled,
-        current: this.obstacle.current,
-      },
-      opposedBy: {
-        enabled: this.opposedBy.enabled,
-        current: Reference.toDto(this.opposedBy.current),
-      },
-      gradedEffects: {
-        enabled: this.gradedEffects.enabled,
-        entries: this.gradedEffects.entries.map(it => it.toDto()),
-      },
+      actionPoints: this.actionPoints.current,
+      distance: this.distance.current,
+      targetingType: this.targetingType.current,
+      obstacle: this.obstacle.current,
+      opposedBy: Reference.toDto(this.opposedBy.current),
+      gradedEffects: this.gradedEffects.entries.map(it => it.toDto()),
     };
   }
 

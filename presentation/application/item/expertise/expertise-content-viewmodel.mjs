@@ -24,8 +24,8 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
 
   get hasDynamicContent() {
     return this.document.gradedEffects.entries > 0 
-      || this.document.actionPoints.current > 0
-      || !this.document.distance.current === 0
+      || this.document.actionPoints.enabled
+      || this.document.distance.enabled
       || this.document.targetingType.enabled
       || this.document.obstacle.enabled
       ;
@@ -40,31 +40,31 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       }),
       new VisibilityRule({
         selector: "> div > .divider2",
-        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current) && !ValidationUtil.isDefined(this.document.opposedBy.current),
+        shouldBeHidden: () => !this.isEditable && !this.document.obstacle.enabled && !this.document.opposedBy.enabled,
       }),
       new VisibilityRule({
         selector: "> div > .graded-effects",
-        shouldBeHidden: () => !this.isEditable && this.document.gradedEffects.entries.length < 1,
+        shouldBeHidden: () => !this.isEditable && !this.document.gradedEffects.enabled,
       }),
       new VisibilityRule({
         selector: "> div > div > .action-points",
-        shouldBeHidden: () => !this.isEditable && this.document.actionPoints.current < 1,
+        shouldBeHidden: () => !this.isEditable && !this.document.actionPoints.enabled,
       }),
       new VisibilityRule({
         selector: "> div > div > .distance",
-        shouldBeHidden: () => !this.isEditable && this.document.distance.current === 0,
+        shouldBeHidden: () => !this.isEditable && !this.document.distance.enabled,
       }),
       new VisibilityRule({
         selector: "> div > div > .targeting-type",
-        shouldBeHidden: () => !this.isEditable && this.document.targetingType.current.name === TARGETING_TYPES.none.name,
+        shouldBeHidden: () => !this.isEditable && !this.document.targetingType.enabled,
       }),
       new VisibilityRule({
         selector: "> div > div > .obstacle",
-        shouldBeHidden: () => !this.isEditable && ValidationUtil.isBlankOrUndefined(this.document.obstacle.current),
+        shouldBeHidden: () => !this.isEditable && !this.document.obstacle.enabled,
       }),
       new VisibilityRule({
         selector: "> div > div > .opposed-by",
-        shouldBeHidden: () => !this.isEditable && !ValidationUtil.isDefined(this.document.opposedBy.current),
+        shouldBeHidden: () => !this.isEditable && !this.document.opposedBy.enabled,
       }),
     ]);
   }

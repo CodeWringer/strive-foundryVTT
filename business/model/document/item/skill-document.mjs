@@ -62,40 +62,47 @@ import MomentumActionDocument from "./momentum-action-document.mjs";
  * * Read-only.
  * @property {Boolean} actionPoints.enabled If `true`, using this Skill costs Action 
  * Points. 
+ * * Read-only.
  * @property {Number} actionPoints.current The amount of Action Points using this 
  * Skill costs. 
  * @property {Object} distance
  * * Read-only.
  * @property {Boolean} distance.enabled If `true`, this Skill may only be used up to 
  * a certain distance away. 
+ * * Read-only.
  * @property {Number} distance.current The distance up to which the Skill may be used. 
  * @property {Object} targetingType
  * * Read-only.
  * @property {Boolean} targetingType.enabled If `true`, this Skill may be used on 
  * one or more targets. 
+ * * Read-only.
  * @property {TargetingType} targetingType.current The number of targets affected. 
  * @property {Object} obstacle
  * * Read-only.
  * @property {Boolean} obstacle.enabled If `true`, using this Skill requires an 
  * Obstacle to be overcome. 
+ * * Read-only.
  * @property {String} obstacle.current The obstacle to overcome. May be a formula, 
  * e. g. `"1D4 + @agility"`
  * @property {Object} opposedBy
  * * Read-only.
  * @property {Boolean} opposedBy.enabled If `true`, this Skill may be opposed only 
  * by a specific other Ability. 
+ * * Read-only.
  * @property {Reference | null} opposedBy.current References another Skill or Expertise 
  * that may oppose this Skill. 
  * @property {Object} advancement
  * * Read-only.
  * @property {Boolean} advancement.enabled If `true`, this Skill may be advanced, 
  * i. e. "leveled up". 
+ * * Read-only.
  * @property {Number} advancement.progress The current advancement progress. 
  * Required progress is not stored on the Skill, but rather fetched at run-time. 
  * @property {Object} gradedEffects
  * * Read-only.
  * @property {Boolean} gradedEffects.enabled If `true`, this Skill has graded effects, 
  * with escalating effects based on the number of Hits rolled. 
+ * * Read-only.
  * @property {Array<GradedEffect>} gradedEffects.entries The graded effects. 
  * @property {Array<MomentumActionDocument>} momentumActions Momentum Actions that this 
  * Skill grants. 
@@ -157,15 +164,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._actionPoints.enabled.value; },
-      set enabled(value) { thiz._actionPoints.enabled.value = value; },
+      get enabled() { return thiz._actionPoints.value !== 0; },
 
       /**
        * @type {Number}
        */
-      get current() { return thiz._actionPoints.current.value; },
-      set current(value) { thiz._actionPoints.current.value = value; },
+      get current() { return thiz._actionPoints.value; },
+      set current(value) { thiz._actionPoints.value = value; },
     };
   }
 
@@ -174,15 +181,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._distance.enabled.value; },
-      set enabled(value) { thiz._distance.enabled.value = value; },
+      get enabled() { return thiz._distance.value !== 0; },
 
       /**
        * @type {Number}
        */
-      get current() { return thiz._distance.current.value; },
-      set current(value) { thiz._distance.current.value = value; },
+      get current() { return thiz._distance.value; },
+      set current(value) { thiz._distance.value = value; },
     };
   }
 
@@ -191,15 +198,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._targetingType.enabled.value; },
-      set enabled(value) { thiz._targetingType.enabled.value = value; },
+      get enabled() { return thiz._targetingType.value.name !== TARGETING_TYPES.none.name; },
 
       /**
        * @type {TargetingType}
        */
-      get current() { return thiz._targetingType.current.value; },
-      set current(value) { thiz._targetingType.current.value = value; },
+      get current() { return thiz._targetingType.value; },
+      set current(value) { thiz._targetingType.value = value; },
     };
   }
 
@@ -208,15 +215,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._obstacle.enabled.value; },
-      set enabled(value) { thiz._obstacle.enabled.value = value; },
+      get enabled() { return ValidationUtil.isNotBlankOrUndefined(thiz._obstacle.value); },
 
       /**
        * @type {String}
        */
-      get current() { return thiz._obstacle.current.value; },
-      set current(value) { thiz._obstacle.current.value = value; },
+      get current() { return thiz._obstacle.value; },
+      set current(value) { thiz._obstacle.value = value; },
     };
   }
 
@@ -225,15 +232,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._opposedBy.enabled.value; },
-      set enabled(value) { thiz._opposedBy.enabled.value = value; },
+      get enabled() { return ValidationUtil.isDefined(thiz._opposedBy.value); },
 
       /**
        * @type {Reference | null}
        */
-      get current() { return thiz._opposedBy.current.value; },
-      set current(value) { thiz._opposedBy.current.value = value; },
+      get current() { return thiz._opposedBy.value; },
+      set current(value) { thiz._opposedBy.value = value; },
     };
   }
 
@@ -242,15 +249,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._advancement.enabled.value; },
-      set enabled(value) { thiz._advancement.enabled.value = value; },
+      get enabled() { return thiz._advancement.value !== 0; },
 
       /**
        * @type {Number}
        */
-      get progress() { return thiz._advancement.progress.value; },
-      set progress(value) { thiz._advancement.progress.value = value; },
+      get progress() { return thiz._advancement.value; },
+      set progress(value) { thiz._advancement.value = value; },
     };
   }
 
@@ -259,15 +266,15 @@ export default class SkillDocument extends AuthenticDocument {
     return {
       /**
        * @type {Boolean}
+       * @readonly
        */
-      get enabled() { return thiz._gradedEffects.enabled.value; },
-      set enabled(value) { thiz._gradedEffects.enabled.value = value; },
+      get enabled() { return thiz._gradedEffects.value.length > 0; },
 
       /**
        * @type {Array<GradedEffect>}
        */
-      get entries() { return thiz._gradedEffects.entries.value; },
-      set entries(value) { thiz._gradedEffects.entries.value = value; },
+      get entries() { return thiz._gradedEffects.value; },
+      set entries(value) { thiz._gradedEffects.value = value; },
     };
   }
 
@@ -329,135 +336,72 @@ export default class SkillDocument extends AuthenticDocument {
         },
       }),
     };
-    this._actionPoints = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.actionPoints.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("actionPoints.enabled", newValue, oldValue);
-        },
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.actionPoints.current",
-        default: 0,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("actionPoints.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._distance = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.distance.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("distance.enabled", newValue, oldValue);
-        },
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.distance.current",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("distance.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._targetingType = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.targetingType.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("targetingType.enabled", newValue, oldValue);
-        },
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.targetingType.current",
-        default: TARGETING_TYPES.none,
-        fromDto: (dto) => {
-          const targetingType = TARGETING_TYPES.asArray().find(it => it.name === dto);
-          if (ValidationUtil.isDefined(targetingType)) {
-            return targetingType;
-          } else {
-            return TARGETING_TYPES.none;
-          }
-        },
-        toDto: (value) => value.name,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("targetingType.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._obstacle = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.obstacle.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("obstacle.enabled", newValue, oldValue);
-        },
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.obstacle.current",
-        default: "",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("obstacle.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._opposedBy = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.opposedBy.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("opposedBy.enabled", newValue, oldValue);
-        },
-      }),
-      current: new DataFieldBridge({
-        document: this,
-        dataPath: "system.opposedBy.current",
-        default: null,
-        fromDto: (dto) => Reference.fromDto(dto),
-        toDto: (value) => Reference.toDto(value),
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("opposedBy.current", newValue, oldValue);
-        },
-      }),
-    };
-    this._advancement = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.advancement.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("advancement.enabled", newValue, oldValue);
-        },
-      }),
-      progress: new DataFieldBridge({
-        document: this,
-        dataPath: "system.advancement.progress",
-        default: 0,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("advancement.progress", newValue, oldValue);
-        },
-      }),
-    };
-    this._gradedEffects = {
-      enabled: new DataFieldBridge({
-        document: this,
-        dataPath: "system.gradedEffects.enabled",
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("gradedEffects.enabled", newValue, oldValue);
-        },
-      }),
-      entries: new ArrayDataFieldBridge({
-        document: this,
-        dataPath: "system.gradedEffects.entries",
-        dataClass: GradedEffect,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("gradedEffects.entries", newValue, oldValue);
-        },
-      }),
-    };
+    this._actionPoints = new DataFieldBridge({
+      document: this,
+      dataPath: "system.actionPoints",
+      default: 0,
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("actionPoints", newValue, oldValue);
+      },
+    }),
+    this._distance = new DataFieldBridge({
+      document: this,
+      dataPath: "system.distance",
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("distance", newValue, oldValue);
+      },
+    }),
+    this._targetingType = new DataFieldBridge({
+      document: this,
+      dataPath: "system.targetingType",
+      default: TARGETING_TYPES.none,
+      fromDto: (dto) => {
+        const targetingType = TARGETING_TYPES.asArray().find(it => it.name === dto);
+        if (ValidationUtil.isDefined(targetingType)) {
+          return targetingType;
+        } else {
+          return TARGETING_TYPES.none;
+        }
+      },
+      toDto: (value) => value.name,
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("targetingType", newValue, oldValue);
+      },
+    }),
+    this._obstacle = new DataFieldBridge({
+      document: this,
+      dataPath: "system.obstacle",
+      default: "",
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("obstacle", newValue, oldValue);
+      },
+    }),
+    this._opposedBy = new DataFieldBridge({
+      document: this,
+      dataPath: "system.opposedBy",
+      default: null,
+      fromDto: (dto) => Reference.fromDto(dto),
+      toDto: (value) => Reference.toDto(value),
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("opposedBy", newValue, oldValue);
+      },
+    }),
+    this._advancement = new DataFieldBridge({
+      document: this,
+      dataPath: "system.advancement",
+      default: 0,
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("advancement", newValue, oldValue);
+      },
+    }),
+    this._gradedEffects = new ArrayDataFieldBridge({
+      document: this,
+      dataPath: "system.gradedEffects",
+      dataClass: GradedEffect,
+      onChange: (newValue, oldValue) => {
+        this._onChangeCallbacks.invoke("gradedEffects", newValue, oldValue);
+      },
+    }),
     this._expertises = new ArrayDataFieldBridge({
       document: this,
       dataPath: "system.expertises",

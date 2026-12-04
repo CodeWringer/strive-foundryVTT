@@ -22,51 +22,36 @@ export default class SkillItemData extends BaseItemData {
         initial: 0,
         min: 0,
       }),
-      actionPoints: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.NumberField({
-          min: 0,
-          initial: 0,
-          integer: true,
-        }),
+      actionPoints: new FoundrySchemaFields.NumberField({
+        min: 0,
+        initial: 0,
+        integer: true,
       }),
       isInnate: new FoundrySchemaFields.BooleanField({
         nullable: false,
         initial: false,
       }),
-      distance: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.NumberField({
-          nullable: false,
-          initial: 0,
-          integer: true,
-        }),
+      distance: new FoundrySchemaFields.NumberField({
+        nullable: false,
+        initial: 0,
+        integer: true,
       }),
-      targetingType: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.StringField({
-          initialValue: TARGETING_TYPES.none.name,
-        }),
+      targetingType: new FoundrySchemaFields.StringField({
+        initial: TARGETING_TYPES.none.name,
       }),
-      obstacle: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new FoundrySchemaFields.StringField({}),
+      obstacle: new FoundrySchemaFields.StringField({
+        nullable: false,
+        initial: "",
       }),
-      opposedBy: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        current: new ReferenceField({
-          nullable: true,
-          initial: null,
-        }),
+      opposedBy: new ReferenceField({
+        nullable: true,
+        initial: null,
       }),
-      advancement: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        progress: new FoundrySchemaFields.NumberField({
-          nullable: false,
-          integer: true,
-          initial: 0,
-          min: 0,
-        }),
+      advancement: new FoundrySchemaFields.NumberField({
+        nullable: false,
+        integer: true,
+        initial: 0,
+        min: 0,
       }),
       // Sub-items
       itemOrders: new FoundrySchemaFields.SchemaField({
@@ -83,10 +68,7 @@ export default class SkillItemData extends BaseItemData {
         nullable: false,
         initial: [],
       }),
-      gradedEffects: new FoundrySchemaFields.SchemaField({
-        enabled: new FoundrySchemaFields.BooleanField(),
-        entries: new FoundrySchemaFields.ArrayField(new GradedEffectField()),
-      }),
+      gradedEffects: new FoundrySchemaFields.ArrayField(new GradedEffectField()),
       momentumActions: new FoundrySchemaFields.ArrayField(new MomentumActionField(), {
         nullable: false,
         initial: [],
