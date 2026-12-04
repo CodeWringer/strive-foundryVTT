@@ -12,7 +12,7 @@ import Document from "./document.mjs";
  * as properties of other, 'real' documents. 
  * 
  * Note that all `DataFieldBridge`s used to expose data properties of this `SyntheticDocument`, must prefix all 
- * property paths with `"system."`, e.g. `"system.actionPoints.current"`. 
+ * property paths with `"system."`, e.g. `"system.actionPoints"`. 
  * Otherwise property access might conflict with accessors declared on the `SyntheticDocument`, and risk infinite recursion. 
  * 
  * @abstract Inheritors MUST implement: 
