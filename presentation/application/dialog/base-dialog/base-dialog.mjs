@@ -75,38 +75,48 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
   get id() { return "dialog"; }
 
   /**
+   * @type {Function<void>}
+   * @private
+   */
+  #resolve;
+
+  /**
    * @param {Object} args 
-   * @param {Function | undefined} args.onClose A function to invoke upon the 
-   * closing of the dialog. Receives this dialog instance as its only argument. 
    * @param {String | undefined} args.title Localized string for the dialog title. 
    * @param {Array<DynamicComponent> | undefined} args.sections The sections that will 
    * be rendered as content of the dialog. 
-   * @param {String | undefined} args.initialFocus
+   * @param {String | undefined} args.initialFocus Independent ID of the 
+   * child `ViewModel` to put initial focus on. 
+   * @param {Function | undefined} args.onClose A function to invoke upon the 
+   * closing of the dialog. Receives this dialog instance as its only argument. 
    */
   constructor(args = {}) {
     super(args);
 
-    this.onClose = args.onClose ?? (() => {});
     this._title = args.title ?? "";
     this.sections = args.sections ?? [];
     this.initialFocus = args.initialFocus;
+    this.onClose = args.onClose ?? (() => {});
   }
 
   /**
-   * @param {Document} document 
+   * Returns the `ViewModel` instance for this dialog. 
    * @returns {BaseDialogViewModel}
-   * 
    * @virtual
    */
   createViewModel() {
     return new BaseDialogViewModel({
+      ui: this,
       isEditable: true,
       sections: this.sections,
       initialFocus: this.initialFocus,
     });
   }
 
-  /** @override */
+  /** 
+   * @override
+   * @virtual
+   */
   close(options) {
     super.close(options);
 
@@ -114,10 +124,7 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
       this.viewModel.dispose();
     }
     this.onClose(this);
-
-    if (this._renderAndAwait === true) {
-      this._resolve(this);
-    }
+    this.#resolve(this);
   }
 
   /**
@@ -133,11 +140,10 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
    * @async
    */
   async renderAndAwait(force = true) {
-    this._renderAndAwait = true;
     this.render(force);
 
-    return new Promise((resolve, reject) => {
-      this._resolve = resolve;
+    return new Promise((resolve) => {
+      this.#resolve = resolve;
     });
   }
 

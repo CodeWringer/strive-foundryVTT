@@ -59,16 +59,17 @@ export default class ModalDialog extends BaseDialog {
    * @type {String}
    * @private
    */
-  _backdropElementId = undefined;
+  #backdropElementId = undefined;
 
   /**
    * @param {Object} args 
-   * @param {Function | undefined} args.onClose A function to invoke upon the 
-   * closing of the dialog. Receives this dialog instance as its only argument. 
    * @param {String | undefined} args.title Localized string for the dialog title. 
    * @param {Array<DynamicComponent> | undefined} args.sections The sections that will 
    * be rendered as content of the dialog. 
-   * @param {String | undefined} args.initialFocus
+   * @param {String | undefined} args.initialFocus Independent ID of the 
+   * child `ViewModel` to put initial focus on. 
+   * @param {Function | undefined} args.onClose A function to invoke upon the 
+   * closing of the dialog. Receives this dialog instance as its only argument. 
    * 
    * @param {Boolean | undefined} args.easyDismissal If true, allows for easier dialog 
    * dismissal, by clicking anywhere on the backdrop element. 
@@ -77,20 +78,20 @@ export default class ModalDialog extends BaseDialog {
   constructor(args = {}) {
     super(args);
 
-    this._backdropElementId = common.util.uuid.createUuid();
+    this.#backdropElementId = common.util.uuid.createUuid();
     this.easyDismissal = args.easyDismissal ?? true;
   }
 
   /** @override */
   close(options) {
-    this._disposeModalBackdrop();
+    this.#disposeModalBackdrop();
     super.close(options);
   }
 
   /** @override */
   async _postRender(context, options) {
     const o = await super._postRender(context, options);
-    this._ensureModalBackdrop();
+    this.#ensureModalBackdrop();
     return o;
   }
 
@@ -99,14 +100,14 @@ export default class ModalDialog extends BaseDialog {
    * 
    * @private
    */
-  _ensureModalBackdrop() {
-    let element = $(`#${this._backdropElementId}`);
+  #ensureModalBackdrop() {
+    let element = $(`#${this.#backdropElementId}`);
 
     if (element.length < 1) {
       const zIndex = $(this.html).attr("style").match(/z-index:\s*(\d+);/)[1];
-      const backDropHtml = `<div id="${this._backdropElementId}" class="${ModalDialog.BACKDROP_ELEMENT_CLASS}" style="z-index: ${zIndex};"></div>`;
+      const backDropHtml = `<div id="${this.#backdropElementId}" class="${ModalDialog.BACKDROP_ELEMENT_CLASS}" style="z-index: ${zIndex};"></div>`;
       $(backDropHtml).insertBefore(this.html);
-      element = $(`div#${this._backdropElementId}`);
+      element = $(`div#${this.#backdropElementId}`);
 
       if (this.easyDismissal === true) {
         element.click(() => {
@@ -121,9 +122,9 @@ export default class ModalDialog extends BaseDialog {
    * 
    * @private
    */
-  _disposeModalBackdrop() {
+  #disposeModalBackdrop() {
     $(this.html).detach();
     $("body").append(this.html);
-    $(`#${this._backdropElementId}`).remove();
+    $(`#${this.#backdropElementId}`).remove();
   }
 }

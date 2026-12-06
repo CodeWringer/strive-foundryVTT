@@ -17,6 +17,9 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
    */
   static get ID_TABLE_ELEMENT() { return "predictions-table"; }
 
+  /** @override */
+  get clazz() { return DicePoolDesignerDialogViewModel; }
+
   /**
    * Observable ui state. 
    * 

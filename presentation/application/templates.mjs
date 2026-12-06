@@ -103,6 +103,7 @@ export const TEMPLATES = {
     dialog: {
       base: `${basePathApplication}/dialog/base-dialog/base-dialog.hbs`,
       uiDebug: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog.hbs`,
+      migrator: `${basePathApplication}/dialog/migrator-dialog/migrator-dialog.hbs`,
     },
     component: {
       abilityLevel: `${basePathComponent}/ability-level/ability-level.hbs`,

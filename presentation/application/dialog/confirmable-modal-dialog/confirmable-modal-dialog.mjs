@@ -38,15 +38,17 @@ export default class ConfirmableModalDialog extends ModalDialog {
 
   /**
    * @param {Object} args 
-   * @param {Boolean | undefined} args.easyDismissal If true, allows for easier dialog 
-   * dismissal, by clicking anywhere on the backdrop element. 
-   * * default `true`
-   * @param {Function | undefined} args.onClose A function to invoke upon the 
-   * closing of the dialog. Receives this dialog instance as its only argument. 
    * @param {String | undefined} args.title Localized string for the dialog title. 
    * @param {Array<DynamicComponent> | undefined} args.sections The sections that will 
    * be rendered as content of the dialog. 
-   * @param {String | undefined} args.initialFocus
+   * @param {String | undefined} args.initialFocus Independent ID of the 
+   * child `ViewModel` to put initial focus on. 
+   * @param {Function | undefined} args.onClose A function to invoke upon the 
+   * closing of the dialog. Receives this dialog instance as its only argument. 
+   * 
+   * @param {Boolean | undefined} args.easyDismissal If true, allows for easier dialog 
+   * dismissal, by clicking anywhere on the backdrop element. 
+   * * default `true`
    */
   constructor(args = {}) {
     super({

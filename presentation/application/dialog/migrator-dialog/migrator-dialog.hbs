@@ -1,12 +1,12 @@
 {{!--
 viewModel: MigratorDialogViewModel
 --}}
-<section id="{{viewModel.id}}" class="fill flex flex-column auto-margin-v-md font-size-default">
+<section id="{{viewModel.id}}" class="fill flex flex-column auto-margin-v-md font-size-md">
 	{{!-- Initial --}}
 	<div id="{{viewModel.vmInitialSection.id}}" class="flex flex-column flex-grow">
 		<p><span>{{localize "system.migration.fromVersion"}}</span> <span>{{viewModel.migrationFrom}}</span></p>
 		<p><span>{{localize "system.migration.toVersion"}}</span> <span>{{viewModel.migrationTo}}</span></p>
-		{{> hDivider}}
+		<div class="h-divider"></div>
 		<p class="hint-card warn"><i class="fas fa-exclamation-circle"></i> {{localize "system.migration.initialHint"}}</p>
 		<p class="hint-card info"><i class="fas fa-question-circle"></i> {{localize "system.migration.cancelNote"}}</p>
 	</div>
@@ -43,11 +43,11 @@ viewModel: MigratorDialogViewModel
 	{{!-- Buttons --}}
 	<div class="flex flex-end">
 		<div id="{{viewModel.vmInitialButtonSection.id}}" class="flex flex-row flex-grow auto-margin-h-lg">
-			{{> button viewModel=viewModel.vmBegin fill=true heavy=true }}
-			{{> button viewModel=viewModel.vmCancel fill=true heavy=true }}
+			{{> button viewModel=viewModel.vmBegin cssClass="font-size-md pad-sm" }}
+			{{> button viewModel=viewModel.vmCancel cssClass="font-size-md pad-sm" }}
 		</div>
 		<div id="{{viewModel.vmCompletedButtonSection.id}}" class="flex flex-row flex-grow auto-margin-h-lg">
-			{{> button viewModel=viewModel.vmClose fill=true heavy=true }}
+			{{> button viewModel=viewModel.vmClose cssClass="font-size-md pad-sm" }}
 		</div>
 	</div>
 </section>

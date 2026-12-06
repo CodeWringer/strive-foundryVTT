@@ -35,6 +35,7 @@ export default class UiDebugDialog extends BaseDialog {
   /** @override */
   createViewModel() {
     return new UiDebugDialogViewModel({
+      ui: this,
       isEditable: true,
       sections: this.sections,
       initialFocus: this.initialFocus,
