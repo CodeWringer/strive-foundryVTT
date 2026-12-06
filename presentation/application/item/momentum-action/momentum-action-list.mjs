@@ -173,7 +173,7 @@ export default class MomentumActionListViewModel extends ListViewModel {
     ];
 
     // Listen for data changes and update the list accordingly.
-    this._callbackId = args.document.onChange((propertyName, newValue) => {
+    this._callbackId = args.document.onChange.add((propertyName, newValue) => {
       if (propertyName === "momentumActions") {
         this.items = newValue.map(it => this._mapDocument({
           document: it,

@@ -1,4 +1,5 @@
 import { Callbacks } from "../../../common/callbacks.mjs";
+import { ArrayUtil } from "../../../common/util/array-utility.mjs";
 import { ExtenderUtil } from "../../../common/util/extender-util.mjs";
 import { PropertyUtil } from "../../../common/util/property-utility.mjs";
 import { StringUtil } from "../../../common/util/string-utility.mjs";
@@ -45,7 +46,7 @@ import DocumentUpdater from "./document-updater/document-updater.mjs";
  * @property {Boolean} hasParent
  * @property {Object} system
  * @property {DocumentUpdater} _updater
- * @property {Callbacks} _onChangeCallbacks
+ * @property {Callbacks} onChange
  */
 export default class Document {
   /**
@@ -159,16 +160,15 @@ export default class Document {
   get system() { return {}; }
 
   /**
+   * @type {Callbacks}
+   */
+  onChange;
+
+  /**
    * @type {DocumentUpdater}
    * @protected
    */
   _updater;
-
-  /**
-   * @type {Callbacks}
-   * @protected
-   */
-  _onChangeCallbacks;
 
   /**
    * @type {Array<ArrayDataFieldBridge>}
@@ -178,6 +178,15 @@ export default class Document {
   _linkedSubDocumentBridges = [];
 
   /**
+   * Contains all `DataFieldBridge.onChange` handlers.
+   * * key - The property reference that represents one `DataFieldBridge`.
+   * * value - The handler ID obtained when subscribing the `onChange` event.
+   * @type {Map<Object, String>}
+   * @private
+   */
+  #handlers = new Map();
+
+  /**
    * @param {Object} args 
    * @param {DocumentUpdater} args.updater 
    */
@@ -185,7 +194,9 @@ export default class Document {
     ValidationUtil.validateOrThrow(args, ["updater"]);
 
     this._updater = args.updater;
-    this._onChangeCallbacks = new Callbacks();
+
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
 
     ExtenderUtil.extend(this, this.clazz);
   }
@@ -364,31 +375,64 @@ export default class Document {
   }
 
   /**
-   * Adds the given `handler` to invoke when any value changes. 
-   * @param {Function} handler Invoked when any value changes. Arguments: 
-   * * `property: String` - Name of the property that changed. 
-   * * `newValue: Any`
-   * * `oldValue: Any`
-   * @returns {String} Handler ID. Can be used to `remove` the handler. 
-   */
-  onChange(handler) {
-    return this._onChangeCallbacks.add(handler);
-  }
-
-  /**
-   * Removes the handle with the given `handlerId`. 
-   * @param {String} handlerId 
-   * @returns {Boolean} 
-   */
-  offChange(handlerId) {
-    return this._onChangeCallbacks.remove(handlerId);
-  }
-
-  /**
    * If possible, opens the sheet that represents the document, and returns it. 
    * @returns {Promise<ApplicationV2>}
    * @async
    * @abstract
    */
   async openSheet() { throw new Error("Not implemented"); }
+
+  /**
+   * Subcribes the `onChange` events of all `DataFieldBridge`s that are properties 
+   * of this instance. 
+   * 
+   * Intended to be called at the end of a leaf inheritor's constructor. 
+   * @protected
+   */
+  _activateListeners() {
+    const alreadyLookedAt = [];
+
+    for (const propertyName in this) {
+      if (!Object.hasOwn(this, propertyName)) continue;
+
+      const property = this[propertyName];
+      alreadyLookedAt.push(property);
+      this.#tryActivateListenersFor(property, alreadyLookedAt);
+    }
+  }
+
+  /**
+   * 
+   * @param {Object | Any} property 
+   * @param {Array<Any>} alreadyLookedAt
+   * @private
+   */
+  #tryActivateListenersFor(property, alreadyLookedAt) {
+    // Early exit - guard against potential infinite recursion when a property holds 
+    // a reference to the object it is a property of. 
+    if (ArrayUtil.arrayContains(alreadyLookedAt, property)) return;
+
+    if (ValidationUtil.isObject(property)) {
+      // This list will be used to store the names and references of all already 
+      // recursed-through properties and will prevent infinite recursion, as 
+      // entries already present within will be skipped. 
+
+      if (ValidationUtil.isDefined(property.onChange)
+        && ValidationUtil.isDefined(property.dataPath)
+        && !this.#handlers.has(property)) {
+
+        const handlerId = property.onChange.add((newValue, oldValue) => {
+          this.onChange.invoke(property.dataPath, newValue, oldValue);
+        });
+        this.#handlers.set(property, handlerId);
+      } else {
+        for (const propertyName in property) {
+          if (!Object.hasOwn(property, propertyName)) continue;
+
+          const subProperty = property[propertyName];
+          this.#tryActivateListenersFor(subProperty);
+        }
+      }
+    }
+  }
 }

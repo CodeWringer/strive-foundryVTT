@@ -310,9 +310,6 @@ export default class SkillDocument extends AuthenticDocument {
       toDto: (value) => {
         return value.map(attribute => attribute.name);
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("baseAttributes", newValue, oldValue);
-      },
     });
     this._level = new DataFieldBridge({
       document: this,
@@ -323,33 +320,21 @@ export default class SkillDocument extends AuthenticDocument {
         document: this,
         dataPath: "system.itemOrders.expertises",
         dataClass: Reference,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("itemOrders.expertises", newValue, oldValue);
-        },
       }),
       momentumActions: new ArrayDataFieldBridge({
         document: this,
         dataPath: "system.itemOrders.momentumActions",
         dataClass: Reference,
-        onChange: (newValue, oldValue) => {
-          this._onChangeCallbacks.invoke("itemOrders.momentumActions", newValue, oldValue);
-        },
       }),
     };
     this._actionPoints = new DataFieldBridge({
       document: this,
       dataPath: "system.actionPoints",
       default: 0,
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("actionPoints", newValue, oldValue);
-      },
     }),
     this._distance = new DataFieldBridge({
       document: this,
       dataPath: "system.distance",
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("distance", newValue, oldValue);
-      },
     }),
     this._targetingType = new DataFieldBridge({
       document: this,
@@ -364,17 +349,11 @@ export default class SkillDocument extends AuthenticDocument {
         }
       },
       toDto: (value) => value.name,
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("targetingType", newValue, oldValue);
-      },
     }),
     this._obstacle = new DataFieldBridge({
       document: this,
       dataPath: "system.obstacle",
       default: "",
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("obstacle", newValue, oldValue);
-      },
     }),
     this._opposedBy = new DataFieldBridge({
       document: this,
@@ -382,25 +361,16 @@ export default class SkillDocument extends AuthenticDocument {
       default: null,
       fromDto: (dto) => Reference.fromDto(dto),
       toDto: (value) => Reference.toDto(value),
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("opposedBy", newValue, oldValue);
-      },
     }),
     this._advancement = new DataFieldBridge({
       document: this,
       dataPath: "system.advancement",
       default: 0,
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("advancement", newValue, oldValue);
-      },
     }),
     this._gradedEffects = new ArrayDataFieldBridge({
       document: this,
       dataPath: "system.gradedEffects",
       dataClass: GradedEffect,
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("gradedEffects", newValue, oldValue);
-      },
     }),
     this._expertises = new ArrayDataFieldBridge({
       document: this,
@@ -408,9 +378,6 @@ export default class SkillDocument extends AuthenticDocument {
       dataClass: ExpertiseDocument,
       fromDtoArgs: {
         parentDocument: this._document,
-      },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("expertises", newValue, oldValue);
       },
     });
     this._momentumActions = new ArrayDataFieldBridge({
@@ -420,22 +387,18 @@ export default class SkillDocument extends AuthenticDocument {
       fromDtoArgs: {
         parentDocument: this._document,
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("momentumActions", newValue, oldValue);
-      },
     });
     this._isInnate = new DataFieldBridge({
       document: this,
       dataPath: "system.isInnate",
       default: false,
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("isInnate", newValue, oldValue);
-      },
     });
 
     this._linkedSubDocumentBridges = [
       this._expertises,
       this._momentumActions,
     ];
+
+    this._activateListeners();
   }
 }

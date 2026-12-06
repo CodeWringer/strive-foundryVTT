@@ -158,7 +158,7 @@ export default class SyntheticDocument extends Document {
       dataPath: "system.img",
       default: this.defaultImg,
       onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("img", newValue, oldValue);
+        this.onChange.invoke("img", newValue, oldValue);
       },
     });
     this._name = new DataFieldBridge({
@@ -166,7 +166,7 @@ export default class SyntheticDocument extends Document {
       dataPath: "system.name",
       default: this.defaultName,
       onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("name", newValue, oldValue);
+        this.onChange.invoke("name", newValue, oldValue);
       },
     });
     this._description = new DataFieldBridge({
@@ -174,7 +174,7 @@ export default class SyntheticDocument extends Document {
       dataPath: "system.description",
       default: "",
       onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("description", newValue, oldValue);
+        this.onChange.invoke("description", newValue, oldValue);
       },
     });
     this._gmNotes = new DataFieldBridge({
@@ -196,7 +196,7 @@ export default class SyntheticDocument extends Document {
         }
       },
       onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("gmNotes", newValue, oldValue);
+        this.onChange.invoke("gmNotes", newValue, oldValue);
       },
     });
   }

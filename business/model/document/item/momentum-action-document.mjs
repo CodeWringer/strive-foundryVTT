@@ -209,6 +209,8 @@ export default class MomentumActionDocument extends SyntheticDocument {
         default: "",
       }),
     };
+    
+    this._activateListeners();
   }
 
   /** @override */

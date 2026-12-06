@@ -113,9 +113,6 @@ export default class RecipeDocument extends AuthenticDocument {
       fromDtoArgs: {
         parentDocument: this._document,
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
-      },
     });
     this._requiredProgress = new DataFieldBridge({
       document: this,
@@ -146,5 +143,7 @@ export default class RecipeDocument extends AuthenticDocument {
       fromDto: (dto) => Reference.fromDto(dto),
       toDto: (value) => Reference.toDto(value),
     });
+
+    this._activateListeners();
   }
 }

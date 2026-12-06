@@ -2,6 +2,7 @@ import InputNumberSpinnerViewModel from "../../component/input-number-spinner/in
 import ViewModel from "../../view-model/view-model.mjs";
 import ReadOnlyValueViewModel from "../../component/read-only-value/read-only-value.mjs";
 import { StringUtil } from "../../../common/util/string-utility.mjs";
+import { Callbacks } from "../../../../../common/callbacks.mjs";
 
 export default class MomentumBarViewModel extends ViewModel {
   /** @override */
@@ -12,7 +13,7 @@ export default class MomentumBarViewModel extends ViewModel {
    * @type {Boolean}
    * @private
    */
-  _isDragging = false;
+  #isDragging = false;
 
   /**
    * @type {Number}
@@ -29,8 +30,8 @@ export default class MomentumBarViewModel extends ViewModel {
     const centerImageElement = this.element.find(`#${this.id}-center-image`);
     centerImageElement.attr("style", this.centerImageStyle);
 
-    if (this._isDragging === false) {
-      this.onChange(newValue, oldValue);
+    if (this.#isDragging === false) {
+      this.onChange.invoke(newValue, oldValue);
     }
   }
 
@@ -114,7 +115,8 @@ export default class MomentumBarViewModel extends ViewModel {
     this.isEditable = this.isGM;
 
     this._value = args.value ?? 0;
-    this.onChange = args.onChange ?? (() => {});
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
 
     this.vmSliderHandle = new ViewModel({
       id: "vmSliderHandle",
@@ -156,16 +158,16 @@ export default class MomentumBarViewModel extends ViewModel {
 
     const sliderElement = this.element.find(`#${this.id}-slider`);
     sliderElement.on("mouseleave", (e) => {
-      const isDraggingInterrupted = this._isDragging;
-      this._isDragging = false;
+      const isDraggingInterrupted = this.#isDragging;
+      this.#isDragging = false;
       sliderElement.off("mousemove.momentum");
       if (isDraggingInterrupted) {
         this._handleValueUpdate(e);
       }
     });
     sliderElement.on("mouseup", (e) => {
-      const isDraggingEnded = this._isDragging;
-      this._isDragging = false;
+      const isDraggingEnded = this.#isDragging;
+      this.#isDragging = false;
       sliderElement.off("mousemove.momentum");
       if (isDraggingEnded) {
         this._handleValueUpdate(e);
@@ -174,9 +176,9 @@ export default class MomentumBarViewModel extends ViewModel {
 
     const handleElement = sliderElement.find(`#${this.vmSliderHandle.id}`);
     handleElement.on("mousedown", (e) => {
-      this._isDragging = true;
+      this.#isDragging = true;
       sliderElement.on("mousemove.momentum", (e) => {
-        if (!this._isDragging) return;
+        if (!this.#isDragging) return;
         this._handleValueUpdate(e);
       });
     });

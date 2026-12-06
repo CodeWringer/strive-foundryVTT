@@ -94,6 +94,8 @@ export default class LanguageDocument extends AuthenticDocument {
       document: this,
       dataPath: "system.readAndWrite",
     });
+
+    this._activateListeners();
   }
 
   /**

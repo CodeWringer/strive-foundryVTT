@@ -28,9 +28,9 @@ export class Callbacks {
    * in case of an invalid `handler`. 
    */
   add(handler) {
-    if (!ValidationUtil.isDefined(handler)) return undefined;
+    if (!ValidationUtil.isDefined(handler) || !ValidationUtil.isFunction(handler)) return undefined;
 
-    const id = new UuidUtil.createUuid();
+    const id = UuidUtil.createUuid();
     this.#handlers.set(id, handler);
     return id;
   }

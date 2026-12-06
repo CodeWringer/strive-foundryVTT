@@ -262,9 +262,6 @@ export default class ExpertiseDocument extends SyntheticDocument {
       default: null,
       fromDto: (dto) => Reference.fromDto(dto),
       toDto: (value) => Reference.toDto(value),
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("system.opposedBy", newValue, oldValue);
-      },
     });
     this._gradedEffects = new ArrayDataFieldBridge({
       document: this,
@@ -272,6 +269,8 @@ export default class ExpertiseDocument extends SyntheticDocument {
       dataClass: GradedEffect,
       default: [],
     });
+
+    this._activateListeners();
   }
 
   /** @override */

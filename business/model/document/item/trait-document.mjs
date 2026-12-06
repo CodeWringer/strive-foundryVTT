@@ -76,9 +76,8 @@ export default class TraitDocument extends AuthenticDocument {
       fromDtoArgs: {
         parentDocument: this._document,
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("momentumActions", newValue, oldValue);
-      },
     });
+
+    this._activateListeners();
   }
 }
