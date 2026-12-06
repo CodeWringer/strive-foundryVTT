@@ -15,6 +15,7 @@ import InputDropDownViewModel from "../input-choice/input-dropdown/input-dropdow
 import InputNumberSpinnerViewModel from "../input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputRichTextViewModel from "../input-rich-text/input-rich-text-viewmodel.mjs";
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs";
+import { Callbacks } from "../../../../common/callbacks.mjs";
 
 export default class GradedEffectViewModel extends DocumentViewModel {
   /** @override */
@@ -71,12 +72,15 @@ export default class GradedEffectViewModel extends DocumentViewModel {
   constructor(args = {}) {
     super(args);
 
-    this.onChange = args.onChange ?? (() => { });
-    this.onDelete = args.onDelete ?? (() => { });
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
 
-    this.document.onChange = (fieldName, newValue, oldValue) => {
-      this.onChange(fieldName, newValue, oldValue);
-    }
+    this.onDelete = new Callbacks();
+    this.onDelete.add(args.onDelete);
+
+    this.document.onChange.add((fieldName, newValue, oldValue) => {
+      this.onChange.invoke(fieldName, newValue, oldValue);
+    });
 
     const comparisonOperatorOptions = ChoicesUtil.getAsChoices(COMPARISON_OPERATORS, "lg");
     let comparisonOperatorOption = comparisonOperatorOptions[0];

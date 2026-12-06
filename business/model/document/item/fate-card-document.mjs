@@ -109,5 +109,7 @@ export default class FateCardDocument extends AuthenticDocument {
       dataPath: "system.cost.AFP",
       default: 0,
     });
+
+    this._activateListeners();
   }
 }

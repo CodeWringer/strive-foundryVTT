@@ -25,6 +25,17 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
  * @method onChange Adds a handler that is invoked when the value changes. Arguments: 
  * * `newValue: Any`
  * * `oldValue: Any`
+ * 
+ * @example When `dataClass` extends `SyntheticDocument`:
+ * ```JS
+ * this._expertises = new DataFieldBridge({
+ *   document: this,
+ *   dataPath: "system.expertises",
+ *   dataClass: ExpertiseDocument,
+ *   fromDto: (dto) => ExpertiseDocument.fromDto(dto),
+ *   toDto: (value) => value.toDto(),
+ * });
+ * ```
  */
 export default class DataFieldBridge {
   get updater() {
@@ -64,7 +75,7 @@ export default class DataFieldBridge {
     const mappedNewValue = this.toDto(value);
     const oldValue = this.value;
     this.updater.updateByPath(this.#dataPath, mappedNewValue);
-    this.#onChangeCallbacks.invoke(value, oldValue);
+    this.onChange.invoke(value, oldValue);
   }
 
   /**
@@ -78,12 +89,6 @@ export default class DataFieldBridge {
    * @readonly
    */
   get dataPath() { return this.#dataPath; }
-
-  /**
-   * @type {Callbacks}
-   * @private
-   */
-  #onChangeCallbacks;
 
   /**
    * @param {Object} args 
@@ -117,20 +122,7 @@ export default class DataFieldBridge {
     this.fromDto = args.fromDto ?? ((dto) => dto);
     this.toDto = args.toDto ?? ((value) => value);
     
-    this.#onChangeCallbacks = new Callbacks();
-    if (ValidationUtil.isDefined(args.onChange)) {
-      this.#onChangeCallbacks.add(args.onChange);
-    }
-  }
-  
-  /**
-   * Adds the given `handler` to invoke when the value changes. 
-   * @param {Function} handler Invoked when the value changes. Arguments: 
-   * * `newValue: Any`
-   * * `oldValue: Any`
-   * @returns {String} Handler ID. Can be used to `remove` the handler. 
-   */
-  onChange(handler) {
-    return this.#onChangeCallbacks.add(handler);
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
   }
 }

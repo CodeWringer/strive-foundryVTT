@@ -113,7 +113,7 @@ export default class VisibilityToggleListViewModel extends InputViewModel {
             value: newValue,
           });
 
-          this.onChange(newItemArray, oldItemArray);
+          this.onChange.invoke(newItemArray, oldItemArray);
         }
       })
     );

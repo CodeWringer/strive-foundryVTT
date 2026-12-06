@@ -54,4 +54,13 @@ export default class MutationDocument extends AuthenticDocument {
   /** @override */
   get type() { return ITEM_TYPES.mutation; }
 
+  /**
+   * @param {Object} args 
+   * @param {GameSystemItem} args.document An encapsulated document instance. 
+   */
+  constructor(args) {
+    super(args);
+
+    this._activateListeners();
+  }
 }

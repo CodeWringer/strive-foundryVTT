@@ -136,9 +136,6 @@ export default class ProjectDocument extends AuthenticDocument {
       fromDtoArgs: {
         parentDocument: this._document,
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
-      },
     });
 
     this._progress = {
@@ -176,5 +173,7 @@ export default class ProjectDocument extends AuthenticDocument {
       dataPath: "system.workRate",
       default: 1,
     });
+
+    this._activateListeners();
   }
 }

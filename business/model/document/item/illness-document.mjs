@@ -176,5 +176,7 @@ export default class IllnessDocument extends AuthenticDocument {
         dataPath: "system.healProgress.untilCured",
       }),
     };
+    
+    this._activateListeners();
   }
 }

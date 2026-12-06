@@ -210,10 +210,9 @@ export default class AssetDocument extends AuthenticDocument {
       fromDtoArgs: {
         parentDocument: this._document,
       },
-      onChange: (newValue, oldValue) => {
-        this._onChangeCallbacks.invoke("complications", newValue, oldValue);
-      },
     });
+
+    this._activateListeners();
   }
 
   /**

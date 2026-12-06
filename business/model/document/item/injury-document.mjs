@@ -193,6 +193,8 @@ export default class InjuryDocument extends AuthenticDocument {
         dataPath: "system.healProgress.required",
       }),
     };
+    
+    this._activateListeners();
   }
 
   /**

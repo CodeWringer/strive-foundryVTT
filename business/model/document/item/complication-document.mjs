@@ -57,6 +57,8 @@ export default class ComplicationDocument extends SyntheticDocument {
       pathOnParent: `system.complications[${args.index}]`,
     });
     ValidationUtil.validateOrThrow(args, ["index"]);
+    
+    this._activateListeners();
   }
 
   /** @override */

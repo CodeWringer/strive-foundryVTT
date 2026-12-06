@@ -25,9 +25,6 @@ import DataFieldBridge from "./data-field-bridge.mjs";
  *   fromDtoArgs: {
  *     parentDocument: this._document,
  *   },
- *   onChange: (newValue, oldValue) => {
- *     this._onChangeCallbacks.invoke("expertises", newValue, oldValue);
- *   },
  * });
  * ```
  * 

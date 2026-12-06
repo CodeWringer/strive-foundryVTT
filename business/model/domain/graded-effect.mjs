@@ -3,6 +3,7 @@ import { COMPARISON_OPERATORS, ComparisonOperator } from "./const/comparison-ope
 import { COMPARISON_TARGET_TYPES } from "./const/comparison-target-types.mjs";
 import ComparisonTarget from "./comparison-target.mjs";
 import Modifier from "./modifier.mjs";
+import { Callbacks } from "../../../common/callbacks.mjs";
 
 /**
  * Represents a graded effect. 
@@ -38,7 +39,7 @@ export default class GradedEffect extends Persistable {
   set comparisonOperator(value) {
     const old = this.#comparisonOperator;
     this.#comparisonOperator = value;
-    this.onChange("comparisonOperator", value, old);
+    this.onChange.invoke("comparisonOperator", value, old);
   }
 
   /**
@@ -50,7 +51,7 @@ export default class GradedEffect extends Persistable {
   set threshold(value) {
     const old = this.#threshold;
     this.#threshold = value;
-    this.onChange("threshold", value, old);
+    this.onChange.invoke("threshold", value, old);
   }
 
   /**
@@ -62,7 +63,7 @@ export default class GradedEffect extends Persistable {
   set comparisonTarget(value) {
     const old = this.#comparisonTarget;
     this.#comparisonTarget = value;
-    this.onChange("comparisonTarget", value, old);
+    this.onChange.invoke("comparisonTarget", value, old);
   }
 
   /**
@@ -74,7 +75,7 @@ export default class GradedEffect extends Persistable {
   set unstructured(value) {
     const old = this.#unstructured;
     this.#unstructured = value;
-    this.onChange("unstructured", value, old);
+    this.onChange.invoke("unstructured", value, old);
   }
 
   /**
@@ -101,7 +102,9 @@ export default class GradedEffect extends Persistable {
     });
     this.#unstructured = args.unstructured ?? null;
     this.modifiers = args.modifiers ?? [];
-    this.onChange = args.onChange ?? (() => {});
+
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
   }
 
   /** @override */

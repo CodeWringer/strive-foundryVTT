@@ -85,5 +85,7 @@ export default class HealthConditionDocument extends AuthenticDocument {
       dataPath: "system.maximum",
       default: null,
     });
+
+    this._activateListeners();
   }
 }
