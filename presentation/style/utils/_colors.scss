@@ -35,31 +35,36 @@ $c-text-dark-highlight: #c4beac;
 $c-text-dark: #cfcabaff;
 $c-text-dark-disabled: #969592;
 
-// Themed operation state - success, warn, error and failure
+// # Themed operation state - success, error, warn, info
 
-// Headers
-$c-themed-header-bg-success: rgb(53, 94, 70);
-$c-themed-header-bg-warn: rgb(94, 76, 39);
-$c-themed-header-bg-error: rgb(106 35 35);
-$c-themed-header-bg-info: rgb(40, 35, 106);
+// ## Dark
+$c-state-success-dark: #dfffdf;
+$c-state-warn-dark: #3e3c35;
+$c-state-error-dark: #f2dada;
+$c-state-info-dark: #253864;
 
-$c-themed-header-success: rgb(191, 255, 191);
-$c-themed-header-warn: rgb(255, 242, 159);
-$c-themed-header-error: rgb(255 197 197);
-$c-themed-header-info: rgb(197, 197, 255);
+$c-state-bg-success-dark: #265d2d;
+$c-state-bg-warn-dark: #ddd2ac;
+$c-state-bg-error-dark: #873d3d;
+$c-state-bg-info-dark: #a3b3d1;
 
-// Content
-$c-themed-success: #105010;
-$c-themed-warn: #524d3b;
-$c-themed-error: #541717;
-$c-themed-info: #253864;
+$c-state-border-success-dark: rgb(75 137 74);
+$c-state-border-warn-dark: rgb(181, 167, 83);
+$c-state-border-error-dark: rgb(131 67 67);
+$c-state-border-info-dark: rgb(77 114 145);
 
-$c-themed-bg-success: #99bd9d;
-$c-themed-bg-warn: #f1e3b6;
-$c-themed-bg-error: #e9b9b9;
-$c-themed-bg-info: #a3b3d1;
+// ## Light
+$c-state-success-light: #105010;
+$c-state-warn-light: #312f29;
+$c-state-error-light: #541717;
+$c-state-info-light: #253864;
 
-$c-themed-border-success: rgb(75 137 74);
-$c-themed-border-warn: rgb(181, 167, 83);
-$c-themed-border-error: rgb(131 67 67);
-$c-themed-border-info: rgb(77 114 145);
+$c-state-bg-success-light: #99bd9d;
+$c-state-bg-warn-light: #ddd2ac;
+$c-state-bg-error-light: #e9b9b9;
+$c-state-bg-info-light: #a3b3d1;
+
+$c-state-border-success-light: rgb(75 137 74);
+$c-state-border-warn-light: rgb(181, 167, 83);
+$c-state-border-error-light: rgb(131 67 67);
+$c-state-border-info-light: rgb(77 114 145);

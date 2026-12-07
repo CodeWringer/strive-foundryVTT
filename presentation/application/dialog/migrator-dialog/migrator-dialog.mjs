@@ -11,7 +11,7 @@ export default class MigratorDialog extends ModalDialog {
   /** @override */
   static DEFAULT_OPTIONS = {
     ...super.DEFAULT_OPTIONS,
-    position: { width: 570, height: 470, },
+    position: { width: 600, height: 470, },
   }
 
   /** @override */

@@ -1,5 +1,5 @@
 .strive.button {
-  padding: 0;
+  padding: $padding-sm $padding-md $padding-sm $padding-md;
   min-height: unset;
   min-width: unset;
   border-radius: $border-radius-md;
@@ -15,6 +15,13 @@
   --button-hover-text-color: unset;
 }
 
+$c-bg-button-primary-dark: #ec5f23d9;
+$c-bg-button-primary-focus-dark: #f0743fd9;
+$c-border-highlight-primary-dark: #fd8d5dd9;
+$c-bg-button-primary-light: #f1ab8dd9;
+$c-bg-button-primary-focus-light: #fda985d9;
+$c-border-highlight-primary-light: #d1815fd9;
+
 .theme-dark .strive.button {
   background-color: $c-bg-dark-secondary;
   
@@ -24,6 +31,21 @@
     border-color: $c-border-highlight-dark;
     background-color: $c-bg-input-focus-dark;
     text-shadow: 0 0 0.3rem $c-bg-themed;
+  }
+  
+  &.primary {
+    background-color: $c-bg-button-primary-dark;
+
+    &:hover,
+    &:focus,
+    &:focus-within {
+      border-color: $c-border-highlight-dark;
+      background-color: $c-border-highlight-primary-dark;
+    }
+  }
+
+  &.secondary {
+    background-color: unset;
   }
 }
 
@@ -36,5 +58,20 @@
     border-color: $c-border-highlight-light;
     background-color: $c-bg-input-focus-light;
     text-shadow: 0 0 0.3rem $c-bg-themed;
+  }
+
+  &.primary {
+    background-color: $c-bg-button-primary-light;
+
+    &:hover,
+    &:focus,
+    &:focus-within {
+      border-color: $c-border-highlight-light;
+      background-color: $c-border-highlight-primary-light;
+    }
+  }
+
+  &.secondary {
+    background-color: unset;
   }
 }
