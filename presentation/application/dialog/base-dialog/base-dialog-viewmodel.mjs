@@ -1,8 +1,5 @@
-import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
-import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import PreparedSection from "../../component/dynamic-component/prepared-section.mjs";
 
 /**
  * Represents the abstract base class for all view models that represent 
@@ -14,14 +11,9 @@ import PreparedSection from "../../component/dynamic-component/prepared-section.
  * * `static get TEMPLATE`
  * * `get clazz`
  * 
- * @property {Array<DynamicComponent>} sections
- * @property {Array<PreparedSection>} preparedSections
  * @property {String | undefined} initialFocus
  */
 export default class BaseDialogViewModel extends ViewModel {
-  /** @override */
-  static get TEMPLATE() { return TEMPLATES.application.dialog.base; }
-
   /** @override */
   get clazz() { return BaseDialogViewModel; }
 
@@ -38,22 +30,15 @@ export default class BaseDialogViewModel extends ViewModel {
    * If undefined, then this ViewModel instance may be seen as a "root" level instance. A root level instance 
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
-   * * Default `false`. 
-   * @param {Boolean | undefined} args.isOwner If true, the current user is the owner of the represented document.
-   * * Default `false`. 
-   * @param {Map<String, Object>} args.viewStateSource The data source for view state objects. 
-   * * Default `game.strive.viewStates`. 
-   * @param {Object | undefined} args.document An associated data document. 
-   * @param {String | undefined} args.localizedToolTip A localized text to 
-   * display as a tool tip. 
-   * @param {String | undefined} args.toolTipStyle A style override to attach to the tool tip's DOM element. 
-   * E. g. `text-align: center`
+   * * default `parent.isEditable` or `false`. 
    * @param {Boolean | undefined} args.visible
    * * default `true`
+   * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
+   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
+   * view model are to be shown. 
+   * * default `parent.showSecrets` or `false`
    * 
    * @param {BaseDialog} args.ui A reference to the parent dialog instance. 
-   * @param {Array<DynamicComponent> | undefined} args.sections Defines dynamic 
-   * content to render in the dialog. 
    * @param {String | undefined} args.initialFocus Independent ID of the 
    * child `ViewModel` to put initial focus on. 
    */
@@ -62,16 +47,10 @@ export default class BaseDialogViewModel extends ViewModel {
     ValidationUtil.validateOrThrow(args, ["ui"]);
 
     this.ui = args.ui;
-    this.sections = args.sections ?? [];
-    this.preparedSections = this.sections.map(it => PreparedSection.fromDynamicComponent(it, this));
-    for (const prepared of this.preparedSections) {
-      if (ValidationUtil.isDefined(prepared.viewModel)) {
-        this[prepared.viewModel._id] = prepared.viewModel;
-      }
-    }
     this.initialFocus = args.initialFocus;
   }
 
+  /** @override */
   async activateListeners(html) {
     await super.activateListeners(html);
 

@@ -101,9 +101,10 @@ export const TEMPLATES = {
       },
     },
     dialog: {
-      base: `${basePathApplication}/dialog/base-dialog/base-dialog.hbs`,
+      base_structured: `${basePathApplication}/dialog/base-dialog/structured-dialog/structured-dialog.hbs`,
       uiDebug: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog.hbs`,
       migrator: `${basePathApplication}/dialog/migrator-dialog/migrator-dialog.hbs`,
+      dice_pool_designer: `${basePathApplication}/dialog/dice-pool-designer-dialog/dice-pool-designer-dialog.hbs`,
     },
     component: {
       abilityLevel: `${basePathComponent}/ability-level/ability-level.hbs`,

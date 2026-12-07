@@ -114,11 +114,11 @@ export default class ViewModel {
    * Returns the template this ViewModel is intended for. 
    * @type {String}
    * @abstract
-   * @throws {Error} NotImplementedException - Thrown if not overriden by implementing types. 
+   * @throws {Error} If not overriden by implementing types. 
    * @readonly
    * @static
    */
-  static get TEMPLATE() { throw new Error("NotImplementedException"); }
+  static get TEMPLATE() { throw new Error("Not implemented"); }
   
   /**
    * Internal unique ID of this view model instance.
