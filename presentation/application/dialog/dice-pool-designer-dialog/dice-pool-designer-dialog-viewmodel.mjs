@@ -1,14 +1,15 @@
-import { SheetUtil } from "../../sheet/sheet-utility.mjs";
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../../foundry-interop/foundry-wrapper.mjs";
-import ObservableField from "../../../common/observables/observable-field.mjs";
-import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
-import InputSliderViewModel from "../../component/input-slider/input-slider-viewmodel.mjs";
-import ViewModel from "../../view-model/view-model.mjs";
+import Observable from "../../../../common/observable.mjs"
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs"
+import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs"
+import { SheetUtil } from "../../../util/sheet-utility.mjs"
+import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs"
+import InputSliderViewModel from "../../component/input-slider/input-slider-viewmodel.mjs"
+import { TEMPLATES } from "../../templates.mjs"
+import ViewModel from "../../view-model/view-model.mjs"
 
 export default class DicePoolDesignerDialogViewModel extends ViewModel {
   /** @override */
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.DIALOG_DICE_POOL_DESIGNER; }
+  static get TEMPLATE() { return TEMPLATES.application.dialog.dicePoolDesigner; }
 
   /**
    * @static
@@ -45,10 +46,10 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
    * @property {Number} value.edge The number of faces that misses will be turned 
    * to the next higher face, until they score a hit. 
    * 
-   * @type {Object}
+   * @type {Observable}
    * @private
    */
-  _uiState = new ObservableField({
+  _uiState = new Observable({
     value: {
       dieFaces: 6,
       hitThreshold: 5,
@@ -64,7 +65,7 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
    * @type {JQuery}
    * @private
    */
-  _diceProbabilityTableElement = undefined;
+  #diceProbabilityTableElement = undefined;
 
   /**
    * @param {Object} args 
@@ -271,7 +272,7 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
       },
     });
 
-    this._uiState.onChange(async (_1, _2, newValue) => {
+    this._uiState.onChange.add(async (newValue) => {
       SheetUtil.setElementValue(this.vmHitThreshold.element, newValue.hitThreshold);
       SheetUtil.setElementValue(this.vmHitThresholdSlider.element, newValue.hitThreshold);
       this.vmHitThreshold.max = newValue.dieFaces;
@@ -295,7 +296,7 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
       SheetUtil.setElementValue(this.vmEdgeSlider.element, newValue.edge);
       SheetUtil.setElementValue(this.vmEdge.element, newValue.edge);
 
-      await this._updateTable();
+      await this.#updateTable();
     });
   }
 
@@ -303,22 +304,23 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
   async activateListeners(html) {
     await super.activateListeners(html);
 
-    this._diceProbabilityTableElement = html.find(`#${DicePoolDesignerDialogViewModel.ID_TABLE_ELEMENT}`);
-    await this._updateTable();
+    this.#diceProbabilityTableElement = this.element.find(`#${DicePoolDesignerDialogViewModel.ID_TABLE_ELEMENT}`);
+    await this.#updateTable();
   }
 
   /**
+   * @returns {Promise<void>}
    * @private
-   * 
    * @async
    */
-  async _updateTable() {
+  async #updateTable() {
+    $(this.#diceProbabilityTableElement).html('<span class="flex flex-center" style="min-height: 2rem;"><i class="fas fa-spinner anim-spin font-size-xxl"></i></span>');
     const columnCount = this._uiState.value.obLimit + 1;
 
     const gridStyle = `grid-column: span ${columnCount} / span ${columnCount}; grid-template-columns: repeat(${columnCount}, minmax(0, 1fr));`;
     let newHtmlContent = "";
 
-    const rows = await this._getTableRows();
+    const rows = await this.#getTableRows();
     rows.forEach(row => {
       let rowInnerHtmlContent = "";
       row.forEach(column => {
@@ -328,17 +330,15 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
       newHtmlContent = `${newHtmlContent}${rowHtmlContent}`
     });
 
-    $(this._diceProbabilityTableElement).html(newHtmlContent);
+    $(this.#diceProbabilityTableElement).html(newHtmlContent);
   }
 
   /**
-   * @returns {Array<Array<String | Number>>}
-   * 
+   * @returns {Promise<Array<Array<String | Number>>>}
    * @private
-   * 
    * @async
    */
-  async _getTableRows() {
+  async #getTableRows() {
     const uiState = this._uiState.value;
 
     // Generate first row. 
@@ -360,13 +360,13 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
 
       const totalRolledFaces = [];
       for (let sample = 0; sample < uiState.sampleSize; sample++) {
-        const rolledFaces = await new FoundryWrapper().getEvaluatedDice(uiState.dieFaces, numberOfDice);
+        const rolledFaces = await FoundryWrapper.getEvaluatedDice(uiState.dieFaces, numberOfDice);
         rolledFaces.sort().reverse();
         totalRolledFaces.push(rolledFaces);
       }
 
       for (let ob = 1; ob <= uiState.obLimit; ob++) {
-        const diceResults = await this._analyzeDice({
+        const diceResults = await this.#analyzeDice({
           totalRolledFaces: totalRolledFaces,
           ob: ob,
           hitThreshold: uiState.hitThreshold,
@@ -390,11 +390,6 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
   }
 
   /**
-   * Rolls the given `numberOfDice` dice with `faces` number of faces and returns statistics about 
-   * the results. 
-   * 
-   * Adds automatic hits or misses, if `modifier` is != 0. 
-   * 
    * @param {Object} args 
    * @param {Number} args.ob 
    * @param {Array<Array<Number>>} args.totalRolledFaces 
@@ -402,12 +397,10 @@ export default class DicePoolDesignerDialogViewModel extends ViewModel {
    * @param {Number} args.modifier 
    * @param {Number} args.edge 
    * * default `0`
-   * 
-   * @returns {Object} 
-   * 
+   * @returns {Promise<Object>} 
    * @async
    */
-  async _analyzeDice(args = {}) {
+  async #analyzeDice(args = {}) {
     let totalSuccesses = 0;
     let totalHits = 0;
 

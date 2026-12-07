@@ -1,14 +1,13 @@
+import { DOCUMENT_COLLECTION_SOURCES } from "../../../../business/model/document/document-fetcher/document-collection-source.mjs"
+import DocumentFetcher from "../../../../business/model/document/document-fetcher/document-fetcher.mjs"
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs"
-import TransientBaseCharacterActor from "../../../business/model/document/actor/transient-base-character-actor.mjs"
-import { DOCUMENT_COLLECTION_SOURCES } from "../../../business/model/document/document-fetcher/document-collection-source.mjs"
-import DocumentFetcher from "../../../business/model/document/document-fetcher/document-fetcher.mjs"
-import ObservableField from "../../../common/observables/observable-field.mjs"
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import Observable from "../../../../common/observable.mjs"
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs"
 import ButtonViewModel from "../../component/button/button-viewmodel.mjs"
 import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs"
 import StatefulChoiceOption from "../../component/input-choice/stateful-choice-option.mjs"
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs"
-import SortControlsViewModel from "../../component/sort-controls/sort-controls-viewmodel.mjs"
+import { TEMPLATES } from "../../templates.mjs"
 import ViewModel from "../../view-model/view-model.mjs"
 import DamageFindingHierarchy from "./damage-finding-hierarchy.mjs"
 import DamageFindingListItemViewModel from "./damage-finding-list-item-viewmodel.mjs"
@@ -20,7 +19,7 @@ import DamageHierarchyListItemViewModel from "./damage-hierarchy-list-item-viewm
  */
 export default class DamageDesignerDialogViewModel extends ViewModel {
   /** @override */
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.DIALOG_DICE_POOL_DESIGNER; }
+  static get TEMPLATE() { return TEMPLATES.application.dialog.damageDesigner; }
 
   /**
    * @static
@@ -28,12 +27,6 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
    * @type {String}
    */
   static get ID_TABLE_ELEMENT() { return "table"; }
-
-  /**
-   * @type {String}
-   * @readonly
-   */
-  get sortControlsTemplate() { return SortControlsViewModel.TEMPLATE; }
 
   /**
    * Observable ui state. 
@@ -54,7 +47,7 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
    * @type {Object}
    * @private
    */
-  _uiState = new ObservableField({
+  _uiState = new Observable({
     value: {
       findings: undefined,
       activeListStyling: LIST_STYLING.HIERARCHY,
@@ -139,40 +132,48 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       },
     });
 
-    this.vmSort = new SortControlsViewModel({
+    this.vmSort = new ButtonViewModel({
       id: "vmSort",
       parent: this,
-      options: [
-        new SortingOption({
-          iconHtml: '<i class="ico ico-tags-solid dark"></i>',
-          localizedToolTip: game.i18n.localize("system.general.name.label"),
-          sortingFunc: (a, b) => {
-            return a.name.localeCompare(b.name);
-          },
-        }),
-        new SortingOption({
-          iconHtml: '<i class="ico ico-damage-roll-solid dark"></i>',
-          sortingFunc: (a, b) => {
-            const substitute = this.vmSubstitute.value;
-
-            const minDamageA = a.getComparableDamage(substitute);
-            const minDamageB = b.getComparableDamage(substitute);
-
-            if (minDamageA > minDamageB) {
-              return 1;
-            } else if (minDamageA < minDamageB) {
-              return -1;
-            } else {
-              return 0;
-            }
-          },
-        }),
-      ],
-      compact: true,
-      onSort: (_, provideSortable) => {
-        provideSortable(this);
+      content: '<i class="ico ico-tags-solid dark"></i>',
+      onClick: () => {
+        // 
       },
     });
+    // this.vmSort = new SortControlsViewModel({
+    //   id: "vmSort",
+    //   parent: this,
+    //   options: [
+    //     new SortingOption({
+    //       iconHtml: '<i class="ico ico-tags-solid dark"></i>',
+    //       localizedToolTip: game.i18n.localize("system.general.name.label"),
+    //       sortingFunc: (a, b) => {
+    //         return a.name.localeCompare(b.name);
+    //       },
+    //     }),
+    //     new SortingOption({
+    //       iconHtml: '<i class="ico ico-damage-roll-solid dark"></i>',
+    //       sortingFunc: (a, b) => {
+    //         const substitute = this.vmSubstitute.value;
+
+    //         const minDamageA = a.getComparableDamage(substitute);
+    //         const minDamageB = b.getComparableDamage(substitute);
+
+    //         if (minDamageA > minDamageB) {
+    //           return 1;
+    //         } else if (minDamageA < minDamageB) {
+    //           return -1;
+    //         } else {
+    //           return 0;
+    //         }
+    //       },
+    //     }),
+    //   ],
+    //   compact: true,
+    //   onSort: (_, provideSortable) => {
+    //     provideSortable(this);
+    //   },
+    // });
 
     this.vmSubstitute = new InputNumberSpinnerViewModel({
       id: "vmSubstitute",

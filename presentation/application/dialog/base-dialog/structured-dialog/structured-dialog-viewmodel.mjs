@@ -18,10 +18,10 @@ import BaseDialogViewModel from "../base-dialog-viewmodel.mjs";
  */
 export default class StructuredDialogViewModel extends BaseDialogViewModel {
   /** @override */
-  static get TEMPLATE() { return TEMPLATES.application.dialog.base; }
+  static get TEMPLATE() { return TEMPLATES.application.dialog.baseStructured; }
 
   /** @override */
-  get clazz() { return BaseDialogViewModel; }
+  get clazz() { return StructuredDialogViewModel; }
 
   /**
    * @param {Object} args The arguments object. 
@@ -36,18 +36,10 @@ export default class StructuredDialogViewModel extends BaseDialogViewModel {
    * If undefined, then this ViewModel instance may be seen as a "root" level instance. A root level instance 
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
-   * * Default `false`. 
-   * @param {Boolean | undefined} args.isOwner If true, the current user is the owner of the represented document.
-   * * Default `false`. 
-   * @param {Map<String, Object>} args.viewStateSource The data source for view state objects. 
-   * * Default `game.strive.viewStates`. 
-   * @param {Object | undefined} args.document An associated data document. 
-   * @param {String | undefined} args.localizedToolTip A localized text to 
-   * display as a tool tip. 
-   * @param {String | undefined} args.toolTipStyle A style override to attach to the tool tip's DOM element. 
-   * E. g. `text-align: center`
-   * @param {Boolean | undefined} args.visible
-   * * default `true`
+   * * default `parent.isEditable` or `false`. 
+   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
+   * view model are to be shown. 
+   * * default `parent.showSecrets` or `false`
    * 
    * @param {BaseDialog} args.ui A reference to the parent dialog instance. 
    * @param {String | undefined} args.initialFocus Independent ID of the 

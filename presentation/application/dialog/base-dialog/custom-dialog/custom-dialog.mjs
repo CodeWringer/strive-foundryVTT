@@ -1,5 +1,4 @@
-import BaseDialogViewModel from "../base-dialog/base-dialog-viewmodel.mjs";
-import BaseDialog from "../base-dialog/base-dialog.mjs";
+import BaseDialog from "../base-dialog.mjs";
 
 /**
  * Abstract base class for system-specific custom dialogs. 
@@ -19,15 +18,8 @@ export default class CustomDialog extends BaseDialog {
   get title() { throw new Error("Not implemented"); }
 
   /**
-   * @param {Object} args 
-   */
-  constructor(args = {}) {
-    super(args);
-  }
-
-  /**
    * Returns the `ViewModel` instance for this dialog. 
-   * @returns {BaseDialogViewModel}
+   * @returns {ViewModel}
    * @abstract
    */
   createViewModel() { throw new Error("Not implemented"); }

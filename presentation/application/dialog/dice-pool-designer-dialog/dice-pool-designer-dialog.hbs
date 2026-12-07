@@ -1,11 +1,11 @@
 {{!-- Required context:
 viewModel: DicePoolDesignerDialogViewModel
 --}}
-<section id="{{viewModel.id}}">
+<section id="{{viewModel.id}}" class="font-size-sm" style="overflow: auto;">
   {{!-- Row --}}
   <div class="grid-3col grid-gap-md">
     {{!-- Hit Threshold --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Hit Threshold</span>
       {{> inputSlider viewModel=viewModel.vmHitThresholdSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
@@ -13,7 +13,7 @@ viewModel: DicePoolDesignerDialogViewModel
       </span>
     </div>
     {{!-- Dice Limit --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Dice Limit</span>
       {{> inputSlider viewModel=viewModel.vmDiceLimitSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
@@ -21,7 +21,7 @@ viewModel: DicePoolDesignerDialogViewModel
       </span>
     </div>
     {{!-- Ob Limit --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Ob Limit</span>
       {{> inputSlider viewModel=viewModel.vmObLimitSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
@@ -32,7 +32,7 @@ viewModel: DicePoolDesignerDialogViewModel
   {{!-- Row --}}
   <div class="grid-3col grid-gap-md">
     {{!-- Faces Per Die --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Faces Per Die</span>
       {{> inputSlider viewModel=viewModel.vmFacesSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
@@ -40,7 +40,7 @@ viewModel: DicePoolDesignerDialogViewModel
       </span>
     </div>
     {{!-- Modifier --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Modifier</span>
       {{> inputSlider viewModel=viewModel.vmModifierSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
@@ -48,7 +48,7 @@ viewModel: DicePoolDesignerDialogViewModel
       </span>
     </div>
     {{!-- Sample Size --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Sample Size</span>
       {{> inputSlider viewModel=viewModel.vmSampleSizeSlider cssClass="flex-grow pad-md"}}
       <span class="width-xxl">
@@ -59,20 +59,18 @@ viewModel: DicePoolDesignerDialogViewModel
   {{!-- Row --}}
   <div class="grid-3col grid-gap-md">
     {{!-- Compensation Points --}}
-    <div class="flex flex-row flex-middle sheet-block">
+    <div class="flex flex-row flex-middle">
       <span>Compensation Points</span>
       {{> inputSlider viewModel=viewModel.vmEdgeSlider cssClass="flex-grow pad-md"}}
       <span class="width-md">
         {{> inputNumberSpinner viewModel=viewModel.vmEdge cssClass="max-width-md"}}
       </span>
     </div>
-    {{!--  --}}
-    <div class="flex flex-row flex-middle sheet-block">
-    </div>
-    {{!--  --}}
-    <div class="flex flex-row flex-middle sheet-block">
-    </div>
+    <div class="flex flex-row flex-middle"></div>
+    <div class="flex flex-row flex-middle"></div>
   </div>
   {{!-- Row --}}
-  <div id="predictions-table" class="flex flex-column alternating-rows sheet-block"></div>
+  <div id="predictions-table" class="flex flex-column alternating-rows">
+    <span class="flex flex-center" style="min-height: 2rem;"><i class="fas fa-spinner anim-spin font-size-xxl"></i></span>
+  </div>
 </section>

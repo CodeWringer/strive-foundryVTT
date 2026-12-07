@@ -1,5 +1,7 @@
 import BaseDialogViewModel from "./base-dialog/base-dialog-viewmodel.mjs";
 import BaseDialog from "./base-dialog/base-dialog.mjs";
+import CustomDialog from "./base-dialog/custom-dialog/custom-dialog.mjs";
+import StructuredDialogViewModel from "./base-dialog/structured-dialog/structured-dialog-viewmodel.mjs";
 import ConfirmableModalDialog from "./confirmable-modal-dialog/confirmable-modal-dialog.mjs";
 import MigratorDialogViewModel from "./migrator-dialog/migrator-dialog-viewmodel.mjs";
 import MigratorDialog from "./migrator-dialog/migrator-dialog.mjs";
@@ -14,15 +16,12 @@ import VisibilityChoiceDialog from "./visibility-choice-dialog/visibility-choice
 export const dialog = {
   BaseDialogViewModel: BaseDialogViewModel,
   BaseDialog: BaseDialog,
+  StructuredDialogViewModel: StructuredDialogViewModel,
+  CustomDialog: CustomDialog,
   ModalDialog: ModalDialog,
   ConfirmableModalDialog: ConfirmableModalDialog,
   VisibilityChoiceDialog: VisibilityChoiceDialog,
   UiDebugDialog: UiDebugDialog,
   MigratorDialog: MigratorDialog,
   MigratorDialogViewModel: MigratorDialogViewModel,
-  init: () => {
-    game.strive.showUiDebugDialog = () => {
-      new UiDebugDialog().renderAndAwait(true);
-    };
-  }
 };

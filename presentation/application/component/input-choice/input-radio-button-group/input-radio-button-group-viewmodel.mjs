@@ -1,5 +1,6 @@
-import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import { ValidationUtil } from "../../../../../common/util/validation-utility.mjs";
 import HandlebarsWrapper from "../../../../util/handlebars-wrapper.mjs";
+import { TEMPLATES } from "../../../templates.mjs";
 import ButtonViewModel from "../../button/button-viewmodel.mjs";
 import InputChoiceViewModel from "../input-choice-viewmodel.mjs";
 import StatefulChoiceOption from "../stateful-choice-option.mjs";
@@ -19,7 +20,10 @@ import StatefulChoiceOption from "../stateful-choice-option.mjs";
  */
 export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel {
   /** @override */
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.COMPONENT_INPUT_RADIO_BUTTON_GROUP; }
+  static get TEMPLATE() { return TEMPLATES.application.component.radioButtonGroup; }
+
+  /** @override */
+  get clazz() { return InputRadioButtonGroupViewModel; }
 
   /**
    * Registers the Handlebars partial for this component. 

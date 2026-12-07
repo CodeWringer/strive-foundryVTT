@@ -1,12 +1,12 @@
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
+import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
-import ViewModel from "../../view-model/view-model.mjs";
 
 /**
  * Allows selection of a value from a given range via a knob on a slider. 
  * 
- * @extends ViewModel
+ * @extends InputViewModel
  * 
  * @property {Boolean} isEditable If true, input(s) will be in edit mode. If false, input(s) will be in read-only mode.
  * @property {Function} onChange Callback that is invoked 
@@ -20,7 +20,11 @@ import ViewModel from "../../view-model/view-model.mjs";
  * @property {Number} value 
  */
 export default class InputSliderViewModel extends InputViewModel {
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.COMPONENT_INPUT_SLIDER; }
+  /** @override */
+  static get TEMPLATE() { return TEMPLATES.application.component.slider; }
+
+  /** @override */
+  get clazz() { return InputSliderViewModel; }
 
   /**
    * Registers the Handlebars partial for this component. 

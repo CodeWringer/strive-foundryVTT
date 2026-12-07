@@ -8,13 +8,15 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
  * data, with regard for data mappings. 
  * 
  * @property {Any} value The current value, as cached on the document. 
+ * @property {Any | undefined} default A default value to 
+ * use in case the data base field's value is undefined.
+ * @property {Callbacks} onChange Invoked when the value changes. Arguments: 
+ * * `newValue: Any`
+ * * `oldValue: Any`
  * @property {Document} document
  * @property {String} dataPath Identifies the data field on 
  * the document instance itself. E. g. `"system.bulk"`
  * * Read-only
- * @property {Any | undefined} default A default value to 
- * use in case the data base field's value is undefined.
- * 
  * @method fromDto Maps the data coming from the data base to a 
  * domain object. 
  * Accepts a dto and must return a domain object. Arguments: 
@@ -22,9 +24,6 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
  * @method toDto Maps the current value to data that can be safely 
  * persisted to data base. Arguments: 
  * * `value: Any`
- * @method onChange Adds a handler that is invoked when the value changes. Arguments: 
- * * `newValue: Any`
- * * `oldValue: Any`
  * 
  * @example When `dataClass` extends `SyntheticDocument`:
  * ```JS
@@ -38,20 +37,12 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
  * ```
  */
 export default class DataFieldBridge {
-  get updater() {
-    if (ValidationUtil.isDefined(this.document._updater)) {
-      return this.document._updater;
-    } else {
-      return this.document.getEnhancedDocument()._updater;
-    }
-  }
-
   /**
    * Returns the mapped value obtained through `this.fromDto`, if possible. Otherwise, returns `null`. 
    * @type {Any | null}
    */
   get value() {
-    const buffered = this.updater.getBufferByPath(this.#dataPath);
+    const buffered = this.#updater.getBufferByPath(this.#dataPath);
     if (ValidationUtil.isDefined(buffered)) {
       return this.fromDto(buffered, this.fromDtoArgs);
     } else {
@@ -74,7 +65,7 @@ export default class DataFieldBridge {
   set value(value) {
     const mappedNewValue = this.toDto(value);
     const oldValue = this.value;
-    this.updater.updateByPath(this.#dataPath, mappedNewValue);
+    this.#updater.updateByPath(this.#dataPath, mappedNewValue);
     this.onChange.invoke(value, oldValue);
   }
 
@@ -89,6 +80,20 @@ export default class DataFieldBridge {
    * @readonly
    */
   get dataPath() { return this.#dataPath; }
+
+  /**
+   * Returns the document's updater instance. 
+   * @type {DocumentUpdater}
+   * @readonly
+   * @private
+   */
+  get #updater() {
+    if (ValidationUtil.isDefined(this.document._updater)) {
+      return this.document._updater;
+    } else {
+      return this.document.getEnhancedDocument()._updater;
+    }
+  }
 
   /**
    * @param {Object} args 

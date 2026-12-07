@@ -1,5 +1,5 @@
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
-import ChoiceOption from "./choice-option.mjs";
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
+import ChoiceOption from "../../../model/choice-option.mjs";
 
 /**
  * Represents a choice option for a radio-button or check-box. 

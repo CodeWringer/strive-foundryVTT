@@ -21,6 +21,10 @@ import ListSeparator from "./list/list-separator.mjs";
 import ListItem from "./list/list-item.mjs";
 import TextButtonViewModel from "./text-button/text-button-viewmodel.mjs";
 import { LIST_HEADER_TYPES, ListHeaderType } from "./list/list-header-types.mjs";
+import InputSliderViewModel from "./input-slider/input-slider-viewmodel.mjs";
+import InputRadioButtonGroupViewModel from "./input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs";
+import InputChoiceViewModel from "./input-choice/input-choice-viewmodel.mjs";
+import StatefulChoiceOption from "./input-choice/stateful-choice-option.mjs";
 
 /**
  * Wraps the `presentation.application.component` module. 
@@ -33,7 +37,10 @@ export const component = {
   ButtonDropDownViewModel: ButtonDropDownViewModel,
   InputTextFieldViewModel: InputTextFieldViewModel,
   InputNumberSpinnerViewModel: InputNumberSpinnerViewModel,
+  StatefulChoiceOption: StatefulChoiceOption,
+  InputChoiceViewModel: InputChoiceViewModel,
   InputDropDownViewModel: InputDropDownViewModel,
+  InputRadioButtonGroupViewModel: InputRadioButtonGroupViewModel,
   InputRichTextViewModel: InputRichTextViewModel,
   DynamicComponent: DynamicComponent,
   DynamicComponentRenderResult: DynamicComponentRenderResult,
@@ -51,6 +58,7 @@ export const component = {
   ListItem: ListItem,
   ListHeaderType: ListHeaderType,
   LIST_HEADER_TYPES: LIST_HEADER_TYPES,
+  InputSliderViewModel: InputSliderViewModel,
   /**
    * Initialization, which MUST be called during system setup!
    */
@@ -66,6 +74,7 @@ export const component = {
     InputReferenceViewModel.registerHandlebarsPartial();
     InputImageViewModel.registerHandlebarsPartial();
     AbilityLevelViewModel.registerHandlebarsPartial();
+    InputSliderViewModel.registerHandlebarsPartial();
   },
   /**
    * Initialization to be called during the system's "setup" hook. 

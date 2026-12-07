@@ -11,6 +11,7 @@ import { CompareUtility } from "./util/compare-utility.mjs"
 import { FormulaUtility } from "./util/formula-utility.mjs"
 import ConstantEntry from "./model/constant-entry.mjs"
 import { Callbacks } from "./callbacks.mjs"
+import Observable from "./observable.mjs"
 
 export const common = {
   util: {
@@ -32,4 +33,5 @@ export const common = {
     ConstantEntry: ConstantEntry,
   },
   Callbacks: Callbacks,
+  Observable: Observable,
 };

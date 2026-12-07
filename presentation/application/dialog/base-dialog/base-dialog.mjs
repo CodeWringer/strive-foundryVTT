@@ -16,6 +16,12 @@ import BaseDialogViewModel from "./base-dialog-viewmodel.mjs";
  * * `get id`
  * * `createViewModel()`
  * 
+ * Inheritors _may_ override:
+ * * `static DEFAULT_OPTIONS`
+ * * `close()`
+ * * `_prepareContext()`
+ * * `_postRender()`
+ * 
  * @property {HTMLElement} content
  * @property {HTMLElement} html
  * @property {String} title
@@ -103,6 +109,7 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
   }
 
   /** 
+   * Invoked when the Application is closed. 
    * @override
    * @virtual
    */
@@ -153,6 +160,7 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
    * This method is called *before* the sheet is rendered. 
    * @returns {Object} The enriched context object. 
    * @override 
+   * @virtual
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)
@@ -165,7 +173,11 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     return context;
   }
 
-  /** @override */
+  /**
+   * Invoked once the Application is rendered. 
+   * @override
+   * @virtual
+   */
   async _postRender(context, options) {
     this.#html = $(`#${context.viewModel.id}`).closest("form");
     this.#content = $(this.html).find(".window-content");

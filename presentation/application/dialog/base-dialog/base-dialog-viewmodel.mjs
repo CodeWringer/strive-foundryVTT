@@ -31,9 +31,6 @@ export default class BaseDialogViewModel extends ViewModel {
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
    * * default `parent.isEditable` or `false`. 
-   * @param {Boolean | undefined} args.visible
-   * * default `true`
-   * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
    * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
    * view model are to be shown. 
    * * default `parent.showSecrets` or `false`

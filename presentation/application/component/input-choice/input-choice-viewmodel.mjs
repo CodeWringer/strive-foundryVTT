@@ -7,6 +7,10 @@ import InputViewModel from "../../view-model/input-view-model.mjs";
  * 
  * @extends InputViewModel
  * 
+ * @abstract Inheritors MUST implement:
+ * * `static get TEMPLATE`
+ * * `get clazz`
+ * 
  * @property {String} id Unique ID of this view model instance. 
  * @property {Boolean} isEditable If `true`, input(s) will 
  * be in edit mode. If `false`, will be in read-only mode.
@@ -18,48 +22,65 @@ import InputViewModel from "../../view-model/input-view-model.mjs";
  * 
  * @property {Any | undefined} value The current value. 
  * * Upon change, invokes the `onChange` callback. 
+ * @property {Callbacks} onChange Invoked when the value changes. 
+ * Listeners receive the following arguments: 
+ * * `newValue: {Any}`
+ * * `oldValue: {Any}`
  * 
- * @property {ChoiceOption} value The current value. 
- * @property {Array<ChoiceOption>} options Gets the options available. 
- * * Read-only. 
- * 
- * @method onChange Callback that is invoked when the value changes. 
- * Receives the following arguments: 
- * * `oldValue: {ChoiceOption}`
- * * `newValue: {ChoiceOption}`
- * @method onInput Callback that is invoked when any input is made (by keyboard or mouse or other input device). 
+ * @property {Callbacks} onInput Invoked when any input is made (by keyboard or mouse or other input device). 
  * * `event: {Event}`
  * * `viewModel: {ViewModel}`
- * @method onFocus Callback that is invoked when the input element is focused. 
+ * @property {Callbacks} onFocus Invoked when the input element is focused. 
  * * `event: {Event}`
  * * `viewModel: {ViewModel}`
- * @method onFocusLost Callback that is invoked when the input element is unfocused. 
+ * @property {Callbacks} onFocusLost Invoked when the input element is unfocused. 
  * * `event: {Event}`
  * * `viewModel: {ViewModel}`
  * 
- * @abstract
+ * @property {Array<ChoiceOption>} options The available options. 
  */
 export default class InputChoiceViewModel extends InputViewModel {
+  /** @override */
+  get clazz() { return InputChoiceViewModel; }
+
   /**
-   * @param {Object} args 
+   * @param {Object} args
    * @param {String | undefined} args.id Unique ID of this view model instance. 
+   * @param {ViewModel | undefined} args.parent Parent ViewModel instance of this instance. 
+   * If undefined, then this ViewModel instance may be seen as a "root" level instance. A root level instance 
+   * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If `true`, input(s) will 
    * be in edit mode. If `false`, will be in read-only mode.
    * * default `false`. 
-   * 
-   * @param {String | undefined} args.localizedToolTip A localized text to 
-   * display as a tool tip. 
+   * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
    * 
    * @param {ChoiceOption | undefined} args.value The current value. 
-   * * default is the first option given.
+   * @param {Function | undefined} args.onChange Callback that is invoked 
+   * when the value changes. Receives two arguments: 
+   * * `newValue: {ChoiceOption}`
+   * * `oldValue: {ChoiceOption}`
+   * 
+   * @param {Boolean | undefined} args.autoHandleEvents If `true`, will automatically attach 
+   * event listeners for the input element. This behavior may be undesirable by some inheritors, 
+   * which can disable it by setting this to `false`. 
+   * * default `true`
    * @param {Boolean | undefined} args.suppressAnims If `true`, suppresses animations that would play when 
    * `isEditable` is changed at run-time. Useful for when this component is child to another, which 
    * instead handles the animations. 
-   * @param {Array<ChoiceOption>} args.options The options available to the drop-down. 
-   * @param {Function | undefined} args.onChange Callback that is invoked 
-   * when the value changes. Receives two arguments: 
-   * * `oldValue: {ChoiceOption}`
-   * * `newValue: {ChoiceOption}`
+   * @param {Function | undefined} args.onInput Callback that is invoked when any input is made (by keyboard or mouse or other input device). 
+   * * `event: {Event}`
+   * * `viewModel: {ViewModel}`
+   * @param {Function | undefined} args.onFocus Callback that is invoked when the input element is focused. 
+   * * `event: {Event}`
+   * * `viewModel: {ViewModel}`
+   * @param {Function | undefined} args.onFocusLost Callback that is invoked when the input element is unfocused. 
+   * * `event: {Event}`
+   * * `viewModel: {ViewModel}`
+   * @param {Function | undefined} args.onClick Callback that is invoked when the input element is clicked. 
+   * * `event: {Event}`
+   * * `viewModel: {ViewModel}`
+   * 
+   * @param {Array<ChoiceOption>} args.options The available options. 
    */
   constructor(args = {}) {
     super({

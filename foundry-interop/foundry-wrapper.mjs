@@ -65,15 +65,13 @@ export default class FoundryWrapper {
   /**
    * Uses Foundry's dice roller to roll `number` of dice with `faces` faces and returns 
    * the rolled face results. 
-   * 
    * @param {Number} faces The number of faces on a die. 
    * @param {Number} number The number of dice to roll. 
-   * 
-   * @returns {Array<Number>} The rolled faces. 
-   * 
+   * @returns {Promise<Array<Number>>} The rolled faces. 
+   * @static
    * @async
    */
-  async getEvaluatedDice(faces, number) {
+  static async getEvaluatedDice(faces, number) {
     if (ValidationUtil.isDefined(foundry) && ValidationUtil.isDefined(foundry.dice) && ValidationUtil.isDefined(foundry.dice.terms) && ValidationUtil.isDefined(foundry.dice.terms.Die)) { // Foundry 12
       const rolledDice = await new foundry.dice.terms.Die({ faces: faces, number: number }).evaluate();
 
@@ -93,11 +91,12 @@ export default class FoundryWrapper {
    * @param {Object} options 
    * @param {AudioContext} options.context 
    * @param {Boolean} options.forceBuffer  
-   * 
+   * @returns {Promise<void>}
+   * @static
    * @async
    * @see https://foundryvtt.com/api/v12/classes/foundry.audio.Sound.html#constructor
    */
-  async playSound(soundSrc, options) {
+  static async playSound(soundSrc, options) {
     await new foundry.audio.Sound(soundSrc, options)
       .load({
         autoplay: true,

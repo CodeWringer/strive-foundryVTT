@@ -44,6 +44,9 @@ import ViewModel from "./view-model.mjs";
  * * `viewModel: {ViewModel}`
  */
 export default class InputViewModel extends ValueViewModel {
+  /** @override */
+  get clazz() { return InputViewModel; }
+
   /**
    * Gets or sets the edit-mode of the control. 
    * 
