@@ -51,12 +51,17 @@ export default class BaseDialogViewModel extends ViewModel {
    * @param {Boolean | undefined} args.visible
    * * default `true`
    * 
-   * @param {Array<DynamicComponent> | undefined} args.sections
-   * @param {String | undefined} args.initialFocus
+   * @param {BaseDialog} args.ui A reference to the parent dialog instance. 
+   * @param {Array<DynamicComponent> | undefined} args.sections Defines dynamic 
+   * content to render in the dialog. 
+   * @param {String | undefined} args.initialFocus Independent ID of the 
+   * child `ViewModel` to put initial focus on. 
    */
   constructor(args = {}) {
     super(args);
+    ValidationUtil.validateOrThrow(args, ["ui"]);
 
+    this.ui = args.ui;
     this.sections = args.sections ?? [];
     this.preparedSections = this.sections.map(it => PreparedSection.fromDynamicComponent(it, this));
     for (const prepared of this.preparedSections) {

@@ -10,6 +10,10 @@ import MigratorInitiator from "./business/migration/migrator-initiator.mjs";
 import { GameSystemUserSettings } from "./business/setting/game-system-user-settings.mjs";
 import CustomProseMirrorMenu from "./presentation/application/component/input-rich-text/custom-prose-mirror-menu.mjs";
 import BaseAnimation from "./presentation/animation/base-anim.mjs";
+import MigratorDialog from "./presentation/application/dialog/migrator-dialog/migrator-dialog.mjs";
+import ModalDialog from "./presentation/application/dialog/modal-dialog/modal-dialog.mjs";
+import DynamicComponent from "./presentation/application/component/dynamic-component/dynamic-component.mjs";
+import { StringUtil } from "./common/util/string-utility.mjs";
 
 /* -------------------------------------------- */
 /*  Initialization                              */
@@ -51,6 +55,13 @@ Hooks.once('init', function () {
         this.logger = new common.logging.ConsoleLogger(common.logging.LOG_LEVELS.ERROR);
       }
     },
+
+    /**
+     * Returns the formatted current active version of STRIVE. 
+     * @type {String}
+     * @readonly
+     */
+    get version() { return WorldSystemVersion.get().toString(); },
 
     /**
      * If `true`, rule reminders and explanations will be shown.
@@ -142,31 +153,34 @@ Hooks.once("ready", function () {
 
   if (migrator.isApplicable() === true) {
     if (game.user.isGM === true) {
-      // TODO
-      // new MigratorDialog().render(true);
+      new MigratorDialog().renderAndAwait(true);
     } else {
       // Display warning to non-GM. 
-      // TODO
-      // new PlainDialog({
-      //   localizedTitle: game.i18n.localize("system.migration.titleMigrationRequired"),
-      //   localizedContent: game.i18n.localize("system.migration.migrationRequiredUserWarning"),
-      // }).render(true);
+      new ModalDialog({
+        title: StringUtil.getLoca("system.migration.titleMigrationRequired"),
+        sections: [
+          new DynamicComponent({
+            html: `<p class="warning">${StringUtil.getLoca("system.migration.migrationRequiredUserWarning")}</p>`
+          })
+        ],
+      }).renderAndAwait(true);
     }
   } else {
-    game.strive.logger.verbose("Version up to date - skipping migrations");
+    game.strive.logger.debug("Version up to date - skipping migrations");
     // Ensure the current system version is saved. 
     WorldSystemVersion.set(migrator.finalMigrationVersion);
   }
 
   // Register dev dialogs, if necessary.
   if (game.strive.debug) {
-    window.runMigration = async function (fromVersion) {
+    game.strive.runMigration = async function (fromVersion) {
       // Fake world system version. Without this, migrators might not run. 
       const fakeVersion = VersionCode.fromString(fromVersion);
       await WorldSystemVersion.set(fakeVersion);
 
-      // TODO
-      // new MigratorDialog().render(true);
+      if (game.user.isGM === true) {
+        new MigratorDialog().renderAndAwait(true);
+      }
     };
   }
 });
@@ -244,7 +258,7 @@ Hooks.on("striveSettingChanged", (args) => {
   if (key.includes(GameSystemUserSettings.KEY_TOGGLE_REMINDERS)) {
     game.strive.enableReminders = newValue;
   }
-  
+
   if (key.includes(GameSystemUserSettings.KEY_TOGGLE_UNUSABLE_EXPERTISE_VISIBILITY)) {
     game.strive.enableUnusableExpertiseExpansion = newValue;
   }

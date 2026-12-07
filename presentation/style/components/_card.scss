@@ -1,0 +1,96 @@
+.card {
+  border-radius: $border-radius-md;
+  border-style: solid;
+  border-width: 1px;
+}
+
+.theme-dark {
+  .card {
+    border-color: $c-border-dark;
+  
+    &.success {
+      background-color: $c-state-bg-success-dark;
+      border-color: $c-state-border-success-dark;
+      color: $c-state-success-dark;
+      
+      h1, h2, h3, h4, h5 {
+        color: $c-state-success-dark;
+      }
+    }
+  
+    &.warn {
+      background-color: $c-state-bg-warn-dark;
+      border-color: $c-state-border-warn-dark;
+      color: $c-state-warn-dark;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-warn-dark;
+      }
+    }
+    
+    &.error {
+      background-color: $c-state-bg-error-dark;
+      border-color: $c-state-border-error-dark;
+      color: $c-state-error-dark;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-error-dark;
+      }
+    }
+    
+    &.info {
+      background-color: $c-state-bg-info-dark;
+      border-color: $c-state-border-info-dark;
+      color: $c-state-info-dark;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-info-dark;
+      }
+    }
+  }
+}
+.theme-light {
+  .card {
+    border-color: $c-border-light;
+  
+    &.success {
+      background-color: $c-state-bg-success-light;
+      border-color: $c-state-border-success-light;
+      color: $c-state-success-light;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-success-light;
+      }
+    }
+    
+    &.warn {
+      background-color: $c-state-bg-warn-light;
+      border-color: $c-state-border-warn-light;
+      color: $c-state-warn-light;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-warn-light;
+      }
+    }
+    
+    &.error {
+      background-color: $c-state-bg-error-light;
+      border-color: $c-state-border-error-light;
+      color: $c-state-error-light;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-error-light;
+      }
+    }
+    
+    &.info {
+      background-color: $c-state-bg-info-light;
+      border-color: $c-state-border-info-light;
+      color: $c-state-info-light;
+
+      h1, h2, h3, h4, h5 {
+        color: $c-state-info-light;
+      }
+    }
+  }
+}
