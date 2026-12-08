@@ -7,9 +7,7 @@ cssClass: String | undefined
   <div class="edit-mode">
     {{#> buttonDropDown viewModel=viewModel.vmDropDown}}
       <div class="edit-value flex flex-row">{{!-- Content added dynamically, at run-time --}}</div>
-      {{#if viewModel.showValue}}
       <span class="flex-grow"></span>
-      {{/if}}
       <div class="flex-center">
         <i class="ico ico-triangle-down xs margin-l-md"></i>
       </div>

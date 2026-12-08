@@ -44,7 +44,7 @@ export default class UiDebugDialogSectionViewModel extends ViewModel {
       parent: this,
       content: '<i class="ico ico-edit md"></i>',
       onClick: () => {
-        this.isEditable = true;
+        this.vmDynamic.isEditable = true;
       },
     });
     this.vmSwitchToRead = new ButtonViewModel({
@@ -52,7 +52,7 @@ export default class UiDebugDialogSectionViewModel extends ViewModel {
       parent: this,
       content: '<i class="ico ico-floppy md"></i>',
       onClick: () => {
-        this.isEditable = false;
+        this.vmDynamic.isEditable = false;
       },
     });
   }
@@ -62,7 +62,7 @@ export default class UiDebugDialogSectionViewModel extends ViewModel {
     await super.activateListeners(html);
 
     const result = await this.dynamicComponent.render(this);
-    this[result.viewModel.independentId] = result.viewModel;
+    this.vmDynamic = result.viewModel;
 
     const placeholderElm = this.element.find("> .placeholder");
     placeholderElm.replaceWith(result.rendered);
