@@ -182,7 +182,7 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       max: 10,
     });
 
-    this._uiState.onChange(async (_1, _2, newValue) => {
+    this._uiState.onChange.add(async (newValue) => {
       await this._updateTable(newValue.findings);
     });
   }

@@ -75,6 +75,7 @@ export const component = {
     InputImageViewModel.registerHandlebarsPartial();
     AbilityLevelViewModel.registerHandlebarsPartial();
     InputSliderViewModel.registerHandlebarsPartial();
+    InputRadioButtonGroupViewModel.registerHandlebarsPartial();
   },
   /**
    * Initialization to be called during the system's "setup" hook. 
