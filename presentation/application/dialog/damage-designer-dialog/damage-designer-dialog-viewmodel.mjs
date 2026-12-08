@@ -1,15 +1,14 @@
+import { DOCUMENT_COLLECTION_SOURCES } from "../../../../business/model/document/document-fetcher/document-collection-source.mjs"
+import DocumentFetcher from "../../../../business/model/document/document-fetcher/document-fetcher.mjs"
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs"
-import TransientBaseCharacterActor from "../../../business/model/document/actor/transient-base-character-actor.mjs"
-import { DOCUMENT_COLLECTION_SOURCES } from "../../../business/model/document/document-fetcher/document-collection-source.mjs"
-import DocumentFetcher from "../../../business/model/document/document-fetcher/document-fetcher.mjs"
-import ObservableField from "../../../common/observables/observable-field.mjs"
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import Observable from "../../../../common/observable.mjs"
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs"
 import ButtonViewModel from "../../component/button/button-viewmodel.mjs"
 import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs"
 import StatefulChoiceOption from "../../component/input-choice/stateful-choice-option.mjs"
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs"
-import SortControlsViewModel from "../../component/sort-controls/sort-controls-viewmodel.mjs"
-import ViewModel from "../../view-model/view-model.mjs"
+import { TEMPLATES } from "../../templates.mjs"
+import ViewModel, { ViewModelToolTipDefinition } from "../../view-model/view-model.mjs"
 import DamageFindingHierarchy from "./damage-finding-hierarchy.mjs"
 import DamageFindingListItemViewModel from "./damage-finding-list-item-viewmodel.mjs"
 import { DamageFinding } from "./damage-finding.mjs"
@@ -20,7 +19,7 @@ import DamageHierarchyListItemViewModel from "./damage-hierarchy-list-item-viewm
  */
 export default class DamageDesignerDialogViewModel extends ViewModel {
   /** @override */
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.DIALOG_DICE_POOL_DESIGNER; }
+  static get TEMPLATE() { return TEMPLATES.application.dialog.damageDesigner; }
 
   /**
    * @static
@@ -28,12 +27,6 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
    * @type {String}
    */
   static get ID_TABLE_ELEMENT() { return "table"; }
-
-  /**
-   * @type {String}
-   * @readonly
-   */
-  get sortControlsTemplate() { return SortControlsViewModel.TEMPLATE; }
 
   /**
    * Observable ui state. 
@@ -54,7 +47,7 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
    * @type {Object}
    * @private
    */
-  _uiState = new ObservableField({
+  _uiState = new Observable({
     value: {
       findings: undefined,
       activeListStyling: LIST_STYLING.HIERARCHY,
@@ -84,19 +77,25 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
     this.vmRefresh = new ButtonViewModel({
       id: "vmRefresh",
       parent: this,
-      localizedToolTip: "Refresh",
-      content: '<i class="fas fa-sync-alt"></i>',
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Refresh",
+      }),
+      content: '<i class="ico fas fa-sync-alt md"></i>',
       onClick: (async () => {
-        const findings = await this._getDamageFindings();
-        await this._updateTable(findings);
+        const findings = await this.#getDamageFindings();
+        if (ValidationUtil.isDefined(findings)) {
+          await this.#updateTable(findings);
+        }
       }),
     });
 
     this.vmCollapseAll = new ButtonViewModel({
       id: "vmCollapseAll",
       parent: this,
-      localizedToolTip: "Collapse All",
-      content: '<i class="fas fa-angle-double-up"></i>',
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Collapse All",
+      }),
+      content: '<i class="ico fas fa-angle-double-up md"></i>',
       onClick: (async () => {
         this.hierarchyViewModels.forEach(vm => {
           vm.isExpanded = false;
@@ -106,8 +105,10 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
     this.vmExpandAll = new ButtonViewModel({
       id: "vmExpandAll",
       parent: this,
-      localizedToolTip: "Expand All",
-      content: '<i class="fas fa-angle-double-down"></i>',
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Expand All",
+      }),
+      content: '<i class="ico fas fa-angle-double-down md"></i>',
       onClick: (async () => {
         this.hierarchyViewModels.forEach(vm => {
           vm.isExpanded = true;
@@ -118,12 +119,14 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
     const listSortingOptions = [
       new StatefulChoiceOption({
         value: LIST_STYLING.HIERARCHY,
-        activeHtml: `<i class="ico dark ico-list-hierarchical-solid"></i>`,
+        activeHtml: `<i class="ico md ico-list-tree"></i>`,
         isActive: true,
+        tooltip: "Tree"
       }),
       new StatefulChoiceOption({
         value: LIST_STYLING.FLAT,
-        activeHtml: `<i class="ico dark ico-list-flat-solid"></i>`,
+        activeHtml: `<i class="ico md ico-list-flat"></i>`,
+        tooltip: "Flat list"
       }),
     ];
     this.vmListViewSelection = new InputRadioButtonGroupViewModel({
@@ -131,7 +134,7 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       parent: this,
       options: listSortingOptions,
       value: listSortingOptions.find(it => it.value === this._uiState.value.activeListStyling),
-      onChange: (oldValue, newValue) => {
+      onChange: (newValue) => {
         this._uiState.value = {
           ...this._uiState.value,
           activeListStyling: newValue.value,
@@ -139,38 +142,52 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       },
     });
 
-    this.vmSort = new SortControlsViewModel({
-      id: "vmSort",
+    this.vmSortAsc = new ButtonViewModel({
+      id: "vmSortAsc",
       parent: this,
-      options: [
-        new SortingOption({
-          iconHtml: '<i class="ico ico-tags-solid dark"></i>',
-          localizedToolTip: game.i18n.localize("system.general.name.label"),
-          sortingFunc: (a, b) => {
-            return a.name.localeCompare(b.name);
-          },
-        }),
-        new SortingOption({
-          iconHtml: '<i class="ico ico-damage-roll-solid dark"></i>',
-          sortingFunc: (a, b) => {
-            const substitute = this.vmSubstitute.value;
+      content: '<i class="ico ico-sort-asc md"></i>',
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Sort by damage ascending",
+      }),
+      onClick: () => {
+        this.sort((a, b) => {
+          const substitute = this.vmSubstitute.value;
 
-            const minDamageA = a.getComparableDamage(substitute);
-            const minDamageB = b.getComparableDamage(substitute);
+          const minDamageA = a.getComparableDamage(substitute);
+          const minDamageB = b.getComparableDamage(substitute);
 
-            if (minDamageA > minDamageB) {
-              return 1;
-            } else if (minDamageA < minDamageB) {
-              return -1;
-            } else {
-              return 0;
-            }
-          },
-        }),
-      ],
-      compact: true,
-      onSort: (_, provideSortable) => {
-        provideSortable(this);
+          if (minDamageA > minDamageB) {
+            return 1;
+          } else if (minDamageA < minDamageB) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      },
+    });
+    this.vmSortDesc = new ButtonViewModel({
+      id: "vmSortDesc",
+      parent: this,
+      content: '<i class="ico ico-sort-desc md"></i>',
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Sort by damage descending",
+      }),
+      onClick: () => {
+        this.sort((a, b) => {
+          const substitute = this.vmSubstitute.value;
+
+          const minDamageA = a.getComparableDamage(substitute);
+          const minDamageB = b.getComparableDamage(substitute);
+
+          if (minDamageA > minDamageB) {
+            return -1;
+          } else if (minDamageA < minDamageB) {
+            return 1;
+          } else {
+            return 0;
+          }
+        });
       },
     });
 
@@ -179,20 +196,27 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       parent: this,
       min: 0,
       max: 10,
+      toolTip: new ViewModelToolTipDefinition({
+        localized: "Substitute references with this value",
+      }),
     });
 
-    this._uiState.onChange(async (_1, _2, newValue) => {
-      await this._updateTable(newValue.findings);
+    this._uiState.onChange.add(async (newValue) => {
+      if (ValidationUtil.isDefined(newValue.findings)) {
+        await this.#updateTable(newValue.findings);
+      }
     });
   }
-  
+
   /** @override */
   async activateListeners(html) {
     await super.activateListeners(html);
-    
+
     this._tableElement = html.find(`#${DamageDesignerDialogViewModel.ID_TABLE_ELEMENT}`);
-    const findings = await this._getDamageFindings();
-    await this._updateTable(findings);
+    const findings = await this.#getDamageFindings();
+    if (ValidationUtil.isDefined(findings)) {
+      await this.#updateTable(findings);
+    }
   }
 
   /**
@@ -212,16 +236,16 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
     } else { // Hierarchical view
       this._uiState.value.findings.hierarchy.sort(sortingFunc);
     }
-    this._updateTable(this._uiState.value.findings);
+    this.#updateTable(this._uiState.value.findings);
   }
- 
+
   /**
    * @param {Object} findings 
-   * 
+   * @returns {Promise<void>}
    * @async
    * @private
    */
-  async _updateTable(findings) {
+  async #updateTable(findings) {
     this._uiState.value.findings = findings;
 
     let renderedContent = "";
@@ -272,22 +296,26 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
    * Gathers all skill documents and Expertises and of them returns all 
    * those with at least one damage list. 
    * 
-   * @returns {Object} Properties:
+   * @returns {Promise<Object>} Properties:
    * * `flat: Array<DamageFinding>`
    * * `hierarchy: DamageFindingHierarchy`
-   * 
    * @private
-   * 
    * @async
    */
-  async _getDamageFindings() {
-    const skillDocuments = await new DocumentFetcher().findAll({
-      documentType: "Item",
-      contentType: ITEM_TYPES.skill,
-      source: DOCUMENT_COLLECTION_SOURCES.all,
-      searchEmbedded: true,
-      includeLocked: true,
-    });
+  async #getDamageFindings() {
+    let skillDocuments;
+    try {
+      skillDocuments = await new DocumentFetcher().findAll({
+        documentType: "Item",
+        contentType: ITEM_TYPES.skill,
+        source: DOCUMENT_COLLECTION_SOURCES.all,
+        searchEmbedded: true,
+        includeLocked: true,
+      });
+    } catch (error) {
+      game.strive.logger.warn("There were errors fetching the documents");
+      return undefined;
+    }
 
     const flat = [];
     // Collection -> [actor -> ]skill -> Expertise
@@ -303,10 +331,10 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
       let collectionHierarchy;
       let actorHierarchy;
       if (ValidationUtil.isDefined(SkillDocumentDocument.owningDocument)) { // Skill is embedded on actor. 
-        collectionHierarchy = this._getCollectionHierarchy(rootHierarchy, pack);
-        actorHierarchy = this._getActorHierarchy(collectionHierarchy, SkillDocumentDocument.owningDocument);
+        collectionHierarchy = this.#getCollectionHierarchy(rootHierarchy, pack);
+        actorHierarchy = this.#getActorHierarchy(collectionHierarchy, SkillDocumentDocument.owningDocument);
       } else { // Skill is contained in collection. 
-        collectionHierarchy = this._getCollectionHierarchy(rootHierarchy, pack);
+        collectionHierarchy = this.#getCollectionHierarchy(rootHierarchy, pack);
       }
 
       const skillHierarchy = new DamageFindingHierarchy({
@@ -343,17 +371,17 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
               damage: expertise.damage.concat([]), // Safe-copy
               document: expertise,
             });
-  
+
             flat.push(expertiseDamageFinding);
             skillHierarchy.addFinding(expertiseDamageFinding);
-  
+
             if (ValidationUtil.isDefined(actorHierarchy)) {
               actorHierarchy.addSubHierarchy(skillHierarchy);
               collectionHierarchy.addSubHierarchy(actorHierarchy);
             } else {
               collectionHierarchy.addSubHierarchy(skillHierarchy);
             }
-  
+
             rootHierarchy.addSubHierarchy(collectionHierarchy);
           }
         }
@@ -367,15 +395,12 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
   }
 
   /**
-   * 
    * @param {DamageFindingHierarchy} rootHierarchy 
    * @param {String} packId 
-   * 
-   * @returns {DamageFindingHierarchy}
-   * 
+   * @returns {Promise<DamageFindingHierarchy>}
    * @private
    */
-  _getCollectionHierarchy(rootHierarchy, packId) {
+  #getCollectionHierarchy(rootHierarchy, packId) {
     const collection = rootHierarchy.getSubHierarchy(packId);
     if (ValidationUtil.isDefined(collection)) {
       return collection;
@@ -388,15 +413,12 @@ export default class DamageDesignerDialogViewModel extends ViewModel {
   }
 
   /**
-   * 
    * @param {DamageFindingHierarchy} collectionHierarchy 
    * @param {TransientBaseCharacterActor} actor 
-   * 
-   * @returns {DamageFindingHierarchy}
-   * 
+   * @returns {Promise<DamageFindingHierarchy>}
    * @private
    */
-  _getActorHierarchy(collectionHierarchy, actor) {
+  #getActorHierarchy(collectionHierarchy, actor) {
     const actorHierarchy = collectionHierarchy.getSubHierarchy(actor.id);
     if (ValidationUtil.isDefined(actorHierarchy)) {
       return actorHierarchy;

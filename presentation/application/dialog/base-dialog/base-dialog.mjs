@@ -1,7 +1,6 @@
+import { Callbacks } from "../../../../common/callbacks.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
-import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
-import { TEMPLATES } from "../../templates.mjs";
 import BaseDialogViewModel from "./base-dialog-viewmodel.mjs";
 
 /**
@@ -9,23 +8,24 @@ import BaseDialogViewModel from "./base-dialog-viewmodel.mjs";
  * 
  * @extends ApplicationV2
  * 
- * @abstract Inheritors _should_ override:
- * * To pass the template(s):
- * * * `constructor()` - Override the `sections` argument, to insert the dialog's 
- * actual html content. Override the `title` argument, to pass the dialog's title. 
- * * * Or, if you don't want the sub-viewmodels that requires, and just want to use 
- * your dialog's viewmodel, instead override `static PARTS`
- * * `get id` - give it a unique ID to identify the dialog *type*. Foundry already handles giving 
- * dialog *instances* unique IDs. 
- * * `createViewModel()` - And make it return the `ViewModel` you actually need for your dialog. 
+ * @abstract Inheritors MUST override:
+ * * `static PARTS`
  * 
- * @property {BaseDialogViewModel} viewModel
- * @property {Array<DynamicComponent>} sections The sections that will 
- * be rendered as content of the dialog. 
- * @property {String | undefined} initialFocus
+ * Inheritors _should_ override:
+ * * `get title`
+ * * `get id`
+ * * `createViewModel()`
  * 
- * @method onClose Invoked upon the dialog closing. 
- * Receives this dialog instance as its only argument. 
+ * Inheritors _may_ override:
+ * * `static DEFAULT_OPTIONS`
+ * * `close()`
+ * * `_prepareContext()`
+ * * `_postRender()`
+ * 
+ * @property {HTMLElement} content
+ * @property {HTMLElement} html
+ * @property {String} title
+ * @property {Callbacks} onClose
  */
 export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixin(FoundryWrapper.ApplicationV2) {
   /** @override */
@@ -36,13 +36,6 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     window: {
       resizable: true,
       minimizable: false,
-    },
-  }
-
-  /** @override */
-  static PARTS = {
-    form: {
-      template: TEMPLATES.application.dialog.base,
     },
   }
 
@@ -71,7 +64,11 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
   /** @override */
   get title() { return this._title; }
 
-  /** @override */
+  /**
+   * A unique ID to identify the dialog *type*. Foundry already handles giving 
+   * dialog *instances* unique IDs. 
+   * @override
+   */
   get id() { return "dialog"; }
 
   /**
@@ -83,8 +80,6 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
   /**
    * @param {Object} args 
    * @param {String | undefined} args.title Localized string for the dialog title. 
-   * @param {Array<DynamicComponent> | undefined} args.sections The sections that will 
-   * be rendered as content of the dialog. 
    * @param {String | undefined} args.initialFocus Independent ID of the 
    * child `ViewModel` to put initial focus on. 
    * @param {Function | undefined} args.onClose A function to invoke upon the 
@@ -94,9 +89,10 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     super(args);
 
     this._title = args.title ?? "";
-    this.sections = args.sections ?? [];
     this.initialFocus = args.initialFocus;
-    this.onClose = args.onClose ?? (() => {});
+
+    this.onClose = new Callbacks();
+    this.onClose.add(args.onClose);
   }
 
   /**
@@ -108,12 +104,12 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     return new BaseDialogViewModel({
       ui: this,
       isEditable: true,
-      sections: this.sections,
       initialFocus: this.initialFocus,
     });
   }
 
   /** 
+   * Invoked when the Application is closed. 
    * @override
    * @virtual
    */
@@ -123,7 +119,7 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     if (ValidationUtil.isDefined(this.viewModel)) {
       this.viewModel.dispose();
     }
-    this.onClose(this);
+    this.onClose.invoke(this);
     this.#resolve(this);
   }
 
@@ -164,6 +160,7 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
    * This method is called *before* the sheet is rendered. 
    * @returns {Object} The enriched context object. 
    * @override 
+   * @virtual
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)
@@ -176,7 +173,11 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
     return context;
   }
 
-  /** @override */
+  /**
+   * Invoked once the Application is rendered. 
+   * @override
+   * @virtual
+   */
   async _postRender(context, options) {
     this.#html = $(`#${context.viewModel.id}`).closest("form");
     this.#content = $(this.html).find(".window-content");

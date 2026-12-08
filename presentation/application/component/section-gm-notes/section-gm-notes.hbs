@@ -3,7 +3,7 @@ viewModel: {GmNotesViewModel}
 cssClass: {undefined | String}
 --}}
 <section id="{{viewModel.id}}" class="fill{{#if cssClass}} {{cssClass}}{{/if}}">
-  <div class="sheet-block fill">
+  <div class="fill">
     {{> inputRichText viewModel=viewModel.vmRtGmNotes }}
   </div>
 </section>

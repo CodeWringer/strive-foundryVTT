@@ -1,3 +1,4 @@
+import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ModalDialog from "../modal-dialog/modal-dialog.mjs";
 import MigratorDialogViewModel from "./migrator-dialog-viewmodel.mjs";
@@ -36,7 +37,7 @@ export default class MigratorDialog extends ModalDialog {
     super({
       ...args,
       easyDismissal: false,
-      title: game.i18n.localize("system.migration.title"),
+      title: StringUtil.getLoca("system.migration.title"),
     });
   }
 

@@ -1,8 +1,6 @@
-import Expertise from "../../../business/model/document/item/skill/expertise.mjs"
-import SkillDocument from "../../../business/model/document/item/skill/transient-skill.mjs"
-import AtReferencer from "../../../business/search/at-referencer.mjs"
-import DamageAndType from "../../../business/ruleset/skill/damage-and-type.mjs"
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import DamageAndType from "../../../../business/model/domain/skill/damage-and-type.mjs";
+import AtReferencer from "../../../../business/search/at-referencer.mjs";
+import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 
 /**
  * Represents a skill or Expertise which has at least one damage formula defined. 

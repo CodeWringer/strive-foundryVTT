@@ -47,6 +47,9 @@ import ViewModel from "./view-model.mjs";
  * * `oldValue: {Any}`
  */
 export default class ValueViewModel extends ViewModel {
+  /** @override */
+  get clazz() { return ValueViewModel; }
+
   /**
    * @type {Any}
    * @private

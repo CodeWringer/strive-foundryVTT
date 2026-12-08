@@ -1,33 +1,21 @@
 {{!-- Required context:
 viewModel: DamageDesignerDialogViewModel
 --}}
-<section id="{{viewModel.id}}">
-  <div class="flex flex-row flex-middle auto-margin-h sheet-block">
-    <span class="sheet-block">
-      {{> button viewModel=viewModel.vmRefresh }}
-    </span>
-    <span class="flex flex-row sheet-block auto-border-r-sm">
-      <span>
-        {{> button viewModel=viewModel.vmCollapseAll }}
-      </span>
-      <span>
-        {{> button viewModel=viewModel.vmExpandAll }}
-      </span>
-    </span>
-    <span class="flex flex-row auto-margin-h-md sheet-block auto-border-r-sm">
-      {{#with viewModel.sortControlsTemplate as |template|}}
-        {{> (template) viewModel=../viewModel.vmSort }}
-      {{/with}}
-      <div class="flex flex-row flex-middle">
-        <span>Substitute</span>
-        <div class="width-md">
-          {{> inputNumberSpinner viewModel=viewModel.vmSubstitute cssClass="max-width-md" }}
-        </div>
-      </div>
-    </span>
-    <span class="flex flex-row auto-margin-h-md sheet-block auto-border-r-sm">
-      {{> inputRadioButtonGroup viewModel=viewModel.vmListViewSelection }}
-    </span>
+<section id="{{viewModel.id}}" class="font-size-sm" style="overflow: auto;">
+  <div class="flex flex-row flex-middle">
+    {{> button viewModel=viewModel.vmRefresh cssClass="" }}
+    <span class="v-divider"></span>
+    {{> inputRadioButtonGroup viewModel=viewModel.vmListViewSelection cssClass="" }}
+    {{> button viewModel=viewModel.vmCollapseAll cssClass="margin-l-md" }}
+    {{> button viewModel=viewModel.vmExpandAll cssClass="margin-l-md" }}
+    <span class="v-divider"></span>
+    {{> button viewModel=viewModel.vmSortAsc cssClass="" }}
+    {{> button viewModel=viewModel.vmSortDesc cssClass="margin-l-md" }}
+    <span class="v-divider"></span>
+    <div class="flex flex-row flex-middle">
+      <span class="margin-r-md">Substitute</span>
+      {{> inputNumberSpinner viewModel=viewModel.vmSubstitute cssClass="max-width-md" }}
+    </div>
   </div>
   <div class="damage-finding-header damage-list flex flex-row flex-middle pad-md">
     <span>Skill / Expertise</span>

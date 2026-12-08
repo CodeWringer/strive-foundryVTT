@@ -101,9 +101,11 @@ export const TEMPLATES = {
       },
     },
     dialog: {
-      base: `${basePathApplication}/dialog/base-dialog/base-dialog.hbs`,
+      baseStructured: `${basePathApplication}/dialog/base-dialog/structured-dialog/structured-dialog.hbs`,
       uiDebug: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog.hbs`,
       migrator: `${basePathApplication}/dialog/migrator-dialog/migrator-dialog.hbs`,
+      dicePoolDesigner: `${basePathApplication}/dialog/dice-pool-designer-dialog/dice-pool-designer-dialog.hbs`,
+      damageDesigner: `${basePathApplication}/dialog/damage-designer-dialog/damage-designer-dialog.hbs`,
     },
     component: {
       abilityLevel: `${basePathComponent}/ability-level/ability-level.hbs`,
@@ -113,7 +115,9 @@ export const TEMPLATES = {
       textButton: `${basePathComponent}/text-button/text-button.hbs`,
       numberSpinner: `${basePathComponent}/input-number-spinner/input-number-spinner.hbs`,
       splitNumberSpinner: `${basePathComponent}/input-split-number-spinner/input-split-number-spinner.hbs`,
+      slider: `${basePathComponent}/input-slider/input-slider.hbs`,
       dropDown: `${basePathComponent}/input-choice/input-dropdown/input-dropdown.hbs`,
+      radioButtonGroup: `${basePathComponent}/input-choice/input-radio-button-group/input-radio-button-group.hbs`,
       richText: {
         main: `${basePathComponent}/input-rich-text/input-rich-text.hbs`,
         lazy: `${basePathComponent}/input-rich-text/input-rich-text-lazy-content.hbs`,

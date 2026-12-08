@@ -1,18 +1,29 @@
-import BaseDialog from "../base-dialog/base-dialog.mjs";
+import { TEMPLATES } from "../../templates.mjs";
+import CustomDialog from "../base-dialog/custom-dialog/custom-dialog.mjs";
 import DicePoolDesignerDialogViewModel from "./dice-pool-designer-dialog-viewmodel.mjs";
 
 /**
  * A dialog to discover dice probabilities and dice pool distribution curves. 
  */
-export default class DicePoolDesignerDialog extends BaseDialog {
+export default class DicePoolDesignerDialog extends CustomDialog {
   /** @override */
-  get template() { return game.strive.const.TEMPLATES.DIALOG_DICE_POOL_DESIGNER; }
+  static PARTS = {
+    form: {
+      template: TEMPLATES.application.dialog.dicePoolDesigner,
+    },
+  }
 
   /** @override */
-  get title() { return "Dice Pool Designer"; }
+  static DEFAULT_OPTIONS = {
+    ...super.DEFAULT_OPTIONS,
+    position: { width: 1200, height: 800, },
+  }
 
   /** @override */
   get id() { return "dice-pool-designer-dialog"; }
+
+  /** @override */
+  get title() { return "Dice Pool Designer"; }
 
   /** @override */
   createViewModel() {

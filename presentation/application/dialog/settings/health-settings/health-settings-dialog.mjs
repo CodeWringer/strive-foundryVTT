@@ -1,6 +1,4 @@
 import HealthStatesSettingsDialogViewModel from "./health-settings-dialog-viewmodel.mjs";
-import { SYSTEM_ID } from "../../../../../system-id.mjs";
-import FoundryWrapper from "../../../../../foundry-interop/foundry-wrapper.mjs";
 import { GameSystemWorldSettings } from "../../../../../business/setting/game-system-world-settings.mjs";
 
 /**
@@ -9,17 +7,11 @@ import { GameSystemWorldSettings } from "../../../../../business/setting/game-sy
  * @extends FormApplication
  */
 export default class HealthStatesSettingsDialog extends FormApplication {
-  /**
-   * @returns {Object}
-   * @override
-   * @virtual
-   */
-  static get defaultOptions() {
-    return new FoundryWrapper().mergeObject(super.defaultOptions, {
-      classes: [SYSTEM_ID, "sheet"],
-      width: 600,
-      height: 480,
-    });
+
+  /** @override */
+  static DEFAULT_OPTIONS = {
+    ...super.DEFAULT_OPTIONS,
+    position: { width: 600, height: 480, },
   }
 
   /**

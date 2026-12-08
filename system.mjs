@@ -14,6 +14,9 @@ import MigratorDialog from "./presentation/application/dialog/migrator-dialog/mi
 import ModalDialog from "./presentation/application/dialog/modal-dialog/modal-dialog.mjs";
 import DynamicComponent from "./presentation/application/component/dynamic-component/dynamic-component.mjs";
 import { StringUtil } from "./common/util/string-utility.mjs";
+import UiDebugDialog from "./presentation/application/dialog/ui-debug-dialog/ui-debug-dialog.mjs";
+import DicePoolDesignerDialog from "./presentation/application/dialog/dice-pool-designer-dialog/dice-pool-designer-dialog.mjs";
+import DamageDesignerDialog from "./presentation/application/dialog/damage-designer-dialog/damage-designer-dialog.mjs";
 
 /* -------------------------------------------- */
 /*  Initialization                              */
@@ -181,6 +184,16 @@ Hooks.once("ready", function () {
       if (game.user.isGM === true) {
         new MigratorDialog().renderAndAwait(true);
       }
+    };
+
+    game.strive.showUiDebugDialog = () => {
+      new UiDebugDialog().renderAndAwait(true);
+    };
+    game.strive.showDiceDialog = () => {
+      new DicePoolDesignerDialog().renderAndAwait(true);
+    };
+    game.strive.showDamageDialog = () => {
+      new DamageDesignerDialog().renderAndAwait(true);
     };
   }
 });

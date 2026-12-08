@@ -4,7 +4,7 @@ cssClass: String | undefined
 --}}
 <div 
   id="{{viewModel.id}}" 
-  class="combat-tracker-grit-points flex flex-row flex-wrap flex-gap-sm flex-middle sheet-block{{#if viewModel.shouldBeVisible}}{{else}} hidden{{/if}}{{#if cssClass}} {{cssClass}}{{/if}}"
+  class="combat-tracker-grit-points flex flex-row flex-wrap flex-gap-sm flex-middle{{#if viewModel.shouldBeVisible}}{{else}} hidden{{/if}}{{#if cssClass}} {{cssClass}}{{/if}}"
   data-tooltip="COMBAT.GritPoints"
   >
   <a id="{{viewModel.id}}-grit-point-0" class="icon-with-centered-label" style="width: 26px; height: 26px;">
