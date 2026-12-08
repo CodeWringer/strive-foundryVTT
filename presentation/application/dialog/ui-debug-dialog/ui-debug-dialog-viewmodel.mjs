@@ -1,7 +1,7 @@
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import ChoiceOption from "../../../model/choice-option.mjs";
+import ButtonViewModel from "../../component/button/button-viewmodel.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
-import GradedEffectListViewModel from "../../component/graded-effect/graded-effect-list-viewmodel.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
 import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs";
 import StatefulChoiceOption from "../../component/input-choice/stateful-choice-option.mjs";
@@ -9,6 +9,7 @@ import InputImageViewModel from "../../component/input-image/input-image-viewmod
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import InputSliderViewModel from "../../component/input-slider/input-slider-viewmodel.mjs";
 import InputSplitNumberSpinnerViewModel from "../../component/input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
 import InputTextFieldViewModel from "../../component/input-textfield/input-textfield-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs";
@@ -58,8 +59,28 @@ export default class UiDebugDialogViewModel extends ViewModel {
       }),
     ];
     this._vmRadioGroupValue = radioGroupOptions[0];
+    this._vmSliderValue = 3;
 
     this.sections = [
+      new UiDebugDialogSectionViewModel({
+        id: "vmButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonViewModel.TEMPLATE,
+          cssClass: "flex-grow",
+          viewModelFactory: (parent) => {
+            return new ButtonViewModel({
+              id: "vmButton",
+              parent: parent,
+              content: '<i class="fas fa-plus"></i>',
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Button",
+              }),
+            });
+          },
+        }),
+      }),
       new UiDebugDialogSectionViewModel({
         id: "vmTextField",
         parent: this,
@@ -223,28 +244,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         }),
       }),
       new UiDebugDialogSectionViewModel({
-        id: "vmGradedEffects",
-        parent: this,
-        dynamicComponent: new DynamicComponent({
-          template: GradedEffectListViewModel.TEMPLATE,
-          cssClass: "flex-grow",
-          viewModelFactory: (parent) => {
-            return new GradedEffectListViewModel({
-              id: "vmGradedEffects",
-              parent: parent,
-              value: this._vmGradedEffectsValue,
-              isEditable: false,
-              toolTip: new ViewModelToolTipDefinition({
-                localized: "Graded Effects",
-              }),
-              onChange: (newValue) => {
-                this._vmGradedEffectsValue = newValue;
-              },
-            });
-          }
-        }),
-      }),
-      new UiDebugDialogSectionViewModel({
         id: "vmRadioGroup",
         parent: this,
         dynamicComponent: new DynamicComponent({
@@ -262,6 +261,30 @@ export default class UiDebugDialogViewModel extends ViewModel {
               }),
               onChange: (newValue) => {
                 this._vmRadioGroupValue = newValue;
+              },
+            });
+          }
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmSlider",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: InputSliderViewModel.TEMPLATE,
+          cssClass: "flex-grow",
+          viewModelFactory: (parent) => {
+            return new InputSliderViewModel({
+              id: "vmSlider",
+              parent: parent,
+              value: this._vmSliderValue,
+              min: 0,
+              max: 10,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Slider",
+              }),
+              onChange: (newValue) => {
+                this._vmSliderValue = newValue;
               },
             });
           }
