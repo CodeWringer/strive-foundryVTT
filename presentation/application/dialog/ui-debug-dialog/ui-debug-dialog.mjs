@@ -18,7 +18,7 @@ export default class UiDebugDialog extends BaseDialog {
   /** @override */
   static PARTS = {
     form: {
-      template: TEMPLATES.application.dialog.uiDebug,
+      template: TEMPLATES.application.dialog.uiDebug.dialog,
     },
   }
   

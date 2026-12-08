@@ -2,7 +2,6 @@ import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs"
 import ViewModel from "../../view-model/view-model.mjs"
 import DynamicComponent from "../dynamic-component/dynamic-component.mjs";
-import PreparedSection from "../dynamic-component/prepared-section.mjs";
 
 /**
  * A composable row of a dynamic number of components. 
@@ -44,11 +43,34 @@ export default class RowViewModel extends ViewModel {
     super(args);
 
     this.sections = args.sections ?? [];
-    this.preparedSections = this.sections.map(it => PreparedSection.fromDynamicComponent(it, this));
-    for (const prepared of this.preparedSections) {
-      if (ValidationUtil.isDefined(prepared.viewModel)) {
-        this[prepared.viewModel._id] = prepared.viewModel;
+  }
+
+  /** @override */
+  async activateListeners(html) {
+    await super.activateListeners(html);
+
+    await this.#renderSections();
+    for (const section of this.renderedSections) {
+      const sectionElm = this.element.find(`#${section.viewModel.id}`);
+      await section.viewModel.activateListeners(sectionElm);
+    }
+  }
+
+  /**
+   * @returns {Promise<void>}
+   * @async
+   */
+  async #renderSections() {
+    this.renderedSections = [];
+    for (const section of this.sections) {
+      const result = await section.render(this);
+      this.renderedSections.push(result);
+
+      if (ValidationUtil.isDefined(result.viewModel)) {
+        this[result.viewModel.independentId] = result.viewModel;
       }
+     
+      this.element.append(result.rendered);
     }
   }
 }
