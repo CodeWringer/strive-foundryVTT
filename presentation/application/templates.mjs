@@ -102,7 +102,10 @@ export const TEMPLATES = {
     },
     dialog: {
       baseStructured: `${basePathApplication}/dialog/base-dialog/structured-dialog/structured-dialog.hbs`,
-      uiDebug: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog.hbs`,
+      uiDebug: {
+        dialog: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog.hbs`,
+        section: `${basePathApplication}/dialog/ui-debug-dialog/ui-debug-dialog-section.hbs`,
+      },
       migrator: `${basePathApplication}/dialog/migrator-dialog/migrator-dialog.hbs`,
       dicePoolDesigner: `${basePathApplication}/dialog/dice-pool-designer-dialog/dice-pool-designer-dialog.hbs`,
       damageDesigner: `${basePathApplication}/dialog/damage-designer-dialog/damage-designer-dialog.hbs`,

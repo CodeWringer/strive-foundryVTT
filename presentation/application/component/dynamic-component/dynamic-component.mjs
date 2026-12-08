@@ -60,6 +60,12 @@ export default class DynamicComponent {
   }
 }
 
+/**
+ * The result of a `DynamicComponent.render` call. 
+ * @property {String} rendered The rendered HTML. 
+ * @property {ViewModel | undefined} viewModel The `ViewModel` instance 
+ * associated with the `rendered` HTML. 
+ */
 export class DynamicComponentRenderResult {
   /**
    * @param {Object} args 

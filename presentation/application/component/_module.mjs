@@ -4,7 +4,6 @@ import InputDropDownViewModel from "./input-choice/input-dropdown/input-dropdown
 import InputNumberSpinnerViewModel from "./input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputRichTextViewModel from "./input-rich-text/input-rich-text-viewmodel.mjs";
 import InputTextFieldViewModel from "./input-textfield/input-textfield-viewmodel.mjs";
-import PreparedSection from "./dynamic-component/prepared-section.mjs";
 import RowViewModel from "./row/row-viewmodel.mjs";
 import CustomProseMirrorMenu from "./input-rich-text/custom-prose-mirror-menu.mjs";
 import InputReferenceViewModel from "./input-reference/input-reference-viewmodel.mjs";
@@ -30,7 +29,6 @@ import StatefulChoiceOption from "./input-choice/stateful-choice-option.mjs";
  * Wraps the `presentation.application.component` module. 
  */
 export const component = {
-  PreparedSection: PreparedSection,
   ButtonViewModel: ButtonViewModel,
   TextButtonViewModel: TextButtonViewModel,
   DropDownOption: DropDownOption,
