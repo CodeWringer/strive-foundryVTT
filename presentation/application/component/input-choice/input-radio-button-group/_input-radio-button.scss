@@ -4,9 +4,6 @@
   >.edit-mode {
     background-color: unset;
     border: unset;
-    min-height: unset;
-    line-height: unset;
-    font-size: unset;
 
     &:hover,
     &:focus,
@@ -23,10 +20,9 @@
         cursor: default;
       }
     }
-
-    &:last-child>label {
-      border-right: none;
-    }
+  }
+  >.read-mode {
+    align-items: stretch;
   }
 
   input.radio-button {
@@ -34,21 +30,48 @@
   }
 }
 
-
 .theme-dark {
   .strive.input.radio-button-group {
-    border: 1px solid $c-border-dark;
-    background: $c-bg-input-dark;
+    border: 1px solid $c-border-dark-secondary;
+    background-color: $c-bg-input-dark;
 
     >.edit-mode {
       >label {
+        background-color: $c-bg-input-dark;
         border-right: 1px solid $c-border-dark-secondary;
         color: $c-text-dark-disabled;
   
         &.active {
-          background: $c-bg-input-focus-dark;
+          background-color: $c-bg-input-focus-dark;
           text-shadow: 0 0 10px $c-text-dark-highlight;
           color: $c-text-dark;
+        }
+        &:last-child {
+          border-right: none;
+        }
+        &.interactible {
+          &:hover,
+          &:focus,
+          &:focus-within {
+            background-color: $c-bg-input-focus-dark;
+            color: $c-text-dark-highlight;
+            text-shadow: 0 0 0.3rem $c-bg-themed;
+            filter: drop-shadow(0 0 4px $c-bg-themed);
+          }
+        }
+      }
+    }
+    >.read-mode {
+      >span {
+        border-right: 1px solid $c-border-dark-secondary;
+
+        &.active {
+          background-color: $c-bg-input-focus-dark;
+          text-shadow: 0 0 10px $c-text-dark-highlight;
+          color: $c-text-dark;
+        }
+        &:last-child {
+          border-right: none;
         }
       }
     }
@@ -57,18 +80,46 @@
 
 .theme-light {
   .strive.input.radio-button-group {
-    border: 1px solid $c-border-light;
-    background: $c-bg-input-light;
+    border: 1px solid $c-border-light-secondary;
+    background-color: $c-bg-input-light;
 
     >.edit-mode {
       >label {
+        background-color: $c-bg-input-light;
         border-right: 1px solid $c-border-light-secondary;
         color: $c-text-light-disabled;
   
         &.active {
-          background: $c-bg-input-focus-light;
+          background-color: $c-bg-input-focus-light;
           text-shadow: 0 0 10px $c-text-light-highlight;
           color: $c-text-light;
+        }
+        &:last-child {
+          border-right: none;
+        }
+        &.interactible {
+          &:hover,
+          &:focus,
+          &:focus-within {
+            background-color: $c-bg-input-focus-light;
+            color: $c-text-light-highlight;
+            text-shadow: 0 0 0.3rem $c-bg-themed;
+            filter: drop-shadow(0 0 4px $c-bg-themed);
+          }
+        }
+      }
+    }
+    >.read-mode {
+      >span {
+        border-right: 1px solid $c-border-light-secondary;
+
+        &.active {
+          background-color: $c-bg-input-focus-light;
+          text-shadow: 0 0 10px $c-text-light-highlight;
+          color: $c-text-light;
+        }
+        &:last-child {
+          border-right: none;
         }
       }
     }

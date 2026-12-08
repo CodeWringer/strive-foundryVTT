@@ -1,7 +1,10 @@
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import ChoiceOption from "../../../model/choice-option.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
+import GradedEffectListViewModel from "../../component/graded-effect/graded-effect-list-viewmodel.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
+import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs";
+import StatefulChoiceOption from "../../component/input-choice/stateful-choice-option.mjs";
 import InputImageViewModel from "../../component/input-image/input-image-viewmodel.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
@@ -43,6 +46,18 @@ export default class UiDebugDialogViewModel extends ViewModel {
     this._vmReferenceValue = null;
     this._vmRichTextValue = "";
     this._vmImgValue = "systems/strive/presentation/image/health-condition-light.svg";
+    this._vmGradedEffectsValue = [];
+    const radioGroupOptions = [
+      new StatefulChoiceOption({
+        value: "option-1",
+        activeHtml: '<i class="ico ico-sort-asc md"></i>',
+      }),
+      new StatefulChoiceOption({
+        value: "option-2",
+        activeHtml: '<i class="ico ico-sort-desc md"></i>',
+      }),
+    ];
+    this._vmRadioGroupValue = radioGroupOptions[0];
 
     this.sections = [
       new UiDebugDialogSectionViewModel({
@@ -207,7 +222,53 @@ export default class UiDebugDialogViewModel extends ViewModel {
           }
         }),
       }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmGradedEffects",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: GradedEffectListViewModel.TEMPLATE,
+          cssClass: "flex-grow",
+          viewModelFactory: (parent) => {
+            return new GradedEffectListViewModel({
+              id: "vmGradedEffects",
+              parent: parent,
+              value: this._vmGradedEffectsValue,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Graded Effects",
+              }),
+              onChange: (newValue) => {
+                this._vmGradedEffectsValue = newValue;
+              },
+            });
+          }
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmRadioGroup",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: InputRadioButtonGroupViewModel.TEMPLATE,
+          cssClass: "flex-grow",
+          viewModelFactory: (parent) => {
+            return new InputRadioButtonGroupViewModel({
+              id: "vmRadioGroup",
+              parent: parent,
+              value: this._vmRadioGroupValue,
+              options: radioGroupOptions,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Radio Button Group",
+              }),
+              onChange: (newValue) => {
+                this._vmRadioGroupValue = newValue;
+              },
+            });
+          }
+        }),
+      }),
     ];
+
     for (const section of this.sections) {
       this[section.independentId] = section;
     }

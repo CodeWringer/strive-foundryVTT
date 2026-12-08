@@ -1,10 +1,12 @@
 {{!-- Required context:
 viewModel: UiDebugDialogViewModel
 --}}
-<section id="{{viewModel.id}}" class="strive flex flex-column">
+<section id="{{viewModel.id}}" class="strive flex flex-column" style="overflow: auto;">
   {{#each viewModel.sections as |section|}}
+  <div class="pad-md border-b-sm">
   {{#with section.clazz.TEMPLATE as |template| }}
     {{> (template) viewModel=section }}
   {{/with}}
+  </div>
   {{/each}}
 </section>
