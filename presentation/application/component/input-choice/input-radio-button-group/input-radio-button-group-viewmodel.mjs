@@ -1,6 +1,7 @@
 import { ValidationUtil } from "../../../../../common/util/validation-utility.mjs";
 import HandlebarsWrapper from "../../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../../templates.mjs";
+import { ViewModelToolTipDefinition } from "../../../view-model/view-model.mjs";
 import ButtonViewModel from "../../button/button-viewmodel.mjs";
 import InputChoiceViewModel from "../input-choice-viewmodel.mjs";
 import StatefulChoiceOption from "../stateful-choice-option.mjs";
@@ -35,6 +36,34 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
   }
 
   /**
+   * Returns the current value. 
+   * 
+   * @type {ChoStatefulChoiceOptioniCe}
+   */
+  get value() { return super.value; }
+  /**
+   * Sets the current value. 
+   * 
+   * @param {StatefulChoiceOption} newValue
+   */
+  set value(newValue) {
+    super.value = newValue;
+
+    for (const mappedChoice of this._mappedOptions) {
+      mappedChoice.vm.element.removeClass("active");
+    }
+
+    const mappedChoice = this._mappedOptions.find(it => it.vm.independentId === newValue.value);
+    mappedChoice.vm.element.addClass("active");
+  }
+
+  /**
+   * @type {Array<Object>}
+   * @protected
+   */
+  _mappedOptions = [];
+
+  /**
    * @param {Object} args
    * @param {Array<StatefulChoiceOption>} args.options The options available to the radio button group. 
    * @param {StatefulChoiceOption | undefined} args.value The current value. 
@@ -56,7 +85,9 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
         vm: new ButtonViewModel({
           id: choice.value,
           parent: this,
-          localizedToolTip: choice.tooltip,
+          toolTip: ValidationUtil.isDefined(choice.tooltip) ? new ViewModelToolTipDefinition({
+            localized: choice.tooltip,
+          }) : undefined,
           onClick: () => {
             this.value = choice;
           },

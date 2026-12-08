@@ -8,6 +8,8 @@
   input[type=datetime-local],
   input[type=search],
   input[type=file],
+  input[type=radio],
+  input[type=checkbox],
   select {
     height: unset;
     line-height: unset;
@@ -19,6 +21,11 @@
     outline: unset;
     user-select: text;
     transition: unset;
+
+    &::after,
+    &::before {
+      content: unset;
+    }
   }
 
   h1,
