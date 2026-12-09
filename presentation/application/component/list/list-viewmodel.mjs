@@ -547,7 +547,7 @@ export default class ListViewModel extends ViewModel {
 
     // Map SearchItems
     const searchItems = this.#listItemViewModels.map(viewModel => new SearchItem({
-      id: viewModel.independentId,
+      id: viewModel.id,
       term: this.toSearchableTerm(viewModel.item),
     }));
 
@@ -560,7 +560,7 @@ export default class ListViewModel extends ViewModel {
 
     // Filter
     searchResults.forEach(searchResult => {
-      const viewModel = this.#listItemViewModels.find(it => it.independentId === searchResult.id);
+      const viewModel = this.#listItemViewModels.find(it => it.id === searchResult.id);
 
       if (searchResult.score < 1 && viewModel.visible) {
         new FadeAnim({

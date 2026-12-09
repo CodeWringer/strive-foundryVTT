@@ -99,9 +99,6 @@ import ViewState from "./view-state.mjs";
  * display as a tool tip. 
  * @property {Boolean} showReminders Returns `true`, if rule reminders are enabled. 
  * * Read-only
- * @property {Boolean} showSecrets Returns `true`, if GM or user-specific secrets contained by this 
- * view model are to be shown. 
- * * Read-only
  * @property {JQuery} element Returns a JQuery-wrapped HTMLElement whose id attribute corresponds to `this.id`. 
  * Note: Only available **after** the *first* call to `activateListeners`! 
  * * Read-only
@@ -119,14 +116,22 @@ export default class ViewModel {
    * @static
    */
   static get TEMPLATE() { throw new Error("Not implemented"); }
-  
+
+  /**
+   * Returns the class reference of this instance. Required for extending this object. 
+   * 
+   * @virtual
+   * @readonly
+   */
+  get clazz() { return ViewModel; }
+
   /**
    * Internal unique ID of this view model instance.
    * 
    * @type {String}
-   * @protected
+   * @private
    */
-  _id = undefined;
+  #id = undefined;
   /**
    * @summary
    * Unique ID of this view model instance. 
@@ -144,30 +149,13 @@ export default class ViewModel {
    * @type {String}
    * @readonly
    */
-  get id() { return (!ValidationUtil.isDefined(this.parent)) ? this._id : `${this.parent.id}_${this._id}`; }
-
-  /**
-   * @summary
-   * Unique ID of just this view model instance, without its parent's ID. 
-   * 
-   * @type {String}
-   * @readonly
-   */
-  get independentId() { return this._id; }
-
-  /**
-   * Returns the class reference of this instance. Required for extending this object. 
-   * 
-   * @virtual
-   * @readonly
-   */
-  get clazz() { return ViewModel; }
+  get id() { return this.#id; }
 
   /**
    * @type {ViewModel | undefined}
    * @private
    */
-  _parent = undefined;
+  #parent = undefined;
   /**
    * Parent ViewModel instance of this instance. 
    * 
@@ -176,7 +164,7 @@ export default class ViewModel {
    * 
    * @type {ViewModel | undefined}
    */
-  get parent() { return this._parent; }
+  get parent() { return this.#parent; }
   /**
    * Parent ViewModel instance of this instance. 
    * 
@@ -195,15 +183,15 @@ export default class ViewModel {
     }
 
     // Remove from previous parent. 
-    if (ValidationUtil.isDefined(this._parent) && ValidationUtil.isDefined(this._parent.children)) {
-      const index = this._parent.children.indexOf(this);
-      this._parent.children.splice(index, 1);
+    if (ValidationUtil.isDefined(this.#parent) && ValidationUtil.isDefined(this.#parent.children)) {
+      const index = this.#parent.children.indexOf(this);
+      this.#parent.children.splice(index, 1);
     }
 
     // Add to new parent. 
-    this._parent = value;
-    if (ValidationUtil.isDefined(this._parent) && ValidationUtil.isDefined(this._parent.children)) {
-      this._parent.children.push(this);
+    this.#parent = value;
+    if (ValidationUtil.isDefined(this.#parent) && ValidationUtil.isDefined(this.#parent.children)) {
+      this.#parent.children.push(this);
     }
   }
 
@@ -217,9 +205,9 @@ export default class ViewModel {
 
   /**
    * @type {Boolean}
-   * @protected
+   * @private
    */
-  _isEditable = false;
+  #isEditable = false;
   /**
    * If true, the view model data is editable. 
    * 
@@ -228,9 +216,9 @@ export default class ViewModel {
    * @type {Boolean}
    * @default `false`
    */
-  get isEditable() { return this._isEditable; }
+  get isEditable() { return this.#isEditable; }
   set isEditable(value) {
-    this._isEditable = value;
+    this.#isEditable = value;
 
     for (const child of this.children) {
       child.isEditable = value;
@@ -248,15 +236,20 @@ export default class ViewModel {
   
   /**
    * @type {ViewModelToolTipDefinition | undefined}
+   * @private
+   */
+  #toolTipDefinition;
+  /**
+   * @type {ViewModelToolTipDefinition | undefined}
    */
   get toolTipDefinition() {
-    return this._toolTipDefinition;
+    return this.#toolTipDefinition;
   }
   /**
    * @param {ViewModelToolTipDefinition | undefined} value 
    */
   set toolTipDefinition(value) {
-    this._toolTipDefinition = value;
+    this.#toolTipDefinition = value;
 
     let toolTipVisible = false;
 
@@ -270,8 +263,8 @@ export default class ViewModel {
     if (ValidationUtil.isDefined(value)) {
       this._toolTip = new Tooltip({
         id: `${this.id}-tooltip`,
-        content: this._toolTipDefinition.localized,
-        style: this._toolTipDefinition.style,
+        content: this.#toolTipDefinition.localized,
+        style: this.#toolTipDefinition.style,
       });
 
       this.#activateToolTipListeners();
@@ -299,9 +292,22 @@ export default class ViewModel {
    */
   get element() { return this._element; }
 
-  get visible() { return this._visible; }
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #visible;
+  /**
+   * Returns the current visibility of the `element`. 
+   * @type {Boolean}
+   */
+  get visible() { return this.#visible; }
+  /**
+   * Sets the visibility of the `element`. 
+   * @param {Boolean} value
+   */
   set visible(value) {
-    this._visible = value;
+    this.#visible = value;
     if (value) {
       this.element.removeClass("hidden");
     } else {
@@ -311,17 +317,15 @@ export default class ViewModel {
 
   /**
    * @type {Boolean}
-   * @readonly
+   * @private
    */
-  get showSecrets() { return this._showSecrets; }
-  set showSecrets(value) { this._showSecrets = value; }
-
+  #isDisposed = false;
   /**
    * @type {Boolean}
    * @readonly
    * @protected
    */
-  get isDisposed() { return this._isDisposed; }
+  get isDisposed() { return this.#isDisposed; }
 
   /**
    * Defines the rules to hide elements after the template is rendered. 
@@ -356,32 +360,28 @@ export default class ViewModel {
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
    * * default `parent.isEditable` or `false`. 
-   * @param {Boolean | undefined} args.visible
+   * @param {Boolean | undefined} args.visible Sets the initial `element` visibility. 
    * * default `true`
    * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
-   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
-   * view model are to be shown. 
-   * * default `parent.showSecrets` or `false`
    */
   constructor(args = {}) {
-    this._id = UuidUtil.sanitizeId(args.id ?? UuidUtil.createUuid());
+    this.#id = UuidUtil.sanitizeId(args.id ?? UuidUtil.createUuid());
     
     this.parent = args.parent;
-    this._visible = args.visible ?? true;
-    this._toolTipDefinition = args.toolTip;
-    this._isDisposed = false;
-    this._showSecrets = args.showSecrets ?? (ValidationUtil.isDefined(args.parent) ? args.parent.showSecrets : false);
+    this.#visible = args.visible ?? true;
+    this.#toolTipDefinition = args.toolTip;
+    this.#isDisposed = false;
 
     // Even though this may seem redundant at first (see `update` method), 
     // this is more efficient than calling `update` here. 
-    this._isEditable = args.isEditable ?? (ValidationUtil.isDefined(args.parent) ? args.parent.isEditable : false);
+    this.#isEditable = args.isEditable ?? (ValidationUtil.isDefined(args.parent) ? args.parent.isEditable : false);
 
-    if (ValidationUtil.isDefined(this._toolTipDefinition)) {
+    if (ValidationUtil.isDefined(this.#toolTipDefinition)) {
       this._toolTip = new Tooltip({
         id: `${this.id}-tooltip`,
-        content: this._toolTipDefinition.localized,
-        additionalContent: this._toolTipDefinition.additionalLocalized,
-        style: this._toolTipDefinition.style,
+        content: this.#toolTipDefinition.localized,
+        additionalContent: this.#toolTipDefinition.additionalLocalized,
+        style: this.#toolTipDefinition.style,
       });
     }
 
@@ -417,7 +417,7 @@ export default class ViewModel {
    * @virtual
    */
   update(args = {}) {
-    this._isEditable = args.isEditable ?? false;
+    this.#isEditable = args.isEditable ?? false;
 
     const childUpdates = this._getChildUpdates();
     for (const childViewModel of this.children) {
@@ -459,7 +459,8 @@ export default class ViewModel {
 
     for (const child of this.children) {
       try {
-        await child.activateListeners(html);
+        const elm = this._element.find(`#${child.id}`);
+        await child.activateListeners(elm);
       } catch (error) {
         game.strive.logger.warning(`${error.message}; ${error.stack}`);
       }
@@ -476,7 +477,7 @@ export default class ViewModel {
    * @virtual
    */
   dispose() {
-    this._isDisposed = true;
+    this.#isDisposed = true;
 
     if (ValidationUtil.isDefined(this._toolTip)) {
       this._toolTip.deactivateListeners();
@@ -505,7 +506,7 @@ export default class ViewModel {
    */
   setToolTipContent(newContent) {
     if (ValidationUtil.isDefined(this._toolTip)) {
-      this._toolTipDefinition.localized = newContent;
+      this.#toolTipDefinition.localized = newContent;
       this._toolTip.content = newContent;
       if (this._toolTip.visible) {
         this._toolTip.hide();
@@ -515,12 +516,12 @@ export default class ViewModel {
   }
 
   /**
-   * Recurses through children and returns the one whose ID matches the given `id` or `independentId`. 
+   * Recurses through children and returns the one whose ID matches the given `id`. 
    * @param {String} id 
    * @returns {ViewModel | undefined}
    */
   find(id) {
-    if (this.id === id || this.independentId === id) {
+    if (this.id === id) {
       return this;
     } else {
       for (const child of this.children) {
@@ -590,16 +591,16 @@ export default class ViewModel {
    */
   #activateToolTipListeners() {
     let element = this._element;
-    if (ValidationUtil.isDefined(this._toolTipDefinition.element)) {
-      if (ValidationUtil.isString(this._toolTipDefinition.element)) {
+    if (ValidationUtil.isDefined(this.#toolTipDefinition.element)) {
+      if (ValidationUtil.isString(this.#toolTipDefinition.element)) {
         if (ValidationUtil.isDefined(this.parent)) {
           // TODO this is a hack. Ideally, the CSS selector evaluation context would also be defined by the user, instead of always being inferred as the current parent's context. 
-          element = this.parent.element.find(this._toolTipDefinition.element);
+          element = this.parent.element.find(this.#toolTipDefinition.element);
         } else {
-          element = this.element.find(this._toolTipDefinition.element);
+          element = this.element.find(this.#toolTipDefinition.element);
         }
       } else {
-        element = $(this._toolTipDefinition.element);
+        element = $(this.#toolTipDefinition.element);
       }
     }
     this._toolTip.activateListeners(element);

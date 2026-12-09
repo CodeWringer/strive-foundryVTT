@@ -31,9 +31,6 @@ export default class BaseDialogViewModel extends ViewModel {
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
    * * default `parent.isEditable` or `false`. 
-   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
-   * view model are to be shown. 
-   * * default `parent.showSecrets` or `false`
    * 
    * @param {BaseDialog} args.ui A reference to the parent dialog instance. 
    * @param {String | undefined} args.initialFocus Independent ID of the 
@@ -54,7 +51,7 @@ export default class BaseDialogViewModel extends ViewModel {
     if (ValidationUtil.isDefined(this.initialFocus)) {
       const _findChildToFocus = (children) => {
         for (const child of children) {
-          if (child._id == this.initialFocus) {
+          if (child.id == this.initialFocus) {
             return child;
           }
           const childOfChildToFocus = _findChildToFocus(child.children);

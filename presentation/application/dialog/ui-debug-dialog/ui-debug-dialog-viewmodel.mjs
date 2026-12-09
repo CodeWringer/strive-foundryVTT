@@ -244,6 +244,7 @@ export default class UiDebugDialogViewModel extends ViewModel {
               parent: parent,
               value: this._vmRichTextValue,
               isEditable: false,
+              showSecrets: true,
               toolTip: new ViewModelToolTipDefinition({
                 localized: "Rich Text",
               }),
@@ -324,7 +325,7 @@ export default class UiDebugDialogViewModel extends ViewModel {
     ];
 
     for (const section of this.sections) {
-      this[section.independentId] = section;
+      this[section.id] = section;
     }
   }
 }

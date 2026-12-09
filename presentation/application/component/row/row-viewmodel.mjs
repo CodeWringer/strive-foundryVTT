@@ -67,7 +67,7 @@ export default class RowViewModel extends ViewModel {
       this.renderedSections.push(result);
 
       if (ValidationUtil.isDefined(result.viewModel)) {
-        this[result.viewModel.independentId] = result.viewModel;
+        this[result.viewModel.id] = result.viewModel;
       }
      
       this.element.append(result.rendered);

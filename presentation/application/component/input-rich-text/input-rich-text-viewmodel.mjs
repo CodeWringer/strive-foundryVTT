@@ -57,16 +57,19 @@ export default class InputRichTextViewModel extends InputViewModel {
    * @param {Boolean | undefined} args.suppressAnims If `true`, suppresses animations that would play when 
    * `isEditable` is changed at run-time. Useful for when this component is child to another, which 
    * instead handles the animations. 
+   * @param {Boolean | undefined} args.showSecrets 
+   * * default `false`
    * @param {Function | undefined} args.onChange Callback that is invoked 
    * when the value changes. Receives two arguments: 
-   * * `oldValue: {String}`
-   * * `newValue: {String}`
+   * * `newValue: String`
+   * * `oldValue: String`
    */
   constructor(args = {}) {
     super({
       ...args,
       value: args.value ?? "",
     });
+    this.showSecrets = args.showSecrets ?? false;
   }
 
   /** @override */

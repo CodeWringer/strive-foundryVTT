@@ -93,6 +93,12 @@ export default class Tooltip {
   }
 
   /**
+   * @type {String}
+   * @private
+   */
+  #id;
+
+  /**
    * @param {Object} args 
    * @param {String | undefined} args.id A unique identifier. 
    * @param {JQuery | undefined} args.anchorElement The element to which to anchor the tooltip. 
@@ -119,7 +125,7 @@ export default class Tooltip {
    * tooltip is hidden. 
    */
   constructor(args = {}) {
-    this._id = common.util.uuid.sanitizeId(args.id ?? common.util.uuid.createUuid());
+    this.#id = common.util.uuid.sanitizeId(args.id ?? common.util.uuid.createUuid());
 
     this.anchorElement = args.anchorElement;
     this.#content = args.content;
@@ -145,12 +151,12 @@ export default class Tooltip {
     this.anchorElement = anchorElement;
 
     if (ValidationUtil.isDefined(this.anchorElement)) {
-      this.anchorElement.on(`mouseenter.${Tooltip.EVENT_NAMESPACE}.${this._id}`, (event) => {
+      this.anchorElement.on(`mouseenter.${Tooltip.EVENT_NAMESPACE}.${this.#id}`, (event) => {
         if (this.showOnHover) {
           this.show();
         }
       });
-      this.anchorElement.on(`mouseleave.${Tooltip.EVENT_NAMESPACE}.${this._id}`, () => {
+      this.anchorElement.on(`mouseleave.${Tooltip.EVENT_NAMESPACE}.${this.#id}`, () => {
         this.hide();
       });
     }
@@ -184,8 +190,8 @@ export default class Tooltip {
    */
   deactivateListeners() {
     if (ValidationUtil.isDefined(this.anchorElement)) {
-      this.anchorElement.off(`mouseenter.${Tooltip.EVENT_NAMESPACE}.${this._id}`);
-      this.anchorElement.off(`mouseleave.${Tooltip.EVENT_NAMESPACE}.${this._id}`);
+      this.anchorElement.off(`mouseenter.${Tooltip.EVENT_NAMESPACE}.${this.#id}`);
+      this.anchorElement.off(`mouseleave.${Tooltip.EVENT_NAMESPACE}.${this.#id}`);
     }
     if (ValidationUtil.isDefined(this._keyboardOnDownEventId)) {
       KEYBOARD.offKeyDown(this._keyboardOnDownEventId);
@@ -235,7 +241,7 @@ export default class Tooltip {
    * @private
    */
   _getElementFromDom() {
-    const elementInDom = $(`body > .${Tooltip.CSS_CLASS}#${this._id}`);
+    const elementInDom = $(`body > .${Tooltip.CSS_CLASS}#${this.#id}`);
 
     if (elementInDom.length > 0) {
       return elementInDom;
@@ -254,7 +260,7 @@ export default class Tooltip {
     if (ValidationUtil.isDefined(elementInDom)) {
       this._element = elementInDom;
     } else {
-      const elementCreationString = `<div class="${Tooltip.CSS_CLASS}" id="${this._id}" style="max-width:${this.maxWidth}">${this.content}</div>`;
+      const elementCreationString = `<div class="${Tooltip.CSS_CLASS}" id="${this.#id}" style="max-width:${this.maxWidth}">${this.content}</div>`;
       this._element = $($("body").add(elementCreationString)[1]);
       $("body").append(this._element);
     }
