@@ -155,6 +155,7 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       id: "vmUnstructured",
       parent: this,
       value: this.document.unstructured,
+      showSecrets: this.isOwner ?? this.isGM,
       onChange: (newValue) => {
         this.document.unstructured = newValue;
       },

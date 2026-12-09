@@ -32,6 +32,7 @@ export default class IllnessContentViewModel extends BaseItemContentViewModel {
     this.vmDescription = new InputRichTextViewModel({
       id: "vmDescription",
       parent: this,
+      showSecrets: this.isOwner ?? this.isGM,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.getLoca("system.general.description"),
       }),

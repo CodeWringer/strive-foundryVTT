@@ -39,7 +39,7 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
     // set super.isEditable should not be called! 
     // It would prevent selectively enabling children. 
 
-    this._isEditable = value;
+    this.#isEditable = value;
 
     if (value) {
       if (this._allowEditingCurrent) {

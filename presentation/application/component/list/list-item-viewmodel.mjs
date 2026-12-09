@@ -149,9 +149,6 @@ export default class ListItemViewModel extends ViewModel {
    * @param {Boolean | undefined} args.visible
    * * default `true`
    * @param {ViewModelToolTipDefinition | undefined} args.toolTip Creates a tool tip definition.
-   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
-   * view model are to be shown. 
-   * * default `false`
    * 
    * @param {ListItem} args.item
    * @param {Array<DropDownOption> | undefined} args.contextMenuOptions

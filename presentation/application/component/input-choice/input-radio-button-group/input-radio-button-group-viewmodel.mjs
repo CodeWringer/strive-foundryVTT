@@ -53,7 +53,7 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
       mappedChoice.vm.element.removeClass("active");
     }
 
-    const mappedChoice = this._mappedOptions.find(it => it.vm.independentId === newValue.value);
+    const mappedChoice = this._mappedOptions.find(it => it.vm.id === newValue.value);
     mappedChoice.vm.element.addClass("active");
   }
 
@@ -109,7 +109,7 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
       elm.removeClass("active");
     }
 
-    const mappedChoice = this._mappedOptions.find(it => it.vm.independentId === this.value.value);
+    const mappedChoice = this._mappedOptions.find(it => it.vm.id === this.value.value);
     const elm = readElm.find(`#${mappedChoice.vm.id}`);
     elm.addClass("active");
   }

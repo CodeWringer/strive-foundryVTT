@@ -35,9 +35,6 @@ export default class StructuredDialogViewModel extends BaseDialogViewModel {
    * is expected to be associated with an actor sheet or item sheet or journal entry or chat message and so on.
    * @param {Boolean | undefined} args.isEditable If true, the view model data is editable.
    * * default `parent.isEditable` or `false`. 
-   * @param {Boolean | undefined} args.showSecrets `true`, if GM or user-specific secrets contained by this 
-   * view model are to be shown. 
-   * * default `parent.showSecrets` or `false`
    * 
    * @param {BaseDialog} args.ui A reference to the parent dialog instance. 
    * @param {String | undefined} args.initialFocus Independent ID of the 
@@ -74,7 +71,7 @@ export default class StructuredDialogViewModel extends BaseDialogViewModel {
       this.renderedSections.push(result);
 
       if (ValidationUtil.isDefined(result.viewModel)) {
-        this[result.viewModel.independentId] = result.viewModel;
+        this[result.viewModel.id] = result.viewModel;
       }
      
       this.element.append(result.rendered);

@@ -28,14 +28,6 @@ export default class DocumentViewModel extends ViewModel {
   }
 
   /**
-   * Returns `true`, if GM or user-specific secrets contained by this view model are to be shown. 
-   * @type {Boolean}
-   * @readonly
-   */
-  get showSecrets() { return this.isOwner; }
-  set showSecrets(_) { throw new Error("Cannot set showSecrets of DocumentViewModel"); }
-
-  /**
    * @type {Document}
    * @private
    */
