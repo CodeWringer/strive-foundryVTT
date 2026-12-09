@@ -1,4 +1,6 @@
 /**
+ * Utility for basic validation. Doesn't do user input validation, but rather helps with 
+ * determining whether a value is not null, undefined, a function, an object or other such assertions. 
  * @constant
  */
 export const ValidationUtil = {

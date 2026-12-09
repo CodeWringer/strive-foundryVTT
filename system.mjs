@@ -26,7 +26,7 @@ Hooks.once('init', function () {
   // Ensure the system's namespace exists. 
   // Adds system specific logic to the global namespace. 
   game.strive = {
-    // Module namespaces. 
+    // Module namespaces. Each contains a description of its purpose. 
     common: common,
     business: business,
     presentation: presentation,
@@ -127,7 +127,6 @@ Hooks.once('init', function () {
 });
 
 Hooks.once('setup', function () {
-  business.setup();
   presentation.setup();
 });
 

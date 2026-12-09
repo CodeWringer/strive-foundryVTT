@@ -1,7 +1,7 @@
 import { DOCUMENT_COLLECTION_SOURCES } from "../../../../business/model/document/document-fetcher/document-collection-source.mjs"
 import DocumentFetcher from "../../../../business/model/document/document-fetcher/document-fetcher.mjs"
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs"
-import Observable from "../../../../common/observable.mjs"
+import Observable from "../../../../common/model/observable.mjs"
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs"
 import ButtonViewModel from "../../component/button/button-viewmodel.mjs"
 import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs"

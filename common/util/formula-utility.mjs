@@ -2,16 +2,18 @@ import { ArrayUtil } from "./array-utility.mjs";
 import { StringUtil } from "./string-utility.mjs";
 import { ValidationUtil } from "./validation-utility.mjs";
 
-export const FormulaUtility = {
+/**
+ * Provides the means to resolve simple or complex arithmetic formulae from strings, 
+ * e.g. `"(33.11 - 5) / 2"`. 
+ */
+export const FormulaUtil = {
   /**
    * Evaluates and resolves the given formula.
    * @param {String} str A string containing two numbers with some arithmetic operation, 
    * or just a plain number.
-   * 
-   * e. g. `"33.11"`
-   * 
-   * e. g. `"(33.11 - 5) / 2"`
-   * @returns {Number} The resulting number.
+   * * E.g. `"33.11"`
+   * * E.g. `"(33.11 - 5) / 2"`
+   * @returns {Number | NaN} The resulting number, or `NaN`, in case the formula is invalid. 
    */
   eval: (str) => {
     const toEval = (str + "").trim();
@@ -26,6 +28,7 @@ export const FormulaUtility = {
      * 
      * @param {String} str
      * @returns {String}
+     * @private
      * 
      * @example
      * Given `"10 - 7 / -22.2 * 2"`, returns `"10 - ((7 / -22.2) * 2)"`
@@ -118,13 +121,14 @@ export const FormulaUtility = {
     // (3 * +2 + (7 - (-  1))) / -2 = -7
 
     // Parse the formula and find all operations (i. e. operands, operators and groups). 
-    const operations = FormulaUtility._getOperations(syntheticFormula);
+    const operations = FormulaUtil._getOperations(syntheticFormula);
 
     /**
      * Converts the `operations` into a single, resolvable arithmetic operation object and 
      * returns it.
      * @param {Array<Operation>} operations List of operations (i. e. operands, operators, groups). 
      * @returns {ArithmeticOperation} A resolvable arithmetic operation object. 
+     * @private
      */
     const _getArithmeticOperation = (operations) => {
       let operandA;
@@ -133,7 +137,7 @@ export const FormulaUtility = {
       let operator;
 
       if (operations[0].isGroup) {
-        const subOps = FormulaUtility._getOperations(operations[0].value.substring(1, operations[0].value.length - 1));
+        const subOps = FormulaUtil._getOperations(operations[0].value.substring(1, operations[0].value.length - 1));
         operandA = _getArithmeticOperation(subOps);
       } else if (operations[0].isOperator) {
         operandA = 0;
@@ -162,7 +166,7 @@ export const FormulaUtility = {
         const subOps = ArrayUtil.arrayTake(operations, 2);
         operandB = _getArithmeticOperation(subOps);
       } else if (operations[2].isGroup) {
-        const subOps = FormulaUtility._getOperations(operations[2].value.substring(1, operations[2].value.length - 1));
+        const subOps = FormulaUtil._getOperations(operations[2].value.substring(1, operations[2].value.length - 1));
         operandB = _getArithmeticOperation(subOps);
       } else {
         operandB = parseFloat(operations[2].value);
@@ -179,7 +183,7 @@ export const FormulaUtility = {
     if (operations.length === 1 && operations[0].value.startsWith("(") && operations[0].value.endsWith(")")) {
       // Special case - if the entire string to evaluate is a group operand. 
 
-      const actualOperations = FormulaUtility._getOperations(toEval.substring(1, toEval.length - 1));
+      const actualOperations = FormulaUtil._getOperations(toEval.substring(1, toEval.length - 1));
       rootArOp = _getArithmeticOperation(actualOperations);
     } else {
       rootArOp = _getArithmeticOperation(operations);
@@ -210,7 +214,7 @@ export const FormulaUtility = {
   /**
    * Finds and returns the end index of a numeric operand that begins at `indexStart`. 
    * 
-   * WARNING may be return `null`, in case the string terminates before the group at 
+   * WARNING returns `null`, in case the string terminates before the group at 
    * the given `indexStart` does!
    * @param {String} str 
    * @param {Number} indexStart 
@@ -237,7 +241,7 @@ export const FormulaUtility = {
   },
 
   /**
-   * 
+   * Returns the `Operation`s to be found in the given `str`. 
    * @param {String} str 
    * @returns {Array<Operation>}
    * @private
@@ -257,7 +261,7 @@ export const FormulaUtility = {
         }));
       } else if (StringUtil.matches(char, /[0-9]/)) {
         // Found operand.
-        const operandEnd = FormulaUtility._findNumberOperandEnd(str, i);
+        const operandEnd = FormulaUtil._findNumberOperandEnd(str, i);
         operations.push(new Operation({
           value: str.substring(i, operandEnd),
           isOperand: true,
@@ -267,7 +271,7 @@ export const FormulaUtility = {
         i = operandEnd - 1;
       } else if (StringUtil.matches(char, /\(/)) {
         // Found group operand.
-        const operandEnd = FormulaUtility._findGroupOperandEnd(str, i);
+        const operandEnd = FormulaUtil._findGroupOperandEnd(str, i);
         operations.push(new Operation({
           value: str.substring(i, operandEnd + 1),
           isOperand: true,
@@ -281,6 +285,10 @@ export const FormulaUtility = {
   }
 };
 
+/**
+ * Represents an atomic component of a formula. This may be an operand, operator, or group. 
+ * @private
+ */
 class Operation {
   /**
    * @param {Object} args 
@@ -299,6 +307,10 @@ class Operation {
   }
 }
 
+/**
+ * Represents an atomic arithmetic operation, consisting of two operands and an operator. 
+ * @private
+ */
 class ArithmeticOperation {
   /**
    * @param {Object} args 
@@ -315,6 +327,10 @@ class ArithmeticOperation {
     this.operandB = args.operandB;
   }
 
+  /**
+   * Resolves the arithmetic and returns its result. 
+   * @returns {Number}
+   */
   resolve() {
     const resolvedA = ValidationUtil.isDefined(this.operandA.resolve) ? this.operandA.resolve() : this.operandA;
     const resolvedB = ValidationUtil.isDefined(this.operandB.resolve) ? this.operandB.resolve() : this.operandB;

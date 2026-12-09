@@ -10,6 +10,10 @@ export class ConsoleLogger {
    */
   logLevel = LOG_LEVELS.VERBOSE;
 
+  /**
+   * @param {Number} logLevel The log level to use. 
+   * See `LOG_LEVELS`. 
+   */
   constructor(logLevel = LOG_LEVELS.VERBOSE) {
     this.logLevel = logLevel;
   }
@@ -70,26 +74,10 @@ export class ConsoleLogger {
    * 
    * @param {Object} obj The context to bind the `functionBlock` to. 
    * @param {String | undefined} msg A message to output along with the time taken. 
-   * @param {Function} functionBlock The function block to execute. 
-   */
-  logPerf(obj, msg, functionBlock) {
-    functionBlock.bind(obj);
-    const perf0 = performance.now();
-    functionBlock();
-    const perf1 = performance.now();
-    this.verbose(`Perf: ${msg} took: ${perf1 - perf0} milliseconds`);
-  }
-
-  /**
-   * Executes and then logs the time taken for the given `functionBlock`. 
-   * 
-   * Outputs a `LOG_LEVELS.VERBOSE` level message. 
-   * 
-   * @param {Object} obj The context to bind the `functionBlock` to. 
-   * @param {String | undefined} msg A message to output along with the time taken. 
-   * @param {Function} functionBlock The async function block to execute. 
+   * @param {Function<void>} functionBlock The async function block to execute. 
    * 
    * @async
+   * @returns {Promise<void>}
    */
   async logPerfAsync(obj, msg, functionBlock) {
     functionBlock.bind(obj);

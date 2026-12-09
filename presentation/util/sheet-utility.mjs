@@ -1,5 +1,5 @@
 import { ValidationUtil } from "../../common/util/validation-utility.mjs";
-import { Rect } from "./rect.mjs";
+import { Rect } from "../model/rect.mjs";
 
 /**
  * @constant

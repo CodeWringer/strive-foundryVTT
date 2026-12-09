@@ -1,4 +1,4 @@
-import { Callbacks } from "../../../../common/callbacks.mjs";
+import { Callbacks } from "../../../../common/model/callbacks.mjs";
 import { PropertyUtil } from "../../../../common/util/property-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 // Do not import Document - circuar dependency risk!

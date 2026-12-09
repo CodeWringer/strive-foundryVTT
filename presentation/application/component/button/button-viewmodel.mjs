@@ -1,4 +1,4 @@
-import { Callbacks } from "../../../../common/callbacks.mjs";
+import { Callbacks } from "../../../../common/model/callbacks.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";

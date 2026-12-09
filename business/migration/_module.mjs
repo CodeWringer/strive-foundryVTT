@@ -8,7 +8,9 @@ import { WorldSystemVersion } from "./world-system-version.mjs";
 import { MIGRATORS } from "./migrators.mjs";
 
 /**
- * Wraps the `business.migration` module.
+ * Contains the business-side of migration - when the data model changes in a 
+ * version bump of the system, then a migrator for that version of the system 
+ * can perform data reconciliation at the next launch of the system in FoundryVTT. 
  */
 export const migration = {
   AbstractMigrator: AbstractMigrator,
@@ -22,7 +24,11 @@ export const migration = {
   },
   MIGRATORS: MIGRATORS,
   init: () => {
-    MIGRATORS.push(new Migrator_1_16_1__1_16_2());
-    MIGRATORS.push(new Migrator_1_16_2__2_0_0());
+    for (const propertyName in migration.migrators) {
+      if (!Object.hasOwn(migration.migrators, propertyName)) continue;
+      
+      const migratorClass = migration.migrators[propertyName];
+      MIGRATORS.push(new migratorClass());
+    }
   },
 };

@@ -2,7 +2,7 @@ import { pixi } from "./pixi/_module.mjs";
 import { token } from "./token/_module.mjs";
 
 /**
- * Wraps the `presentation.canvas` module. 
+ * Wraps Pixi related logic. 
  */
 export const canvas = {
   pixi: pixi,

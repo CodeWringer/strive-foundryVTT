@@ -1,6 +1,7 @@
 import { ValidationUtil } from "./validation-utility.mjs";
 
 /**
+ * Wraps universal utilities for manipulating and interpolating strings. 
  * @constant
  */
 export const StringUtil = {
@@ -166,6 +167,8 @@ export const StringUtil = {
 
   /**
    * Returns the localized string identified by the given key. 
+   * 
+   * In case the localization key cannot be resolved, it is returned, instead. 
    * @param {String} key Localization key.
    * @returns {String} Localized string.
    */
@@ -300,6 +303,10 @@ export const StringUtil = {
     return -1;
   },
 
+  /**
+   * @constant
+   * @private
+   */
   MATCHABLE_CHARS: {
     /**
      * "<" and ">"

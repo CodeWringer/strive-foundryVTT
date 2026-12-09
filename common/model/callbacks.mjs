@@ -1,5 +1,5 @@
-import { UuidUtil } from "./util/uuid-utility.mjs";
-import { ValidationUtil } from "./util/validation-utility.mjs";
+import { UuidUtil } from "../util/uuid-utility.mjs";
+import { ValidationUtil } from "../util/validation-utility.mjs";
 
 /**
  * Allows for multi-listener callback invocations. 

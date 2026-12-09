@@ -2,7 +2,8 @@ import AtReferencer from "./at-referencer.mjs";
 import { Search, SEARCH_MODES, SearchItem, SearchResult } from "./search.mjs";
 
 /**
- * Wraps the `business.search` module. 
+ * Provides APIs to search various content and finds use in list filtering 
+ * and resolving formulae that may contain '@'-references to supported terms. 
  */
 export const search = {
   AtReferencer: AtReferencer,

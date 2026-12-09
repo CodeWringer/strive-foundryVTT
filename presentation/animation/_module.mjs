@@ -8,6 +8,10 @@ import { SlideFromRightAnim } from "./slide-from-right-anim.mjs";
 import { SlideFromTopAnim } from "./slide-from-top-anim.mjs";
 import { TransitionAnim } from "./transition-anim.mjs";
 
+/**
+ * Contains classes that abstract away STRIVE-defined animations, such as for HTML element transitions. 
+ * @constant
+ */
 export const animation = {
   BaseAnimation: BaseAnimation,
   TransitionAnim: TransitionAnim,

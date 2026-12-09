@@ -3,7 +3,7 @@ import { COMPARISON_OPERATORS, ComparisonOperator } from "./const/comparison-ope
 import { COMPARISON_TARGET_TYPES } from "./const/comparison-target-types.mjs";
 import ComparisonTarget from "./comparison-target.mjs";
 import Modifier from "./modifier.mjs";
-import { Callbacks } from "../../../common/callbacks.mjs";
+import { Callbacks } from "../../../common/model/callbacks.mjs";
 
 /**
  * Represents a graded effect. 

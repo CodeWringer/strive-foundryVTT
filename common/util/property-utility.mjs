@@ -1,29 +1,11 @@
 import { ValidationUtil } from "./validation-utility.mjs";
 
 /**
+ * Provides the means to access and set deeply nested properties within objects, 
+ * with the means to substitute missing steps of the path, within reason. 
  * @constant
  */
 export const PropertyUtil = {
-	/**
-	 * Internal function that does the actual look-up of nested property values. 
-	 * 
-	 * @param {Object} obj The object whose value is to be looked-up. 
-	 * @param {Array<String>} properties The broken down property path. 
-	 * Each element represents one property's name in the path. 
-	 * 
-	 * @private
-	 */
-	_get: function(obj, properties) {
-		if (!ValidationUtil.isArray(properties) || properties.length === 0) return obj;
-	
-		const prop = properties.shift();
-		if (this.hasProperty(obj, prop) !== true && Array.isArray(obj) !== true) {
-			return undefined;
-		} else {
-			return this._get(obj[prop], properties);
-		}
-	},
-	
 	/**
 	 * Breaks down the given property path (e. g. "a.b[4].c") into an array of its elements (e. g. ["a", "b", 4, "c"]) 
 	 * and returns that array. 
@@ -67,7 +49,7 @@ export const PropertyUtil = {
 	 *        Access arrays with bracket-notation. 
 	 *        E. g. "expertises[4].name"
 	 * 
-	 * @returns {Any} If the property in question is an object, returns that object, 
+	 * @returns {Any | undefined} If the property in question is an object, returns that object, 
 	 * otherwise, returns the value of the property. 
 	 */
 	getByPath: function(obj, path) {
@@ -161,65 +143,22 @@ export const PropertyUtil = {
 	},
 	
 	/**
-	 * Returns true, if the given object contains a property with the given name. 
+	 * Internal function that does the actual look-up of nested property values. 
 	 * 
-	 * @param {Object} obj The object to be tested. 
-	 * @param {String} prop Name of a property. 
+	 * @param {Object} obj The object whose value is to be looked-up. 
+	 * @param {Array<String>} properties The broken down property path. 
+	 * Each element represents one property's name in the path. 
 	 * 
-	 * @returns {Boolean} True, if the given object has a property with the given name. 
+	 * @private
 	 */
-	hasProperty: function(obj, prop) {
-		if (ValidationUtil.isObject(obj) || ValidationUtil.isArray(obj)) {
-			return prop in obj;
+	_get: function(obj, properties) {
+		if (!ValidationUtil.isArray(properties) || properties.length === 0) return obj;
+	
+		const prop = properties.shift();
+		if (!(prop in obj) && Array.isArray(obj) !== true) {
+			return undefined;
 		} else {
-			return false;
-		}
-	},
-	
-	/**
-	 * Ensures a nested property at the given path exists. 
-	 * 
-	 * Will create new properties of type object on the given object, as necessary. 
-	 * 
-	 * Sets the last property's value to the given value. 
-	 * 
-	 * @param {Object} obj The object whose nested property is to be ensured. 
-	 * @param {String} propertyPath The property path. 
-	 *        Separate properties with dot-notation. 
-	 *        Access arrays with bracket-notation. 
-	 *        E. g. "expertises[4].name"
-	 * @param {Any} value The value to set, if it isn't already defined. 
-	 */
-	ensureNestedProperty: function(obj, propertyPath, value) {
-		const pathElements = this.splitPropertyPath(propertyPath);
-		const lastElement = pathElements.pop();
-	
-		let currentObject = obj;
-		for (const pathElement of pathElements) {
-			if (currentObject[pathElement] === undefined) {
-				currentObject[pathElement] = {}
-			}
-			currentObject = currentObject[pathElement];
-		}
-	
-		if (currentObject[lastElement] === undefined) {
-			currentObject[lastElement] = value;
-		}
-	},
-
-	/**
-	 * If the given reference is an object, returns it as-is. Else returns 
-	 * a new blank object. 
-	 * 
-	 * @param {Any} candidate
-	 *  
-	 * @returns {Object}
-	 */
-	guaranteeObject(candidate) {
-		if (ValidationUtil.isObject(candidate)) {
-			return candidate;
-		} else {
-			return {};
+			return this._get(obj[prop], properties);
 		}
 	},
 }

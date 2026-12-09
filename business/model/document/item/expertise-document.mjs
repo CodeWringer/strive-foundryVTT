@@ -1,4 +1,3 @@
-import { CompareUtility } from "../../../../common/util/compare-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import ExpertiseItemSheet from "../../../../presentation/application/item/expertise/expertise-item-sheet.mjs";
@@ -299,7 +298,7 @@ export default class ExpertiseDocument extends SyntheticDocument {
    * @override
    */
   compareRequiredLevel(other) {
-    return CompareUtility.compareOrdinal(this.requiredLevel, other.requiredLevel)
+    return this.requiredLevel - other.requiredLevel;
   }
 
   /** @override */

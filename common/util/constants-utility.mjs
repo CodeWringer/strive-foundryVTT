@@ -1,4 +1,5 @@
 /**
+ * Utility for working with constant objects. 
  * @constant
  */
 export const ConstantsUtil = {

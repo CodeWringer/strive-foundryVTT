@@ -1,4 +1,6 @@
 /**
+ * Utility to generate UUIDs in long and short format. Perhaps not truly universal, 
+ * but sufficiently unique for STRIVE's purposes. 
  * @constant
  */
 export const UuidUtil = {
@@ -40,10 +42,8 @@ export const UuidUtil = {
   },
 
   /**
-   * Returns a sanitized version of the given ID. Sanitizes by stripping out invalid characters. 
-   * 
+   * Returns a sanitized version of the given ID, by stripping out invalid characters. 
    * @param {String} id 
-   * 
    * @returns {String}
    */
   sanitizeId(id) {

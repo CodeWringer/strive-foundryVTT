@@ -3,7 +3,7 @@ import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import { MODIFIER_KEY_CODES } from "../../../util/keyboard/key-codes.mjs";
 import { KEYBOARD } from "../../../util/keyboard/keyboard.mjs";
-import { Rect } from "../../../util/rect.mjs";
+import { Rect } from "../../../model/rect.mjs";
 import { SheetUtil } from "../../../util/sheet-utility.mjs";
 
 /**

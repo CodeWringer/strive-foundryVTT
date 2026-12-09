@@ -1,12 +1,9 @@
 import { ChatUtil } from "./chat-utility.mjs";
 import { ChoicesUtil } from "./choices-utility.mjs";
 import ClipboardHandler from "./clipboard-handler.mjs";
-import DragData from "./drag-drop/drag-data.mjs";
-import { DragDropHandler } from "./drag-drop/drag-drop-handler.mjs";
 import HandlebarsWrapper from "./handlebars-wrapper.mjs";
 import { KEY_CODES, MODIFIER_KEY_CODES } from "./keyboard/key-codes.mjs";
 import { KEYBOARD } from "./keyboard/keyboard.mjs";
-import { Rect } from "./rect.mjs";
 import { SheetUtil } from "./sheet-utility.mjs";
 
 /**
@@ -19,10 +16,7 @@ export const util = {
     KEYBOARD: KEYBOARD,
   },
   ClipboardHandler: ClipboardHandler,
-  DragData: DragData,
-  DragDropHandler: DragDropHandler,
   HandlebarsWrapper: HandlebarsWrapper,
-  Rect: Rect,
   sheet: SheetUtil,
   chat: ChatUtil,
   choices: ChoicesUtil,
@@ -31,7 +25,6 @@ export const util = {
    */
   ready: () => {
     KEYBOARD.init();
-    DragDropHandler.ready();
   },
   setup: () => {
     // Initialize global Handlebars helpers and partials.
