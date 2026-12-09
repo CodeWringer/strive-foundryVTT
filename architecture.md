@@ -22,7 +22,7 @@ Sub-namespaces:
 ## The Common Namespace
 Sub-namespaces:
 * `util`: Contains all the global singleton utilities for various, stateless purposes. 
-  * `extender`: Provides the means to dynamically extend STRIVE's classes. More on this below, in [Hacking/Extending The System](#hackingextending-the-system). 
+  * `extender`: Provides the means to dynamically extend STRIVE's classes. 
   * `property`: Provides the means to access and set deeply nested properties within objects, with the means to substitute missing steps of the path, within reason. 
   * `string`: Wraps universal utilities for manipulating and interpolating strings. 
   * `uuid`: Utility to generate UUIDs in long and short format. Perhaps not truly universal, but sufficiently unique for STRIVE's purposes. 
@@ -40,5 +40,3 @@ Sub-namespaces:
 * `sidebar`: Wraps logic to alter FoundryVTT's sidebar. 
 * `model`: Contains presentation-specific stateful model classes. 
 * `animation`: Contains classes that abstract away STRIVE-defined animations, such as for HTML element transitions. 
-
-# Hacking/Extending The System
