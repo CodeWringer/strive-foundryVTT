@@ -1,21 +1,21 @@
+import { Callbacks } from "../../../../common/callbacks.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
+import { TEMPLATES } from "../../templates.mjs";
 import InputViewModel from "../../view-model/input-view-model.mjs";
 
 /**
  * A button that allows toggling a boolean value with a check box. 
  * 
- * @extends InputViewModel
+ * @extends InputViewModel Inheritors MUST implement:
+ * * `static get TEMPLATE`
+ * * `get clazz`
  * 
  * @property {Boolean} value The value of the boolean property. 
- * 
- * @method onChange Callback that is invoked when the value changes. 
- * Receives the following arguments: 
- * * `oldValue: {Boolean}`
- * * `newValue: {Boolean}`
  */
 export default class ButtonCheckBoxViewModel extends InputViewModel {
-  static get TEMPLATE() { return game.strive.const.TEMPLATES.COMPONENT_BUTTON_CHECKBOX; }
-
+  /** @override */
+  static get TEMPLATE() { return TEMPLATES.application.component.buttonCheckbox; }
+  
   /**
    * Registers the Handlebars partial for this component. 
    * 
@@ -23,6 +23,29 @@ export default class ButtonCheckBoxViewModel extends InputViewModel {
    */
   static registerHandlebarsPartial() {
     HandlebarsWrapper.registerPartial('buttonCheckbox', `{{> "${ButtonCheckBoxViewModel.TEMPLATE}"}}`);
+  }
+
+  /** @override */
+  get clazz() { return ButtonCheckBoxViewModel; }
+
+  /**
+   * @type {Boolean}
+   * @private
+   */
+  #value = false;
+  /**
+   * @type {Boolean}
+   */
+  get value() { return this.#value; }
+  /**
+   * @param {Boolean} value
+   */
+  set value(value) {
+    const old = this.#value;
+    this.#value = value;
+    this.onChange.invoke(value, old);
+
+    this.#update();
   }
 
   /**
@@ -41,9 +64,14 @@ export default class ButtonCheckBoxViewModel extends InputViewModel {
    * * `newValue: {Boolean}`
    */
   constructor(args = {}) {
-    super({
-      ...args,
-      value: args.value ?? false,
+    super(args);
+
+    this.#value = args.value ?? false;
+
+    this.onChange = new Callbacks();
+    this.onChange.add(args.onChange);
+    this.onClick.add(() => {
+      this.value = !this.value;
     });
   }
 
@@ -51,10 +79,17 @@ export default class ButtonCheckBoxViewModel extends InputViewModel {
   async activateListeners(html) {
     await super.activateListeners(html);
 
-    html.find(`#${this.id}-button`).click(() => {
-      if (this.isEditable !== true) return;
-    
-      this.value = !this.value;
-    });
+    this.#update();
+  }
+
+  /**
+   * @private
+   */
+  #update() {
+    if (this.value) {
+      this.element.addClass("active");
+    } else {
+      this.element.removeClass("active");
+    }
   }
 }

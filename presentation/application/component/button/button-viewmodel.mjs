@@ -1,3 +1,4 @@
+import { Callbacks } from "../../../../common/callbacks.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import ViewModel from "../../view-model/view-model.mjs";
@@ -6,7 +7,9 @@ import ViewModel from "../../view-model/view-model.mjs";
  * This is a basic implementation of a clickable button, that calls a given callback function 
  * when clicked. 
  * 
- * @extends ViewModel
+ * @extends ViewModel Inheritors MUST implement:
+ * * `static get TEMPLATE`
+ * * `get clazz`
  * 
  * @property {String} id Unique ID of this view model instance. 
  * @property {Boolean} isEditable If true, is interactible. 
@@ -16,8 +19,7 @@ import ViewModel from "../../view-model/view-model.mjs";
  * 
  * @property {String | undefined} content Raw HTML to render as the content 
  * of the button. 
- * 
- * @method onClick Asynchronous callback that is invoked when 
+ * @property {Callbacks} onClick Asynchronous callback that is invoked when 
  * the button is clicked. Arguments: 
  * * `event: Event`
  */
@@ -35,6 +37,18 @@ export default class ButtonViewModel extends ViewModel {
    */
   static registerHandlebarsPartial() {
     HandlebarsWrapper.registerPartial('button', `{{> "${ButtonViewModel.TEMPLATE}"}}`);
+  }
+
+  /** @override */
+  get isEditable() { return super.isEditable; }
+  set isEditable(value) {
+    super.isEditable = value;
+
+    if (value) {
+      this.element.removeClass("disabled");
+    } else {
+      this.element.addClass("disabled");
+    }
   }
 
   /**
@@ -56,7 +70,9 @@ export default class ButtonViewModel extends ViewModel {
     super(args);
 
     this.content = args.content;
-    this.onClick = args.onClick ?? (() => { });
+    
+    this.onClick = new Callbacks();
+    this.onClick.add(args.onClick);
   }
 
   /** @override */
@@ -78,6 +94,12 @@ export default class ButtonViewModel extends ViewModel {
         }
       }
     });
+
+    if (this.isEditable) {
+      this.element.removeClass("disabled");
+    } else {
+      this.element.addClass("disabled");
+    }
   }
 
   /**
@@ -86,6 +108,6 @@ export default class ButtonViewModel extends ViewModel {
    * @protected
    */
   _onClick(event) {
-    this.onClick(event);
+    this.onClick.invoke(event);
   }
 }

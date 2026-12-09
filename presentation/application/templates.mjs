@@ -114,6 +114,8 @@ export const TEMPLATES = {
       abilityLevel: `${basePathComponent}/ability-level/ability-level.hbs`,
       button: `${basePathComponent}/button/button.hbs`,
       buttonDropDown: `${basePathComponent}/button-dropdown/button-dropdown.hbs`,
+      buttonToggle: `${basePathComponent}/button-toggle/button-toggle.hbs`,
+      buttonCheckbox: `${basePathComponent}/button-checkbox/button-checkbox.hbs`,
       textField: `${basePathComponent}/input-textfield/input-textfield.hbs`,
       textButton: `${basePathComponent}/text-button/text-button.hbs`,
       numberSpinner: `${basePathComponent}/input-number-spinner/input-number-spinner.hbs`,

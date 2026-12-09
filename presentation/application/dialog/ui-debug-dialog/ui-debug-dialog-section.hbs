@@ -2,7 +2,9 @@
 viewModel: UiDebugDialogSectionViewModel
 --}}
 <div id="{{viewModel.id}}" class="flex flex-row flex-middle auto-margin-h-md">
-  <div class="placeholder"></div>
+  <div class="flex-grow">
+    <div class="placeholder"></div>
+  </div>
   {{> button viewModel=viewModel.vmSwitchToEdit cssClass="" }}
   {{> button viewModel=viewModel.vmSwitchToRead cssClass="" }}
 </div>

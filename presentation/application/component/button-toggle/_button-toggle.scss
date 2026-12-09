@@ -1,0 +1,93 @@
+.strive.toggle-button {
+  align-items: center;
+  border-radius: $input-size-sm;
+  border-width: 1px;
+  cursor: pointer;
+  display: flex;
+  height: $input-size-sm;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 3px;
+  text-align: center;
+  text-decoration: none;
+  width: $input-size-lg;
+
+  &.active {
+    justify-content: flex-end;
+
+    &.disabled {
+      cursor: default;
+    }
+  }
+
+  &.disabled {
+    cursor: default;
+
+    &:hover,
+    &:active,
+    &:focus {
+      box-shadow: unset;
+    }
+  }
+
+  .knob {
+    border-radius: 100%;
+    width: calc($input-size-sm - 2px);
+    height: calc($input-size-sm - 2px);
+    display: flex;
+    border-style: solid;
+    border-width: 1px;
+
+    &.disabled {
+      cursor: default;
+    }
+  }
+}
+
+.theme-dark {
+  .strive.toggle-button {
+    background-color: $c-bg-input-dark;
+    border-color: $c-border-dark-secondary;
+
+    &.active {
+      background-color: $c-bg-button-primary-dark;
+
+      &.disabled {
+        background-color: $c-bg-button-primary-disabled-dark;
+      }
+    }
+
+    &.disabled {
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
+      background-color: $c-bg-input-disabled-dark;
+    }
+
+    .knob {
+      background-color: $c-border-dark;
+    }
+  }
+}
+
+.theme-light {
+  .strive.toggle-button {
+    background-color: $c-bg-input-light;
+    border-color: $c-border-light-secondary;
+
+    &.active {
+      background-color: $c-bg-button-primary-light;
+
+      &.disabled {
+        background-color: $c-bg-button-primary-disabled-light;
+      }
+    }
+
+    &.disabled {
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
+      background-color: $c-bg-input-disabled-light;
+    }
+
+    .knob {
+      background-color: $c-border-light;
+    }
+  }
+}

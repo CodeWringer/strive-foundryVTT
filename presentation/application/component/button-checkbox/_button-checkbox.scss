@@ -1,40 +1,77 @@
-label.component-button-checkbox {
+.strive.checkbox-button {
   > input[type=checkbox] {
     display: none;
   }
 
   > span {
-    height: 1.2rem;
-    width: 1.2rem;
-    border: 2px solid $c-border-dark;
+    height: $input-size-sm;
+    width: $input-size-sm;
+    border-style: solid;
+    border-width: 2px;
     border-radius: $border-radius-md;
     display: inline-block;
     position: relative;
     cursor: pointer;
+    text-align: center;
 
-    &.checked {
-      background-color: $c-bg-dark;
-      color: $c-text-dark;
+    >i {
+      display: none;
     }
 
-    &:hover {
-      filter: drop-shadow(0 0 4px $c-button-highlight);
+    &.active {
+      >i {
+        display: unset;
+      }
     }
   }
 
   &.disabled {
     > span {
-      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.07), transparent, rgba(0,0,0,0.07) 10px);
       cursor: unset;
-
-      &.checked {
-        background-color: $c-bg-dark;
-        color: $c-text-dark-disabled;
-      }
 
       &:hover {
         filter: unset;
       }
+    }
+  }
+}
+
+.theme-dark {
+  .strive.checkbox-button {
+    background-color: $c-bg-input-dark;
+    border-color: $c-border-dark-secondary;
+
+    &.active {
+      background-color: $c-bg-button-primary-dark;
+
+      &.disabled {
+        background-color: $c-bg-button-primary-disabled-dark;
+      }
+    }
+
+    &.disabled {
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
+      background-color: $c-bg-input-disabled-dark;
+    }
+  }
+}
+
+.theme-light {
+  .strive.checkbox-button {
+    background-color: $c-bg-input-light;
+    border-color: $c-border-light-secondary;
+
+    &.active {
+      background-color: $c-bg-button-primary-light;
+
+      &.disabled {
+        background-color: $c-bg-button-primary-disabled-light;
+      }
+    }
+
+    &.disabled {
+      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
+      background-color: $c-bg-input-disabled-light;
     }
   }
 }

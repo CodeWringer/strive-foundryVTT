@@ -1,5 +1,7 @@
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import ChoiceOption from "../../../model/choice-option.mjs";
+import ButtonCheckBoxViewModel from "../../component/button-checkbox/button-checkbox-viewmodel.mjs";
+import ButtonToggleViewModel from "../../component/button-toggle/button-toggle-viewmodel.mjs";
 import ButtonViewModel from "../../component/button/button-viewmodel.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
@@ -67,7 +69,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: ButtonViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new ButtonViewModel({
               id: "vmButton",
@@ -76,6 +77,40 @@ export default class UiDebugDialogViewModel extends ViewModel {
               isEditable: false,
               toolTip: new ViewModelToolTipDefinition({
                 localized: "Button",
+              }),
+            });
+          },
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmToggleButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonToggleViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new ButtonToggleViewModel({
+              id: "vmToggleButton",
+              parent: parent,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Toggle Button",
+              }),
+            });
+          },
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmCheckboxButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonCheckBoxViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new ButtonCheckBoxViewModel({
+              id: "vmCheckboxButton",
+              parent: parent,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Checkbox Button",
               }),
             });
           },
@@ -131,7 +166,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputNumberSpinnerViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputNumberSpinnerViewModel({
               id: "vmNumberSpinner",
@@ -153,7 +187,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputSplitNumberSpinnerViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputSplitNumberSpinnerViewModel({
               id: "vmSplitNumberSpinner",
@@ -226,7 +259,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputImageViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputImageViewModel({
               id: "vmImg",
@@ -271,7 +303,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputSliderViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputSliderViewModel({
               id: "vmSlider",

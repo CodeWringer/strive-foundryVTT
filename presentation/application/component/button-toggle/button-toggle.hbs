@@ -1,0 +1,7 @@
+{{!-- Required context:
+viewModel: {InputToggleViewModel}
+cssClass: {String | undefined}
+--}}
+<button id="{{viewModel.id}}" class="strive toggle-button{{#if viewModel.value}} active{{/if}}{{#if (not viewModel.isEditable)}} disabled{{/if}}{{#if cssClass}} {{cssClass}}{{/if}}">
+  <span class="knob"></span>
+</button>

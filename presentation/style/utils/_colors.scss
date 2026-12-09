@@ -17,9 +17,11 @@ $c-bg-themed: #ec5f23d9;
 // # Area backgrounds (input elements)
 // ## Light
 $c-bg-input-light: #d9d6cc;
-$c-bg-input-focus-light: #bdb7ac79;
+$c-bg-input-disabled-light: #acaaa6;
+$c-bg-input-focus-light: #dad1b7;
 // ## Dark
 $c-bg-input-dark: #242329ff;
+$c-bg-input-disabled-dark: rgb(52, 52, 54);
 $c-bg-input-focus-dark: #5c596981;
 
 // Borders
@@ -72,3 +74,15 @@ $c-state-border-success-light: rgb(75 137 74);
 $c-state-border-warn-light: rgb(181, 167, 83);
 $c-state-border-error-light: rgb(131 67 67);
 $c-state-border-info-light: rgb(77 114 145);
+
+// # Button
+// ## Dark
+$c-bg-button-primary-dark: #ec5f23d9;
+$c-bg-button-primary-focus-dark: #f0743fd9;
+$c-bg-button-primary-disabled-dark: #d19d87d9;
+$c-border-highlight-primary-dark: #fd8d5dd9;
+// ## Light
+$c-bg-button-primary-light: #f1ab8dd9;
+$c-bg-button-primary-focus-light: #fda985d9;
+$c-bg-button-primary-disabled-light: #f0ccbcd9;
+$c-border-highlight-primary-light: #d1815fd9;
