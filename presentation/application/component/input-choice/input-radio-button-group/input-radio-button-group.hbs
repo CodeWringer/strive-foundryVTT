@@ -6,7 +6,7 @@ cssClass: String | undefined
   {{!-- Edit mode --}}
   <div class="edit-mode flex flex-row">
   {{#each viewModel._mappedOptions as |option|}}
-    <label id="{{option.vm.id}}" class="flex flex-center flex-grow{{#if option.vm.isEditable}} interactible{{else}} disabled{{/if}}{{#if option.isActive}} active{{/if}}{{#if option.cssClass}} {{option.cssClass}}{{/if}}">
+    <label id="{{option.vm.id}}" class="flex flex-center flex-grow interactible{{#if option.isActive}} active{{/if}}{{#if option.cssClass}} {{option.cssClass}}{{/if}}">
       <input 
         type="radio" 
         class="radio-button" 
@@ -18,9 +18,11 @@ cssClass: String | undefined
   {{/each}}
   </div>
   {{!-- Read mode --}}
-  <div class="read-mode">
+  <div class="read-mode flex flex-center flex-row">
   {{#each viewModel._mappedOptions as |option|}}
-    {{#if option.isActive}}{{{option.activeHtml}}}{{else}}{{{option.inactiveHtml}}}{{/if}}
+    <span id="{{option.vm.id}}" class="flex flex-center flex-grow{{#if option.isActive}} active{{/if}}">
+      {{#if option.isActive}}{{{option.activeHtml}}}{{else}}{{{option.inactiveHtml}}}{{/if}}
+    </span>
   {{/each}}
   </div>
 </div>

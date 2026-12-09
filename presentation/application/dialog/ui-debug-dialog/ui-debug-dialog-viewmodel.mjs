@@ -1,11 +1,17 @@
 import { ITEM_TYPES } from "../../../../business/model/domain/const/item-types.mjs";
 import ChoiceOption from "../../../model/choice-option.mjs";
+import ButtonCheckBoxViewModel from "../../component/button-checkbox/button-checkbox-viewmodel.mjs";
+import ButtonToggleViewModel from "../../component/button-toggle/button-toggle-viewmodel.mjs";
+import ButtonViewModel from "../../component/button/button-viewmodel.mjs";
 import DynamicComponent from "../../component/dynamic-component/dynamic-component.mjs";
 import InputDropDownViewModel from "../../component/input-choice/input-dropdown/input-dropdown-viewmodel.mjs";
+import InputRadioButtonGroupViewModel from "../../component/input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs";
+import StatefulChoiceOption from "../../component/input-choice/stateful-choice-option.mjs";
 import InputImageViewModel from "../../component/input-image/input-image-viewmodel.mjs";
 import InputNumberSpinnerViewModel from "../../component/input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputReferenceViewModel from "../../component/input-reference/input-reference-viewmodel.mjs";
 import InputRichTextViewModel from "../../component/input-rich-text/input-rich-text-viewmodel.mjs";
+import InputSliderViewModel from "../../component/input-slider/input-slider-viewmodel.mjs";
 import InputSplitNumberSpinnerViewModel from "../../component/input-split-number-spinner/input-split-number-spinner-viewmodel.mjs";
 import InputTextFieldViewModel from "../../component/input-textfield/input-textfield-viewmodel.mjs";
 import { TEMPLATES } from "../../templates.mjs";
@@ -43,8 +49,73 @@ export default class UiDebugDialogViewModel extends ViewModel {
     this._vmReferenceValue = null;
     this._vmRichTextValue = "";
     this._vmImgValue = "systems/strive/presentation/image/health-condition-light.svg";
+    this._vmGradedEffectsValue = [];
+    const radioGroupOptions = [
+      new StatefulChoiceOption({
+        value: "option-1",
+        activeHtml: '<i class="ico ico-sort-asc md"></i>',
+      }),
+      new StatefulChoiceOption({
+        value: "option-2",
+        activeHtml: '<i class="ico ico-sort-desc md"></i>',
+      }),
+    ];
+    this._vmRadioGroupValue = radioGroupOptions[0];
+    this._vmSliderValue = 3;
 
     this.sections = [
+      new UiDebugDialogSectionViewModel({
+        id: "vmButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new ButtonViewModel({
+              id: "vmButton",
+              parent: parent,
+              content: '<i class="fas fa-plus"></i>',
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Button",
+              }),
+            });
+          },
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmToggleButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonToggleViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new ButtonToggleViewModel({
+              id: "vmToggleButton",
+              parent: parent,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Toggle Button",
+              }),
+            });
+          },
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmCheckboxButton",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: ButtonCheckBoxViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new ButtonCheckBoxViewModel({
+              id: "vmCheckboxButton",
+              parent: parent,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Checkbox Button",
+              }),
+            });
+          },
+        }),
+      }),
       new UiDebugDialogSectionViewModel({
         id: "vmTextField",
         parent: this,
@@ -95,7 +166,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputNumberSpinnerViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputNumberSpinnerViewModel({
               id: "vmNumberSpinner",
@@ -117,7 +187,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputSplitNumberSpinnerViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputSplitNumberSpinnerViewModel({
               id: "vmSplitNumberSpinner",
@@ -190,7 +259,6 @@ export default class UiDebugDialogViewModel extends ViewModel {
         parent: this,
         dynamicComponent: new DynamicComponent({
           template: InputImageViewModel.TEMPLATE,
-          cssClass: "flex-grow",
           viewModelFactory: (parent) => {
             return new InputImageViewModel({
               id: "vmImg",
@@ -207,7 +275,54 @@ export default class UiDebugDialogViewModel extends ViewModel {
           }
         }),
       }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmRadioGroup",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: InputRadioButtonGroupViewModel.TEMPLATE,
+          cssClass: "flex-grow",
+          viewModelFactory: (parent) => {
+            return new InputRadioButtonGroupViewModel({
+              id: "vmRadioGroup",
+              parent: parent,
+              value: this._vmRadioGroupValue,
+              options: radioGroupOptions,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Radio Button Group",
+              }),
+              onChange: (newValue) => {
+                this._vmRadioGroupValue = newValue;
+              },
+            });
+          }
+        }),
+      }),
+      new UiDebugDialogSectionViewModel({
+        id: "vmSlider",
+        parent: this,
+        dynamicComponent: new DynamicComponent({
+          template: InputSliderViewModel.TEMPLATE,
+          viewModelFactory: (parent) => {
+            return new InputSliderViewModel({
+              id: "vmSlider",
+              parent: parent,
+              value: this._vmSliderValue,
+              min: 0,
+              max: 10,
+              isEditable: false,
+              toolTip: new ViewModelToolTipDefinition({
+                localized: "Slider",
+              }),
+              onChange: (newValue) => {
+                this._vmSliderValue = newValue;
+              },
+            });
+          }
+        }),
+      }),
     ];
+
     for (const section of this.sections) {
       this[section.independentId] = section;
     }

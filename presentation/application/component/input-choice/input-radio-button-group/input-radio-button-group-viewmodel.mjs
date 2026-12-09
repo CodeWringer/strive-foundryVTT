@@ -16,8 +16,8 @@ import StatefulChoiceOption from "../stateful-choice-option.mjs";
  * 
  * @method onChange Callback that is invoked when the value changes. 
  * Receives the following arguments: 
- * * `oldValue: {StatefulChoiceOption}`
- * * `newValue: {StatefulChoiceOption}`
+ * * `newValue: StatefulChoiceOption`
+ * * `oldValue: StatefulChoiceOption`
  */
 export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel {
   /** @override */
@@ -38,7 +38,7 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
   /**
    * Returns the current value. 
    * 
-   * @type {ChoStatefulChoiceOptioniCe}
+   * @type {StatefulChoiceOption}
    */
   get value() { return super.value; }
   /**
@@ -69,8 +69,8 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
    * @param {StatefulChoiceOption | undefined} args.value The current value. 
    * @param {Function | undefined} args.onChange Callback that is invoked 
    * when the value changes. Receives two arguments: 
-   * * `oldValue: {StatefulChoiceOption}`
-   * * `newValue: {StatefulChoiceOption}`
+   * * `newValue: StatefulChoiceOption`
+   * * `oldValue: StatefulChoiceOption`
    */
   constructor(args = {}) {
     super(args);
@@ -99,5 +99,18 @@ export default class InputRadioButtonGroupViewModel extends InputChoiceViewModel
   /** @override */
   _onChange(event) {
     // Overridden to prevent the onChange callback to be invoked (again by the inherited type). 
+  }
+
+  /** @override */
+  _updateReadModeValue() {
+    const readElm = this.element.find("> .read-mode");
+    for (const mappedChoice of this._mappedOptions) {
+      const elm = readElm.find(`#${mappedChoice.vm.id}`);
+      elm.removeClass("active");
+    }
+
+    const mappedChoice = this._mappedOptions.find(it => it.vm.independentId === this.value.value);
+    const elm = readElm.find(`#${mappedChoice.vm.id}`);
+    elm.addClass("active");
   }
 }

@@ -2,9 +2,9 @@
 viewModel: {InputNumberSpinnerViewModel}
 cssClass: {String | undefined}
 --}}
-<div id="{{viewModel.id}}" class="strive input number-spinner flex flex-middle strive-regular-font{{#if cssClass}} {{cssClass}}{{/if}}">
+<div id="{{viewModel.id}}" class="strive input number-spinner strive-regular-font{{#if cssClass}} {{cssClass}}{{/if}}">
   {{!-- Edit mode --}}
-  <div class="edit-mode flex flex-row flex-middle">
+  <div class="edit-mode flex flex-row flex-middle hidden">
     <input 
       type="text"
       name="{{viewModel.id}}"

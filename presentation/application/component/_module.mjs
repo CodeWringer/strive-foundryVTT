@@ -24,6 +24,8 @@ import InputSliderViewModel from "./input-slider/input-slider-viewmodel.mjs";
 import InputRadioButtonGroupViewModel from "./input-choice/input-radio-button-group/input-radio-button-group-viewmodel.mjs";
 import InputChoiceViewModel from "./input-choice/input-choice-viewmodel.mjs";
 import StatefulChoiceOption from "./input-choice/stateful-choice-option.mjs";
+import ButtonToggleViewModel from "./button-toggle/button-toggle-viewmodel.mjs";
+import ButtonCheckBoxViewModel from "./button-checkbox/button-checkbox-viewmodel.mjs";
 
 /**
  * Wraps the `presentation.application.component` module. 
@@ -32,6 +34,8 @@ export const component = {
   ButtonViewModel: ButtonViewModel,
   TextButtonViewModel: TextButtonViewModel,
   DropDownOption: DropDownOption,
+  ButtonToggleViewModel: ButtonToggleViewModel,
+  ButtonCheckBoxViewModel: ButtonCheckBoxViewModel,
   ButtonDropDownViewModel: ButtonDropDownViewModel,
   InputTextFieldViewModel: InputTextFieldViewModel,
   InputNumberSpinnerViewModel: InputNumberSpinnerViewModel,
@@ -64,6 +68,8 @@ export const component = {
     ButtonViewModel.registerHandlebarsPartial();
     TextButtonViewModel.registerHandlebarsPartial();
     ButtonDropDownViewModel.registerHandlebarsPartial();
+    ButtonToggleViewModel.registerHandlebarsPartial();
+    ButtonCheckBoxViewModel.registerHandlebarsPartial();
     InputTextFieldViewModel.registerHandlebarsPartial();
     InputNumberSpinnerViewModel.registerHandlebarsPartial();
     InputDropDownViewModel.registerHandlebarsPartial();

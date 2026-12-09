@@ -7,6 +7,7 @@
 @import 'utils/variables';
 @import 'utils/colors';
 @import 'utils/typography';
+@import '../util/drag-drop/drag-drop';
 
 /* Global styles */
 @import 'global/borders';
@@ -29,7 +30,8 @@
 @import '../application/component/tooltip/tooltip';
 @import '../application/component/button/button';
 @import '../application/component/button-dropdown/button-dropdown';
-@import '../util/drag-drop/drag-drop';
+@import '../application/component/button-toggle/button-toggle';
+@import '../application/component/button-checkbox/button-checkbox';
 @import '../application/item/skill/skill';
 @import '../application/component/ability-level/ability-level';
 @import '../application/component/input-choice/input-dropdown/input-dropdown';
