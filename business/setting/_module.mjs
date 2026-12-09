@@ -1,4 +1,3 @@
-
 import { ConstantsUtil } from "../../common/util/constants-utility.mjs";
 import GameSystemSettingDeclaration from "./game-system-setting-declaration.mjs";
 import GameSystemSetting from "./game-system-setting.mjs";
@@ -9,9 +8,9 @@ import { LIST_ITEM_EXPANSION_MODES } from "./list-item-expansion-modes.mjs";
 import { SETTING_SCOPES } from "./setting-scopes.mjs";
 
 /**
- * Wraps the `business` module, which contains all the 
- * 
- * Note the `ready` function MUST be called immediately after system setup!
+ * Wraps access to FoundryVTT's game settings system. In STRIVE, all settings are 
+ * stored in the world. User settings are associated with their owner via the user ID. 
+ * This functionality accommodates users who frequently clear their browser's cookie cache. 
  */
 export const setting = {
   SETTING_SCOPES: SETTING_SCOPES,

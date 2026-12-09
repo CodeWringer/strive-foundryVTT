@@ -171,7 +171,7 @@ export default class ViewState {
 
     for (const propertyName of this.#propertyNames) {
       // Skip any potential "mistakes" - for example from old versions of the code. 
-      if (PropertyUtil.hasProperty(viewState, propertyName) !== true) continue;
+      if (!(propertyName in viewState)) continue;
       // Override the matching property's value. 
       this.viewModel[propertyName] = viewState[propertyName];
     }

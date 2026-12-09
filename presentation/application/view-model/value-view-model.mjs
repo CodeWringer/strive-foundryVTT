@@ -1,4 +1,4 @@
-import { Callbacks } from "../../../common/callbacks.mjs";
+import { Callbacks } from "../../../common/model/callbacks.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
 import ViewModel from "./view-model.mjs";
 

@@ -4,9 +4,8 @@ import { search } from "./search/_module.mjs";
 import { setting } from "./setting/_module.mjs";
 
 /**
- * Wraps the `business` module, which contains all the 
- * 
- * Note the `init` function MUST be called during system setup!
+ * Handles all the server-side interaction with FoundryVTT. This is where 
+ * FoundryVTT's data-model classes reside, alongside STRIVE's own document model. 
  */
 export const business = {
   model: model,
@@ -22,12 +21,6 @@ export const business = {
     model.init();
     setting.init();
     migration.init();
-  },
-  /**
-   * Initialization to be called during the system's "setup" hook. 
-   */
-  setup: () => {
-    // Nothing, yet.
   },
   /**
    * Initialization to be called during the system's "ready" hook. 

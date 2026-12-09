@@ -75,8 +75,7 @@ import ComplicationHeaderViewModel from "./item/complication/complication-header
 import ComplicationItemSheet from "./item/complication/complication-item-sheet.mjs";
 
 /**
- * Wraps the `presentation.application` module, which contains all dedicated windows, 
- * dialogs and sheets. 
+ * Contains all dedicated windows, dialogs, sheets, components and the `ViewModel` system. 
  */
 export const application = {
   component: component,

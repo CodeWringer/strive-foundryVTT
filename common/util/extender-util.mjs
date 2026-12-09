@@ -2,7 +2,6 @@ import { ValidationUtil } from "./validation-utility.mjs";
 
 /**
  * Provides global functions to register and fetch class extenders. 
- * 
  * @constant
  */
 export const ExtenderUtil = {

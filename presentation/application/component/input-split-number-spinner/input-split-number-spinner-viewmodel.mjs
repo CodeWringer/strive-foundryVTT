@@ -28,13 +28,18 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
   get inputElement() { return undefined; }
 
   /**
+   * @type {Boolean}
+   * @private
+   */
+  #isEditable = false;
+  /**
    * Gets or sets the edit-mode of the control. 
    * 
    * When setting, it will also toggle between edit-mode and read-mode, in the DOM. 
    * @type {Boolean}
    * @override
    */
-  get isEditable() { return super.isEditable; }
+  get isEditable() { return this.#isEditable; }
   set isEditable(value) {
     // set super.isEditable should not be called! 
     // It would prevent selectively enabling children. 
@@ -172,10 +177,11 @@ export default class InputSplitNumberSpinnerViewModel extends InputViewModel {
         maximum: (args.maximum ?? {}).value ?? 0,
       },
     });
-
+    
+    this.#isEditable = args.isEditable ?? false;
     const current = args.current ?? {};
     const maximum = args.maximum ?? {};
-
+    
     this._allowEditingCurrent = current.allowEditing ?? true;
     this._allowEditingMaximum = maximum.allowEditing ?? true;
     this._isCurrentLimitedByMax = current.limitToMax ?? false;

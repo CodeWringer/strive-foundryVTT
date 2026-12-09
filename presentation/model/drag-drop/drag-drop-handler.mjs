@@ -1,10 +1,10 @@
-import { DOCUMENT_COLLECTION_SOURCES } from "../../../business/model/document/document-fetcher/document-collection-source.mjs";
-import DocumentFetcher from "../../../business/model/document/document-fetcher/document-fetcher.mjs";
-import { StringUtil } from "../../../common/util/string-utility.mjs";
-import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
-import FoundryWrapper from "../../../foundry-interop/foundry-wrapper.mjs";
-import { SheetUtil } from "../sheet-utility.mjs";
-import DragData from "./drag-data.mjs";
+import { DOCUMENT_COLLECTION_SOURCES } from "../../../business/model/document/document-fetcher/document-collection-source.mjs"
+import DocumentFetcher from "../../../business/model/document/document-fetcher/document-fetcher.mjs"
+import { StringUtil } from "../../../common/util/string-utility.mjs"
+import { ValidationUtil } from "../../../common/util/validation-utility.mjs"
+import FoundryWrapper from "../../../foundry-interop/foundry-wrapper.mjs"
+import { SheetUtil } from "../../util/sheet-utility.mjs"
+import DragData from "./drag-data.mjs"
 
 /**
  * Enables drag and drop operations on arbitrary HTML elements. 

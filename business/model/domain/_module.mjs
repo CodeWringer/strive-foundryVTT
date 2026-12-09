@@ -22,9 +22,8 @@ import { Skill } from "./skill/skill.mjs";
 import ComparisonTarget from "./comparison-target.mjs";
 
 /**
- * Wraps the `business.model.domain` module, which is a bit of an oddball, 
- * as it contains all the domain specific models that cannot be cleanly 
- * categorized as anything else. 
+ * Contains further domain-specific models. This is a bit of a catch-all as it contains 
+ * domain-specific models that cannot be cleanly categorized as anything else. 
  */
 export const domain = {
   const: constants,

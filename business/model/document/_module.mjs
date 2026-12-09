@@ -23,11 +23,10 @@ import ComplicationDocument from "./item/complication-document.mjs";
 import { documentFetcher } from "./document-fetcher/_module.mjs";
 
 /**
- * Wraps the `business.model.document` module, which contains all the transient 
- * document models as well as associate classes for fetching, creating and 
- * updating transient documents. 
- * 
- * Note the `init` function MUST be called during system setup!
+ * Contains STRIVE's own document model. The classes herein serve as an 'enhanced' view 
+ * on FoundryVTT's data-model. Each FoundryVTT data-model class has a STRIVE version within 
+ * this namespace. These classes abstract away the data-model access, and may provide 
+ * additional read-only convenience getters. 
  */
 export const document = {
   dataBridge: dataBridge,

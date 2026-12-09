@@ -33,9 +33,13 @@ const basePathApplication = `${basePathPresentation}/application`;
  */
 const basePathComponent = `${basePathApplication}/component`;
 
+/**
+ * Provides global access in a centralized location to all of STRIVE's Handlebars and HTML templates. 
+ */
 export const TEMPLATES = {
   application: {
     actor: {
+      // TODO #740
     },
     item: {
       base: {
@@ -173,13 +177,11 @@ export const TEMPLATES = {
       },
     },
   },
+
   /**
-   * Returns the pre-loaded Handlebars templates, for fast access when rendering. 
-   * 
+   * Pre-loads all Handlebars templates, for fast access when rendering, then returns them. 
    * @return {Promise<Any>}
-   * 
    * @async
-   * @private
    */
   _preloadHandlebarsTemplates: async () => {
     const _collectTemplatesInObj = (obj) => {

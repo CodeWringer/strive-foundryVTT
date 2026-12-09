@@ -15,12 +15,12 @@ import InputToggleViewModel from "../../../component/input-toggle/input-toggle-v
 import Tooltip from "../../../component/tooltip/tooltip.mjs"
 import DynamicInputDefinition from "../../../dialog/dynamic-input-dialog/dynamic-input-definition.mjs"
 import DynamicInputDialog from "../../../dialog/dynamic-input-dialog/dynamic-input-dialog.mjs"
-import { DragDropHandler } from "../../../utility/drag-drop-handler.mjs"
 import BaseSheetViewModel from "../../../view-model/base-sheet-viewmodel.mjs"
 import ViewModel from "../../../view-model/view-model.mjs"
 import ItemDropData from "../../item/base/item-drop-data.mjs"
 import ActorActionPointsViewModel from "../part/action-points/actor-action-points-viewmodel.mjs"
 import ActorPersonalsViewModel from "../part/personals/actor-personals-viewmodel.mjs"
+import { DragDropHandler } from "../../../model/drag-drop/drag-drop-handler.mjs"
 
 /**
  * @abstract Inheritors **must** override:

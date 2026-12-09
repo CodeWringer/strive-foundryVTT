@@ -7,13 +7,18 @@ import { ValidationUtil } from "./util/validation-utility.mjs"
 import { ExtenderUtil } from "./util/extender-util.mjs"
 import { LOG_LEVELS } from "./logging/log-levels.mjs"
 import { ConsoleLogger } from "./logging/console-logger.mjs"
-import { CompareUtility } from "./util/compare-utility.mjs"
-import { FormulaUtility } from "./util/formula-utility.mjs"
-import ConstantEntry from "./model/constant-entry.mjs"
-import { Callbacks } from "./callbacks.mjs"
-import Observable from "./observable.mjs"
+import { FormulaUtil } from "./util/formula-utility.mjs"
+import { Callbacks } from "./model/callbacks.mjs"
+import Observable from "./model/observable.mjs"
 
+/**
+ * Contains all shared classes and utilities that find use in the other modules, 
+ * and which cannot be cleanly integrated into them. 
+ */
 export const common = {
+  /**
+   * Contains all the global singleton utilities for various, stateless purposes. 
+   */
   util: {
     array: ArrayUtil,
     constants: ConstantsUtil,
@@ -22,16 +27,14 @@ export const common = {
     string: StringUtil,
     uuid: UuidUtil,
     validation: ValidationUtil,
-    compare: CompareUtility,
-    formula: FormulaUtility,
+    formula: FormulaUtil,
   },
   logging: {
     ConsoleLogger: ConsoleLogger,
     LOG_LEVELS: LOG_LEVELS,
   },
   model: {
-    ConstantEntry: ConstantEntry,
+    Callbacks: Callbacks,
+    Observable: Observable,
   },
-  Callbacks: Callbacks,
-  Observable: Observable,
 };

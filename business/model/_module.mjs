@@ -4,10 +4,7 @@ import { document } from "./document/_module.mjs";
 import { domain } from "./domain/_module.mjs";
 
 /**
- * Wraps the `business.model` module, which contains all data models, both for the 
- * backend and for use in the frontend. 
- * 
- * Note the `init` function MUST be called during system setup!
+ * Contains FoundryVTT's data-model, as well as STRIVE's own document model and domain classes. 
  */
 export const model = {
   dataField: dataField,

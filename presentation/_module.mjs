@@ -2,32 +2,35 @@ import { util } from "./util/_module.mjs";
 import { application } from "./application/_module.mjs";
 import { canvas } from "./canvas/_module.mjs";
 import { font } from "./font/_module.mjs";
-import RulesetExplainer from "./ruleset/ruleset-explainer.mjs";
+import RulesetExplainer from "./model/ruleset-explainer.mjs";
 import { sidebar } from "./application/sidebar/_module.mjs";
-import { TEMPLATES } from "./application/templates.mjs";
 import ChoiceOption from "./model/choice-option.mjs";
 import { GameSystemUserSettings } from "../business/setting/game-system-user-settings.mjs";
 import GameSystemSetting from "../business/setting/game-system-setting.mjs";
 import { SETTING_SCOPES } from "../business/setting/setting-scopes.mjs";
 import { animation } from "./animation/_module.mjs";
 import VisibilityRule from "./model/visibility-rule.mjs";
+import { Rect } from "./model/rect.mjs";
+import DragData from "./model/drag-drop/drag-data.mjs";
+import { DragDropHandler } from "./model/drag-drop/drag-drop-handler.mjs";
 
 /**
- * Wraps the `presentation` module. 
- * 
- * IMPORTANT the `init` function MUST be called during the system's setup!
+ * Contains all presentational logic, i.e. all templates, STRIVE's `ViewModel` system, 
+ * and interactions with Handlebars, Pixi and FoundryVTT in terms of visuals and audio. 
  */
 export const presentation = {
-  TEMPLATES: TEMPLATES,
   util: util,
   font: font,
   application: application,
   canvas: canvas,
   sidebar: sidebar,
-  RulesetExplainer: RulesetExplainer,
   model: {
     ChoiceOption: ChoiceOption,
+    RulesetExplainer: RulesetExplainer,
     VisibilityRule: VisibilityRule,
+    Rect: Rect,
+    DragData: DragData,
+    DragDropHandler: DragDropHandler,
   },
   animation: animation,
   /**
@@ -53,6 +56,7 @@ export const presentation = {
    */
   ready: () => {
     util.ready();
+    DragDropHandler.ready();
     
     // Enable STRIVE's custom font, based on user setting. 
     const isUsingStriveFont = new GameSystemSetting({

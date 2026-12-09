@@ -1,4 +1,4 @@
-import { Callbacks } from "../../../common/callbacks.mjs";
+import { Callbacks } from "../../../common/model/callbacks.mjs";
 import { ArrayUtil } from "../../../common/util/array-utility.mjs";
 import { ExtenderUtil } from "../../../common/util/extender-util.mjs";
 import { PropertyUtil } from "../../../common/util/property-utility.mjs";

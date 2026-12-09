@@ -1,4 +1,4 @@
-import Observable from "../../../../common/observable.mjs"
+import Observable from "../../../../common/model/observable.mjs"
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs"
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs"
 import { SheetUtil } from "../../../util/sheet-utility.mjs"

@@ -15,7 +15,7 @@ import InputDropDownViewModel from "../input-choice/input-dropdown/input-dropdow
 import InputNumberSpinnerViewModel from "../input-number-spinner/input-number-spinner-viewmodel.mjs";
 import InputRichTextViewModel from "../input-rich-text/input-rich-text-viewmodel.mjs";
 import InputTextFieldViewModel from "../input-textfield/input-textfield-viewmodel.mjs";
-import { Callbacks } from "../../../../common/callbacks.mjs";
+import { Callbacks } from "../../../../common/model/callbacks.mjs";
 
 export default class GradedEffectViewModel extends DocumentViewModel {
   /** @override */

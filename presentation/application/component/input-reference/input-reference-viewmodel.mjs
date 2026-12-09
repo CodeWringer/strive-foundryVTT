@@ -5,7 +5,7 @@ import { Search, SEARCH_MODES, SearchItem } from "../../../../business/search/se
 import { ArrayUtil } from "../../../../common/util/array-utility.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import { DragDropHandler } from "../../../util/drag-drop/drag-drop-handler.mjs";
+import { DragDropHandler } from "../../../model/drag-drop/drag-drop-handler.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { SheetUtil } from "../../../util/sheet-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";

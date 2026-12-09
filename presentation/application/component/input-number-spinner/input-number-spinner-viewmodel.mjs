@@ -1,4 +1,4 @@
-import { FormulaUtility } from "../../../../common/util/formula-utility.mjs";
+import { FormulaUtil } from "../../../../common/util/formula-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
 import HandlebarsWrapper from "../../../util/handlebars-wrapper.mjs";
 import { TEMPLATES } from "../../templates.mjs";
@@ -55,7 +55,7 @@ export default class InputNumberSpinnerViewModel extends InputViewModel {
   set value(newValue) {
     let parsedValue = NaN;
     try {
-      parsedValue = FormulaUtility.eval(newValue);
+      parsedValue = FormulaUtil.eval(newValue);
     } catch (error) {
       // TODO: error pop-up
     }

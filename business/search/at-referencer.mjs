@@ -1,7 +1,12 @@
-import { common } from "../../common/_module.mjs";
+import { PropertyUtil } from "../../common/util/property-utility.mjs";
+import { ValidationUtil } from "../../common/util/validation-utility.mjs";
 
 /**
  * Provides a means of resolving "@"-references, using a given document. 
+ * 
+ * For a document to support the `AtReferencer`, it must implement a `resolveReference` method, 
+ * with these arguments:
+ * * `reference: String` - A string that represents the term to search for. E.g. `"@Heavy Armor"`
  */
 export default class AtReferencer {
   /**
@@ -133,26 +138,16 @@ export default class AtReferencer {
 
     // If the document defines a resolution function, let it make its 
     // attempt, first. 
-    if (document.resolveReference !== undefined) {
+    if (ValidationUtil.isDefined(document.resolveReference)) {
       const match = document.resolveReference(comparableReference, propertyPath);
-      if (match !== undefined) {
+      if (ValidationUtil.isDefined(match)) {
         return match;
       }
     }
 
     // Look in properties. 
-    try {
-      if (propertyPath !== undefined) {
-        return common.util.property.getByPath(document, propertyPath);
-      }
-    } catch (error) {
-      if (error.message.startsWith("Failed to get nested property value")) {
-        // Such errors are expected for "bad" property paths and can be ignored safely. 
-        game.strive.logger.warning(error.message);
-      } else {
-        // Any other error is re-thrown. 
-        throw error;
-      }
+    if (ValidationUtil.isDefined(propertyPath)) {
+      return PropertyUtil.getByPath(document, propertyPath);
     }
     return undefined;
   }
