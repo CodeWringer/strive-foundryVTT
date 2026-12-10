@@ -270,7 +270,7 @@ export default class ListViewModel extends ViewModel {
       isEditable: true,
       icon: '<i class="ico ico-search lg"></i>',
       enableClearButton: true,
-      placeholder: StringUtil.getLoca("system.general.filter"),
+      placeholder: StringUtil.getLoca("system.filter"),
       visible: this.enableFilter,
       onChange: (newValue) => {
         this.searchTerm = newValue;

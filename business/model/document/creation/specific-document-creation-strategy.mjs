@@ -142,7 +142,7 @@ export default class SpecificDocumentCreationStrategy extends DocumentCreationSt
     // Insert "custom" choice. 
     const customChoice = new ChoiceOption({
       value: this.customChoiceValue,
-      localizedValue: game.i18n.localize("system.general.custom"),
+      localizedValue: game.i18n.localize("system.custom"),
     });
     sortedOptions.splice(0, 0, customChoice);
 
@@ -162,7 +162,7 @@ export default class SpecificDocumentCreationStrategy extends DocumentCreationSt
       // Document collection choices input
       new DynamicInputDefinition({
         name: this.nameInputCollectionSources,
-        localizedLabel: game.i18n.localize("system.general.collection"),
+        localizedLabel: game.i18n.localize("system.collection"),
         template: InputDropDownViewModel.TEMPLATE,
         rememberValue: true,
         viewModelFactory: async (id, parent, overrides) => {
@@ -288,7 +288,7 @@ export default class SpecificDocumentCreationStrategy extends DocumentCreationSt
 
     const localizedType = game.i18n.localize(`TYPES.${this._generalType}.${this.documentType}`);
     const localizedDialogTitle = StringUtil.format(
-      game.i18n.localize("system.general.add.query"),
+      game.i18n.localize("system.add.query"),
       localizedType
     );
     const dialog = await new DynamicInputDialog({

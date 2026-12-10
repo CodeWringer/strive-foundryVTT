@@ -36,7 +36,7 @@ export default class ExpertiseListViewModel extends ListViewModel {
       }),
       new DropDownOption({
         localizedValue: StringUtil.format(
-          StringUtil.getLoca("system.general.sort.sortAscendingBy"),
+          StringUtil.getLoca("system.sort.sortAscendingBy"),
           StringUtil.getLoca("system.item.expertise.name")
         ),
         icon: "ico ico-sort-asc",
@@ -50,7 +50,7 @@ export default class ExpertiseListViewModel extends ListViewModel {
       }),
       new DropDownOption({
         localizedValue: StringUtil.format(
-          StringUtil.getLoca("system.general.sort.sortDescendingBy"),
+          StringUtil.getLoca("system.sort.sortDescendingBy"),
           StringUtil.getLoca("system.item.expertise.name")
         ),
         icon: "ico ico-sort-desc",
@@ -64,7 +64,7 @@ export default class ExpertiseListViewModel extends ListViewModel {
       }),
       new DropDownOption({
         localizedValue: StringUtil.format(
-          StringUtil.getLoca("system.general.sort.sortAscendingBy"),
+          StringUtil.getLoca("system.sort.sortAscendingBy"),
           StringUtil.getLoca("system.item.expertise.level")
         ),
         icon: "ico ico-sort-asc",
@@ -78,7 +78,7 @@ export default class ExpertiseListViewModel extends ListViewModel {
       }),
       new DropDownOption({
         localizedValue: StringUtil.format(
-          StringUtil.getLoca("system.general.sort.sortDescendingBy"),
+          StringUtil.getLoca("system.sort.sortDescendingBy"),
           StringUtil.getLoca("system.item.expertise.level")
         ),
         icon: "ico ico-sort-desc",
@@ -161,11 +161,11 @@ export default class ExpertiseListViewModel extends ListViewModel {
         onClick: async (item) => {
           const dialog = await new ConfirmableModalDialog({
             easyDismissal: true,
-            title: StringUtil.getLoca("system.general.delete.confirm"),
+            title: StringUtil.getLoca("system.delete.confirm"),
             sections: [
               new DynamicComponent({
                 html: `<p class="font-size-md">${StringUtil.format(
-                  StringUtil.getLoca("system.general.delete.confirmOf"),
+                  StringUtil.getLoca("system.delete.confirmOf"),
                   item.document.name
                 )}</p>`,
               }),

@@ -18,14 +18,14 @@ export class VisibilityMode extends LocalizableConstantEntry {}
 export const VISIBILITY_MODES = {
   public: new VisibilityMode({
     name: "public",
-    localizableName: "system.general.messageVisibility.public"
+    localizableName: "system.messageVisibility.public"
   }),
   self: new VisibilityMode({
     name: "self",
-    localizableName: "system.general.messageVisibility.self"
+    localizableName: "system.messageVisibility.self"
   }),
   gm: new VisibilityMode({
     name: "gm",
-    localizableName: "system.general.messageVisibility.gm"
+    localizableName: "system.messageVisibility.gm"
   }),
 };

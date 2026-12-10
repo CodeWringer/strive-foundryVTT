@@ -29,7 +29,7 @@ export default class SendToChatHandler {
       inputDefinitions: [
         new DynamicInputDefinition({
           name: nameInputVisibility,
-          localizedLabel: game.i18n.localize("system.general.messageVisibility.label"),
+          localizedLabel: game.i18n.localize("system.messageVisibility.label"),
           template: InputDropDownViewModel.TEMPLATE,
           viewModelFactory: (id, parent, overrides) => new InputDropDownViewModel({
             id: id,

@@ -94,7 +94,7 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       options: comparisonOperatorOptions,
       showValue: false,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.comparisonOperator.comparisonOperator"),
+        localized: StringUtil.getLoca("system.comparisonOperator.comparisonOperator"),
       }),
       onChange: (newVal) => {
         this.document.comparisonOperator = COMPARISON_OPERATORS[newVal.value];
@@ -113,7 +113,7 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       options: comparisonTargetTypeOptions,
       visible: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.comparisonTargetType.comparisonTargetType"),
+        localized: StringUtil.getLoca("system.comparisonTargetType.comparisonTargetType"),
       }),
       onChange: (newVal) => {
         this.document.comparisonTarget = new ComparisonTarget({
@@ -128,8 +128,8 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       value: this.document.comparisonTarget?.data,
       visible: comparisonTargetTypeOption.value !== COMPARISON_TARGET_TYPES.hit.name,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.comparisonTarget.comparisonTarget"),
-        additionalLocalized: StringUtil.getLoca("system.general.comparisonTarget.additional")
+        localized: StringUtil.getLoca("system.comparisonTarget.comparisonTarget"),
+        additionalLocalized: StringUtil.getLoca("system.comparisonTarget.additional")
       }),
       onChange: (newValue) => {
         this.document.comparisonTarget = new ComparisonTarget({
@@ -144,8 +144,8 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       parent: this,
       value: this.document.threshold,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.comparisonThreshold.comparisonThreshold"),
-        additionalLocalized: StringUtil.getLoca("system.general.comparisonThreshold.additional"),
+        localized: StringUtil.getLoca("system.comparisonThreshold.comparisonThreshold"),
+        additionalLocalized: StringUtil.getLoca("system.comparisonThreshold.additional"),
       }),
       onChange: (newVal) => {
         this.document.threshold = newVal;
@@ -167,8 +167,8 @@ export default class GradedEffectViewModel extends DocumentViewModel {
       options: [
         new DropDownOption({
           localizedValue: StringUtil.format(
-            StringUtil.getLoca("system.general.delete.deleteOf"),
-            StringUtil.getLoca("system.domain.gradedEffect.gradedEffect")
+            StringUtil.getLoca("system.delete.deleteOf"),
+            StringUtil.getLoca("system.gradedEffect.gradedEffect")
           ),
           icon: "fas fa-trash",
           onClick: () => {

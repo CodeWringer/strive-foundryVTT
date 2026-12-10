@@ -46,7 +46,7 @@ export default class ExpertiseCreationStrategy extends DocumentCreationStrategy 
       inputDefinitions: [
         new DynamicInputDefinition({
           name: inputName,
-          localizedLabel: game.i18n.localize("system.general.name.label"),
+          localizedLabel: game.i18n.localize("system.name.label"),
           template: InputTextFieldViewModel.TEMPLATE,
           viewModelFactory: async (id, parent, overrides) => {
             return new InputTextFieldViewModel({

@@ -6,7 +6,7 @@ export default class PlainActorSheet extends ActorSheetSubType {
   get template() { return PlainActorSheetViewModel.TEMPLATE; }
 
   /** @override */
-  get localizedType() { return game.i18n.localize("system.general.actor.plain.abbreviation"); }
+  get localizedType() { return game.i18n.localize("system.actor.plain.abbreviation"); }
   
   /** @override */
   createViewModel(context, document, sheet) {

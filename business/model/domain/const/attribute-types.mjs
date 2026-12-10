@@ -17,21 +17,21 @@ export class AttributeType extends LocalizableConstantEntry {}
 export const ATTRIBUTE_TYPES = {
   normal: new AttributeType({
     name: "normal",
-    localizableName: "system.domain.attribute.type.normal",
+    localizableName: "system.attribute.type.normal",
   }),
   core: new AttributeType({
     name: "core",
-    localizableName: "system.domain.attribute.type.core",
+    localizableName: "system.attribute.type.core",
     icon: "ico ico-buff-themed",
   }),
   favored: new AttributeType({
     name: "favored",
-    localizableName: "system.domain.attribute.type.favored",
+    localizableName: "system.attribute.type.favored",
     icon: "ico ico-buff-themed",
   }),
   penalized: new AttributeType({
     name: "penalized",
-    localizableName: "system.domain.attribute.type.penalized",
+    localizableName: "system.attribute.type.penalized",
     icon: "ico ico-debuff-themed",
   }),
 };

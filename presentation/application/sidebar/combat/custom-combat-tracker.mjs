@@ -109,7 +109,7 @@ export default class CustomCombatTracker extends FoundryWrapper.CombatTracker {
             inputDefinitions: [
               new DynamicInputDefinition({
                 name: inputVisibility,
-                localizedLabel: game.i18n.localize("system.general.messageVisibility.query"),
+                localizedLabel: game.i18n.localize("system.messageVisibility.query"),
                 template: InputDropDownViewModel.TEMPLATE,
                 viewModelFactory: (id, parent, overrides) => {
                   return new InputDropDownViewModel({

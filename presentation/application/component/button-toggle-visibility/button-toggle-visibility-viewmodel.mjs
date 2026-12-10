@@ -85,7 +85,7 @@ export default class ButtonToggleVisibilityViewModel extends ButtonToggleIconVie
   constructor(args = {}) {
     super({
       ...args,
-      localizedToolTip: args.localizedToolTip ?? game.i18n.localize("system.general.toggleVisibility"),
+      localizedToolTip: args.localizedToolTip ?? game.i18n.localize("system.toggleVisibility"),
     });
     ValidationUtil.validateOrThrow(args, ["visGroup"]);
 

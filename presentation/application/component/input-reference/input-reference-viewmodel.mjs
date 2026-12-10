@@ -444,7 +444,7 @@ export default class InputReferenceViewModel extends InputViewModel {
 
       if (i < topMapped.length) {
         const topMappedItem = topMapped[i];
-        const sourceLoca = StringUtil.format2(StringUtil.getLoca("system.general.reference.referenceFrom"), {
+        const sourceLoca = StringUtil.format2(StringUtil.getLoca("system.reference.referenceFrom"), {
           type: StringUtil.getLoca(`TYPES.Item.${topMappedItem.type}`),
           pack: topMappedItem.pack,
         });

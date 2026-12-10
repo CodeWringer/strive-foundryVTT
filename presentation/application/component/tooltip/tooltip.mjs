@@ -85,7 +85,7 @@ export default class Tooltip {
   #content = "";
   get content() {
     if (ValidationUtil.isNotBlankOrUndefined(this.additionalContent) && !this._modifierIsDown) {
-      const localizedAdditionalHint = StringUtil.getLoca("system.general.additionalContentHint");
+      const localizedAdditionalHint = StringUtil.getLoca("system.additionalContentHint");
       return `${this.#content} | (${localizedAdditionalHint})`;
     } else {
       return this.#content;

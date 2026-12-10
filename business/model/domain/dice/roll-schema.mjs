@@ -108,7 +108,7 @@ export class RollSchema {
     // Prepare the dialog. 
     // By default, it allows selection of the visibility mode. 
     const dialog = new ConfirmableModalDialog({
-      title: StringUtil.getLoca("system.general.roll.query"),
+      title: StringUtil.getLoca("system.roll.query"),
       easyDismissal: true,
       sections: [
         new DynamicComponent({
@@ -118,7 +118,7 @@ export class RollSchema {
             parent: parent,
             sections: [
               new DynamicComponent({
-                html: `<p>${StringUtil.getLoca("system.general.messageVisibility.visibility")}</p>`
+                html: `<p>${StringUtil.getLoca("system.messageVisibility.visibility")}</p>`
               }),
               new DynamicComponent({
                 template: InputDropDownViewModel.TEMPLATE,

@@ -262,7 +262,7 @@ export class DragDropHandler {
 
       const rect = SheetUtil.getElementRect(jElement);
       const padding = 8;
-      jElement.append(`<div class="drag-accept flex flex-center font-size-md" style="width: ${rect.width + padding}px; height: ${rect.height + padding}px;">${StringUtil.getLoca("system.general.dragDrop.accept")}</div>`)
+      jElement.append(`<div class="drag-accept flex flex-center font-size-md" style="width: ${rect.width + padding}px; height: ${rect.height + padding}px;">${StringUtil.getLoca("system.dragDrop.accept")}</div>`)
     });
     this._onDragEndId = DragDropHandler.onDragEnd((event) => {
       jElement.find(".drag-accept").remove();

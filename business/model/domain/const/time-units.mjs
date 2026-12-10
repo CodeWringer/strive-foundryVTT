@@ -19,22 +19,22 @@ export class TimeUnit extends LocalizableConstantEntry {}
 export const TIME_UNITS = {
   none: new TimeUnit({
     name: "none",
-    localizableName: "system.general.timeUnit.none",
+    localizableName: "system.timeUnit.none",
   }),
   second: new TimeUnit({
     name: "second",
-    localizableName: "system.general.timeUnit.second",
+    localizableName: "system.timeUnit.second",
   }),
   minute: new TimeUnit({
     name: "minute",
-    localizableName: "system.general.timeUnit.minute",
+    localizableName: "system.timeUnit.minute",
   }),
   hour: new TimeUnit({
     name: "hour",
-    localizableName: "system.general.timeUnit.hour",
+    localizableName: "system.timeUnit.hour",
   }),
   day: new TimeUnit({
     name: "day",
-    localizableName: "system.general.timeUnit.day",
+    localizableName: "system.timeUnit.day",
   }),
 };

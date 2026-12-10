@@ -15,14 +15,14 @@ export class DocumentCollectionPrecedence extends LocalizableConstantEntry {}
 export const DOCUMENT_COLLECTION_PRECEDENCES = {
   world: new DocumentCollectionPrecedence({
     name: "world",
-    localizableName: "system.general.collectionPrecedence.world"
+    localizableName: "system.collectionPrecedence.world"
   }),
   system: new DocumentCollectionPrecedence({
     name: "system",
-    localizableName: "system.general.collectionPrecedence.system"
+    localizableName: "system.collectionPrecedence.system"
   }),
   modules: new DocumentCollectionPrecedence({
     name: "modules",
-    localizableName: "system.general.collectionPrecedence.modules"
+    localizableName: "system.collectionPrecedence.modules"
   }),
 }

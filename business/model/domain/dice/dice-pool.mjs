@@ -19,7 +19,7 @@ export class DicePoolRollResultType extends LocalizableConstantEntry {}
 export const DICE_POOL_RESULT_TYPES = {
   none: new DicePoolRollResultType({
     name: "NONE",
-    localizableName: "system.general.none.label",
+    localizableName: "system.none.label",
   }),
   success: new DicePoolRollResultType({
     name: "SUCCESS",

@@ -71,7 +71,7 @@ export default class CharacterActorSheetViewModel extends BaseSheetViewModel {
       onChange: (newValue) => {
         this.document.name = newValue;
       },
-      placeholder: game.i18n.localize("system.general.name.label"),
+      placeholder: game.i18n.localize("system.name.label"),
     });
     this.vmImg = new InputImageViewModel({
       parent: this,

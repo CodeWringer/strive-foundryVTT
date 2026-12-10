@@ -59,7 +59,7 @@ export default class GeneralApplication extends FoundryWrapper.HandlebarsApplica
     let loca = this.localizedDocumentType;
     if ((this.viewModel ?? {}).isEditable) {
       loca = StringUtil.format(
-        StringUtil.getLoca("system.general.edit.editingSheet"),
+        StringUtil.getLoca("system.edit.editingSheet"),
         loca,
       );
     }

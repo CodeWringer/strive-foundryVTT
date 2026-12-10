@@ -19,32 +19,32 @@ export class Attribute extends LocalizableConstantEntry {}
 export const ATTRIBUTES = {
   agility: new Attribute({
     name: "agility",
-    localizableName: "system.domain.attribute.agility.agility",
-    localizableAbbreviation: "system.domain.attribute.agility.abbreviation",
+    localizableName: "system.attribute.agility.agility",
+    localizableAbbreviation: "system.attribute.agility.abbreviation",
     icon: "ico-agility-solid",
   }),
   awareness: new Attribute({
     name: "awareness",
-    localizableName: "system.domain.attribute.awareness.awareness",
-    localizableAbbreviation: "system.domain.attribute.awareness.abbreviation",
+    localizableName: "system.attribute.awareness.awareness",
+    localizableAbbreviation: "system.attribute.awareness.abbreviation",
     icon: "ico-awareness-solid",
   }),
   strength: new Attribute({
     name: "strength",
-    localizableName: "system.domain.attribute.strength.strength",
-    localizableAbbreviation: "system.domain.attribute.strength.abbreviation",
+    localizableName: "system.attribute.strength.strength",
+    localizableAbbreviation: "system.attribute.strength.abbreviation",
     icon: "ico-strength-solid",
   }),
   toughness: new Attribute({
     name: "toughness",
-    localizableName: "system.domain.attribute.toughness.toughness",
-    localizableAbbreviation: "system.domain.attribute.toughness.abbreviation",
+    localizableName: "system.attribute.toughness.toughness",
+    localizableAbbreviation: "system.attribute.toughness.abbreviation",
     icon: "ico-toughness-solid",
   }),
   wit: new Attribute({
     name: "wit",
-    localizableName: "system.domain.attribute.wit.wit",
-    localizableAbbreviation: "system.domain.attribute.wit.abbreviation",
+    localizableName: "system.attribute.wit.wit",
+    localizableAbbreviation: "system.attribute.wit.abbreviation",
     icon: "ico-wit-solid",
   }),
 };

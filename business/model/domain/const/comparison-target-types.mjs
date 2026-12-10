@@ -14,10 +14,10 @@ export class ComparisonTargetType extends LocalizableConstantEntry {}
 export const COMPARISON_TARGET_TYPES = {
   hit: new ComparisonTargetType({
     name: "hit",
-    localizableName: "system.general.comparisonTargetType.hit",
+    localizableName: "system.comparisonTargetType.hit",
   }),
   attribute: new ComparisonTargetType({
     name: "attribute",
-    localizableName: "system.general.comparisonTargetType.attribute",
+    localizableName: "system.comparisonTargetType.attribute",
   }),
 };

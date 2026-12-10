@@ -24,86 +24,92 @@
     "gm": "GM"
   },
   "system": {
-    "debug": {
-      "uiDebugDialogTitle": "UI Element Debug Dialog"
-    },
-    "migration": {
-      "title": "Data Migration",
-      "titleMigrationRequired": "Data Migration Required",
-      "performingMigration": "Performing Migration...",
-      "fromVersion": "Your world is currently on system version: ",
-      "toVersion": "Your world will be migrated to system version: ",
-      "initialHint": "Please make sure none of your players are logged in to the world during migration. Also, please be sure to make a manual backup copy of the world, before beginning migration.",
-      "cancelNote": "Please note that you can cancel this process, but your world may not work properly with the current version of the system.",
-      "error": "Error",
-      "errorHint": "WARNING: An error has occurred during processing. The error should have been written to your browser's console. Make sure to copy the entire error message and submit an issue at ",
-      "completion": "Data migration completed!",
-      "completionHint": "Please exit and save your world once to ensure the migration changes are properly saved, before continuing to use the world. After that, your world should be good to go!",
-      "inProgress": "Migration in progress, please wait...",
-      "migrationRequiredUserWarning": "It seems this world is not up to date with the installed system version. Please coordinate with your game master and log out while they migrate the world system.",
-      "progressNumbers": "Step %{current} of %{total}"
-    },
-    "settings": {
-      "saveChanges": "Save Changes",
-      "autoActionPointRefill": {
-        "label": "Automatic AP Refilling",
-        "hint": "If checked, action points will refill for a character at the start of every combat turn."
+    "actor": {
+      "character": {
+        "character": "Character"
       },
-      "autoRemoveSameCombatants": {
-        "label": "Synchronized Combatant Removal",
-        "hint": "If checked, when removing a combatant that belongs to a character with multiple combat initiatives, will also remove the other entries of that character from the combat tracker."
-      },
-      "enableMomentumBar": {
-        "label": "Enable Combat Tracker Momentum Bar",
-        "hint": "If checked, will add the Momentum tracker Bar to the combat tracker."
-      },
-      "fancyFont": {
-        "label": "STRIVE Regular Font",
-        "hint": "Toggles the 'STRIVE Regular' font off or on."
-      },
-      "toggleDebug": {
-        "label": "Debug Mode",
-        "hint": "Toggles debug mode on - increases log verbosity, at the cost of performance."
-      },
-      "healthConditions": {
-        "label": "Condition Customization",
-        "hint": "Allows hiding system default Conditions.",
-        "configureSystemDefaults": "Configure System Condition Visibilities"
-      },
-      "toggleReminders": {
-        "label": "Reminder Hints",
-        "hint": "Toggles the display of rule reminders. For example, when toggled off, will no longer show the general combat actions on the character sheet and won't show the reminder to fork skills on the roll dialog."
-      },
-      "toggleExpertiseVisibility": {
-        "label": "Unusable Expertise Visibility",
-        "hint": "Toggles the visibility of Expertises that are unusable (due to their owning skill's level being too low for the Expertise's requirement)."
-      },
-      "listItemExpansionMode": {
-        "label": "List Item Expansion Mode",
-        "hint": "Controls how list items on actor sheets are expanded. Window: list items will be expanded into a separate window. Inline: list items will be expanded directly into the sheet they're part of, without any separate window.",
-        "window": "Window",
-        "inline": "Inline",
-        "inline_locked": "Inline (Locked)"
+      "plain": {
+        "plain": "Plain Actor"
       }
+    },
+    "add": {
+      "add": "Add",
+      "addOf": "Add '%s'",
+      "addType": "Add %s",
+      "addTypeOf": "Add %s '%s'",
+      "addTypeTo": "Add %s to %s",
+      "query": "Select %s to Add"
+    },
+    "additionalContentHint": "Hold 'Alt' to see more",
+    "adjustInputLabel": "Amount to add/subtract",
+    "attribute": {
+      "agility": {
+        "abbreviation": "AGI",
+        "agility": "Agility"
+      },
+      "attribute": "Attribute",
+      "awareness": {
+        "abbreviation": "AWAR",
+        "awareness": "Awareness"
+      },
+      "strength": {
+        "abbreviation": "STR",
+        "strength": "Strength"
+      },
+      "toughness": {
+        "abbreviation": "TOUGH",
+        "toughness": "Toughness"
+      },
+      "type": {
+        "core": "Core",
+        "favored": "Favored",
+        "normal": "Normal",
+        "penalized": "Penalized"
+      },
+      "wit": {
+        "abbreviation": "WIT",
+        "wit": "Wit"
+      }
+    },
+    "cancel": "Cancel",
+    "clearCurrentValue": "Clear the current value",
+    "collection": "Collection",
+    "collectionPrecedence": {
+      "modules": "Modules",
+      "system": "System",
+      "world": "World"
+    },
+    "collectionSources": {
+      "all": "All",
+      "allCompendia": "All Compendia",
+      "moduleCompendia": "Module Compendia",
+      "systemAndModuleCompendia": "System and Module Compendia",
+      "systemCompendia": "System Compendia",
+      "world": "World",
+      "worldAndWorldCompendia": "World And World Compendia",
+      "worldCompendia": "World Compendia"
     },
     "combat": {
       "momentum": {
         "action": "Momentum Action",
-        "plural": "Momentum Actions",
-        "momentum": "Momentum",
-        "min": "Minimum Momentum: %{min}",
-        "max": "Maximum Momentum: %{max}",
-        "imgDesperate": "Desperate Measure Image",
-        "nameDesperate": "Desperate Measure Name",
         "descriptionDesperate": "Desperate Measure Description",
-        "imgHeroic": "Heroic Act Image",
-        "nameHeroic": "Heroic Act Name",
         "descriptionHeroic": "Heroic Act Description",
-        "shiftDesperate": "Desperate Measure Momentum Shift",
-        "shiftHeroic": "Heroic Act Momentum Shift",
-        "shift": "Momentum Shift",
+        "imgDesperate": "Desperate Measure Image",
+        "imgHeroic": "Heroic Act Image",
+        "max": "Maximum Momentum: %{max}",
+        "min": "Minimum Momentum: %{min}",
+        "momentum": "Momentum",
+        "nameDesperate": "Desperate Measure Name",
+        "nameHeroic": "Heroic Act Name",
+        "plural": "Momentum Actions",
         "reminder": {
-          "reminder": "When Momentum reaches <code>%{desperationThreshold}</code>, <b>Desperate Measures</b> become available. When it reaches <code>+%{heroismThreshold}</code>, <b>Heroic Acts</b> become available.<br><div class='grid col2 gap-lg borders dark'><h3 class='strive strive-regular-font'>Losing Momentum</h3><h3 class='strive strive-regular-font'>Gaining Momentum</h3>%{row1}%{row2}%{row3}%{row4}%{row5}</div>",
+          "gainingMomentum": {
+            "1": "<span>Successfully attacking a foe: <code>+2</code></span>",
+            "2": "<span>Helping another PC or ally: <code>+2</code></span>",
+            "3": "<span>Causing an Injury in a foe: <code>+5</code></span>",
+            "4": "<span>Slaying a feeble foe: <code>+5</code></span>",
+            "5": "<span>Slaying a non-feeble foe: <code>+15</code></span>"
+          },
           "losingMomentum": {
             "1": "<span>PC or ally being successfully attacked: <code>-2</code></span>",
             "2": "<span>A foe helping <i>their</i> ally: <code>-2</code></span>",
@@ -111,362 +117,97 @@
             "4": "<span>Ally struck down or PC brought to Death's Door: <code>-15</code></span>",
             "5": "<span>PC struck down: <code>-40</code></span>"
           },
-          "gainingMomentum": {
-            "1": "<span>Successfully attacking a foe: <code>+2</code></span>",
-            "2": "<span>Helping another PC or ally: <code>+2</code></span>",
-            "3": "<span>Causing an Injury in a foe: <code>+5</code></span>",
-            "4": "<span>Slaying a feeble foe: <code>+5</code></span>",
-            "5": "<span>Slaying a non-feeble foe: <code>+15</code></span>"
-          }
-        }
+          "reminder": "When Momentum reaches <code>%{desperationThreshold}</code>, <b>Desperate Measures</b> become available. When it reaches <code>+%{heroismThreshold}</code>, <b>Heroic Acts</b> become available.<br><div class='grid col2 gap-lg borders dark'><h3 class='strive strive-regular-font'>Losing Momentum</h3><h3 class='strive strive-regular-font'>Gaining Momentum</h3>%{row1}%{row2}%{row3}%{row4}%{row5}</div>"
+        },
+        "shift": "Momentum Shift",
+        "shiftDesperate": "Desperate Measure Momentum Shift",
+        "shiftHeroic": "Heroic Act Momentum Shift"
       }
     },
-    "general": {
-      "add": {
-        "add": "Add",
-        "addOf": "Add '%s'",
-        "addType": "Add %s",
-        "addTypeTo": "Add %s to %s",
-        "addTypeOf": "Add %s '%s'",
-        "query": "Select %s to Add"
-      },
-      "adjustInputLabel": "Amount to add/subtract",
-      "additionalContentHint": "Hold 'Alt' to see more",
-      "cancel": "Cancel",
-      "confirm": "Confirm",
-      "contextMenu": "Context-Menu",
-      "collection": "Collection",
-      "collectionSources": {
-        "all": "All",
-        "allCompendia": "All Compendia",
-        "systemCompendia": "System Compendia",
-        "moduleCompendia": "Module Compendia",
-        "systemAndModuleCompendia": "System and Module Compendia",
-        "worldAndWorldCompendia": "World And World Compendia",
-        "worldCompendia": "World Compendia",
-        "world": "World"
-      },
-      "collectionPrecedence": {
-        "world": "World",
-        "system": "System",
-        "modules": "Modules"
-      },
-      "custom": "Custom",
-      "clearCurrentValue": "Clear the current value",
-      "comparisonOperator": {
-        "comparisonOperator": "Comparison Operator",
-        "lessThan": "Less",
-        "lessEquals": "Less or equals",
-        "equals": "Equals",
-        "greaterThan": "Greater",
-        "greaterEquals": "Greater or equals"
-      },
-      "comparisonTarget": {
-        "comparisonTarget": "Comparison Target",
-        "additional": "In case of 'Hit', no additional comparison target is needed. <br>In case of 'Attribute', this should be the @-reference of that Attribute. E.g. <code>@agi</code>"
-      },
-      "comparisonThreshold": {
-        "comparisonThreshold": "Threshold",
-        "additional": "In combination with the 'comparison type' and 'comparison target', this yields the final comparison equation. E.g. 'Greater than or equal to 3 Hits'"
-      },
-      "comparisonTargetType": {
-        "comparisonTargetType": "Comparison Target Type",
-        "hit": "Hit(s)",
-        "attribute": "Attribute"
-      },
-      "decrement": "Decrement",
-      "delete": {
-        "delete": "Delete",
-        "deleteOf": "Delete '%s'",
-        "deleteType": "Delete %s",
-        "deleteTypeOf": "Delete %s '%s'",
-        "confirm": "Confirm Deletion",
-        "confirmOf": "Confirm Deletion of '%s'",
-        "confirmTypeOf": "Confirm Deletion of %s '%s'"
-      },
-      "description": "Description",
-      "dragDrop": {
-        "accept": "Drag Here"
-      },
-      "duplicate": "Duplicate",
-      "edit": {
-        "edit": "Edit",
-        "editing": "Editing",
-        "editingSheet": "%s (Editing)",
-        "enterEditMode": "Enter Edit Mode (CTRL + E)",
-        "saveEdits": "Save Changes & Exit Edit Mode (CTRL + S)",
-        "metadata": "Edit Metadata"
-      },
-      "expansion": {
-        "collapseOf": "Collapse %{s}",
-        "expandOf": "Expand %{s}"
-      },
-      "formula": "Formula",
-      "gm": {
-        "gm": "GM",
-        "gmNotes": "GM Notes",
-        "gmNotesHidden": "GM Notes (Hidden)"
-      },
-      "hit": "Hit",
-      "miss": "Miss",
-      "id": "ID",
-      "increment": "Increment",
-      "isCustom": "Custom",
-      "image": "Image",
-      "import": "Import",
-      "input": {
-        "validationFailed": "The following required fields failed validation. Ensure required fields have a valid value.",
-        "query": "Provide Data",
-        "queryFor": "Provide Data for %s",
-        "rollForIt": "Roll For It",
-        "selectSpecific": "Hand-pick It"
-      },
-      "messageVisibility": {
-        "visibility": "Visibility",
-        "query": "Select Message Visibility",
-        "public": "Public",
-        "self": "Self",
-        "gm": "Game-Master"
-      },
-      "modifier": {
-        "label": "Modifier",
-        "abbreviation": "Mod."
-      },
-      "name": {
-        "documentName": "Document Name",
-        "documentDefault": "New Document",
-        "edit": "Edit Name",
-        "editOf": "Edit Name of %s"
-      },
-      "none": {
-        "label": "None",
-        "abbreviation": "N/A"
-      },
-      "ok": "OK",
-      "openSheet": "Open Sheet",
-      "reminder": {
-        "ruleReminders": "Rule Reminders"
-      },
-      "sendToChat": "Send to Chat",
-      "select": "Select",
-      "search": "Search",
-      "filter": "Filter",
-      "sheet": {
-        "tab": {
-          "content": "Content"
-        }
-      },
-      "toggleVisibility": "Toggle visibility",
-      "ordering": {
-        "moveToTop": "Move to top",
-        "moveUp": "Move up",
-        "moveToBottom": "Move to bottom",
-        "moveDown": "Move down",
-        "moveByDragging": "Move by dragging"
-      },
-      "sort": {
-        "sortBy": "Sort by '%s'",
-        "sortAscendingBy": "Sort ascending by '%s'",
-        "sortDescendingBy": "Sort descending by '%s'",
-        "hintReverseKey": "Holding the 'Alt' key reverses the sorting direction."
-      },
-      "tag": {
-        "singular": "Tag",
-        "plural": "Tags"
-      },
-      "propertyPath": "Property path",
-      "reference": {
-        "referenceFrom": "%{type} from %{pack}"
-      },
-      "timeUnit": {
-        "none": "None",
-        "second": "Second(s)",
-        "minute": "Minute(s)",
-        "hour": "Hour(s)",
-        "day": "Day(s)"
-      },
-      "roll": {
-        "query": "Prepare Roll",
-        "obstacle": {
-          "obstacle": "Roll Obstacle",
-          "abbreviation": "Ob",
-          "edge": "Edge",
-          "modifyDice": "Modify Number of Dice",
-          "forkReminder": "Don't forget to Fork other Known Skills into your Test!"
-        }
-      },
-      "quarterOfDay": {
-        "quarterOfDay": "Quarter of Day",
-        "abbreviation": "QoD"
-      }
+    "comparisonOperator": {
+      "comparisonOperator": "Comparison Operator",
+      "equals": "Equals",
+      "greaterEquals": "Greater or equals",
+      "greaterThan": "Greater",
+      "lessEquals": "Less or equals",
+      "lessThan": "Less"
     },
-    "domain": {
-      "attribute": {
-        "attribute": "Attribute",
-        "agility": {
-          "agility": "Agility",
-          "abbreviation": "AGI"
-        },
-        "awareness": {
-          "awareness": "Awareness",
-          "abbreviation": "AWAR"
-        },
-        "strength": {
-          "strength": "Strength",
-          "abbreviation": "STR"
-        },
-        "toughness": {
-          "toughness": "Toughness",
-          "abbreviation": "TOUGH"
-        },
-        "wit": {
-          "wit": "Wit",
-          "abbreviation": "WIT"
-        },
-        "type": {
-          "normal": "Normal",
-          "core": "Core",
-          "favored": "Favored",
-          "penalized": "Penalized"
-        }
-      },
-      "gradedEffect": {
-        "gradedEffect": "Graded Effect",
-        "gradedEffects": "Graded Effects",
-        "add": "Add Graded Effect"
-      },
-      "targetingType": {
-        "none": "None",
-        "singleTarget": "Single Target",
-        "areaOfEffect": "Area of Effect",
-        "multipleSingleTarget": "Multiple Single Targets",
-        "targetingTypeOf": "Targeting Type (%s)"
-      }
+    "comparisonTarget": {
+      "additional": "In case of 'Hit', no additional comparison target is needed. <br>In case of 'Attribute', this should be the @-reference of that Attribute. E.g. <code>@agi</code>",
+      "comparisonTarget": "Comparison Target"
     },
-    "actor": {
-      "plain": {
-        "plainActor": "Plain Actor",
-        "character": {
-          "character": "Character"
-        }
-      }
+    "comparisonTargetType": {
+      "attribute": "Attribute",
+      "comparisonTargetType": "Comparison Target Type",
+      "hit": "Hit(s)"
     },
+    "comparisonThreshold": {
+      "additional": "In combination with the 'comparison type' and 'comparison target', this yields the final comparison equation. E.g. 'Greater than or equal to 3 Hits'",
+      "comparisonThreshold": "Threshold"
+    },
+    "confirm": "Confirm",
+    "contextMenu": "Context-Menu",
+    "custom": "Custom",
+    "decrement": "Decrement",
+    "delete": {
+      "confirm": "Confirm Deletion",
+      "confirmOf": "Confirm Deletion of '%s'",
+      "confirmTypeOf": "Confirm Deletion of %s '%s'",
+      "delete": "Delete",
+      "deleteOf": "Delete '%s'",
+      "deleteType": "Delete %s",
+      "deleteTypeOf": "Delete %s '%s'"
+    },
+    "description": "Description",
+    "dragDrop": {
+      "accept": "Drag Here"
+    },
+    "duplicate": "Duplicate",
+    "edit": {
+      "edit": "Edit",
+      "editing": "Editing",
+      "editingSheet": "%s (Editing)",
+      "enterEditMode": "Enter Edit Mode (CTRL + E)",
+      "metadata": "Edit Metadata",
+      "saveEdits": "Save Changes & Exit Edit Mode (CTRL + S)"
+    },
+    "expansion": {
+      "collapseOf": "Collapse %{s}",
+      "expandOf": "Expand %{s}"
+    },
+    "filter": "Filter",
+    "formula": "Formula",
+    "gm": {
+      "gm": "GM",
+      "gmNotes": "GM Notes",
+      "gmNotesHidden": "GM Notes (Hidden)"
+    },
+    "gradedEffect": {
+      "add": "Add Graded Effect",
+      "gradedEffect": "Graded Effect",
+      "gradedEffects": "Graded Effects"
+    },
+    "hit": "Hit",
+    "id": "ID",
+    "image": "Image",
+    "import": "Import",
+    "increment": "Increment",
+    "input": {
+      "query": "Provide Data",
+      "queryFor": "Provide Data for %s",
+      "rollForIt": "Roll For It",
+      "selectSpecific": "Hand-pick It"
+    },
+    "isCustom": "Custom",
     "item": {
       "asset": {
         "asset": "Asset",
         "bulk": "Bulk",
-        "quantity": "Amount (Current / Limit per Stack)",
-        "quality": "Quality",
         "location": {
           "unknownLocation": "Unknown Loction"
-        }
-      },
-      "fateCard": {
-        "fateCard": "Fate-Card",
-        "mifp": "Minor Fate Points",
-        "mafp": "Major Fate Points",
-        "afp": "Ambition Fate Points"
-      },
-      "language": {
-        "language": "Language",
-        "grade": {
-          "grade": "Language Grade",
-          "dabbling": "Dabbling",
-          "proficient": "Proficient",
-          "native": "Native"
         },
-        "readAndWrite": {
-          "readAndWrite": "Read/Write Ability",
-          "readAndWriteWithCurrent": "Read/Write Ability<br>(= %s)",
-          "canReadAndWrite": "Can Read/Write",
-          "cannotReadAndWrite": "Can not Read/Write"
-        }
-      },
-      "injury": {
-        "injury": "Injury",
-        "state": {
-          "state": "Injury State",
-          "stateWithCurrent": "Injury State<br>(= %s)",
-          "active": "Active",
-          "treated": "Treated"
-        },
-        "treatment": {
-          "date": "Last Treatment Date",
-          "obstacle": "Treatment Obstacle",
-          "skill": "Treatment Skill",
-          "supplies": {
-            "amount": "Treatment Supplies Amount",
-            "asset": "Treatment Supplies Asset"
-          }
-        },
-        "healProgress": "Healing Progress (Current / Required)"
-      },
-      "illness": {
-        "illness": "Illness",
-        "treatment": {
-          "obstacle": "Treatment Obstacle",
-          "skill": "Treatment Skill",
-          "supplies": {
-            "amount": "Treatment Supplies Amount",
-            "asset": "Treatment Supplies Asset"
-          }
-        },
-        "healProgress": "Healing Progress (Current / Required)"
-      },
-      "mutation": {
-        "mutation": "Mutation"
-      },
-      "project": {
-        "project": "Project",
-        "pushes": "Project Pushes",
-        "progress": {
-          "progress": "Progress (Current / Required)"
-        }
-      },
-      "recipe": {
-        "recipe": "Recipe",
-        "product": "Product"
-      },
-      "projectAndRecipe": {
         "quality": "Quality",
-        "skill": "Project Skill",
-        "progress": {
-          "required": "Total Required Progress",
-          "increment": {
-            "increment": "Progress Increment (PI)",
-            "abbreviation": "PI"
-          }
-        },
-        "workRate": "Work-Rate"
-      },
-      "skill": {
-        "skill": "Skill",
-        "roll": "Roll a Test of this Skill",
-        "level": "Skill Level",
-        "baseAttribute": {
-          "baseAttributes": "Base Attributes"
-        },
-        "actionPoints": "Action Point cost",
-        "distance": "Maximum effective distance",
-        "obstacle": "Test Obstacle",
-        "opposedBy": "Opposing Skill/Expertise",
-        "advancement": "Advancement (Current/Required)"
-      },
-      "expertise": {
-        "actionPoints": "Action Point cost",
-        "add": "Add Expertise",
-        "defaultName": "New Expertise",
-        "delete": "Delete Expertise",
-        "distance": "Maximum effective distance",
-        "expertise": "Expertise",
-        "expertises": "Expertises",
-        "level": "Required Parent Skill Level",
-        "lockedHint": "Level up your Skill to unlock the following",
-        "obstacle": "Test Obstacle",
-        "opposedBy": "Opposing Skill/Expertise",
-        "roll": "Roll a Test of this Expertise",
-        "search": "Filter Expertises by name",
-        "name": "Expertise Name"
+        "quantity": "Amount (Current / Limit per Stack)"
       },
       "complication": {
         "add": "Add Complication",
@@ -478,33 +219,279 @@
         "sortAsc": "Sort A-Z ('Alt' inverts)",
         "sortDesc": "Sort Z-A"
       },
-      "trait": {
-        "trait": "Trait"
+      "expertise": {
+        "actionPoints": "Action Point cost",
+        "add": "Add Expertise",
+        "defaultName": "New Expertise",
+        "delete": "Delete Expertise",
+        "distance": "Maximum effective distance",
+        "expertise": "Expertise",
+        "expertises": "Expertises",
+        "level": "Required Parent Skill Level",
+        "lockedHint": "Level up your Skill to unlock the following",
+        "name": "Expertise Name",
+        "obstacle": "Test Obstacle",
+        "opposedBy": "Opposing Skill/Expertise",
+        "roll": "Roll a Test of this Expertise",
+        "search": "Filter Expertises by name"
+      },
+      "fateCard": {
+        "afp": "Ambition Fate Points",
+        "fateCard": "Fate-Card",
+        "mafp": "Major Fate Points",
+        "mifp": "Minor Fate Points"
       },
       "healthCondition": {
         "healthCondition": "Health Condition",
         "quantity": "Degree (Current / Limit)"
       },
+      "illness": {
+        "healProgress": "Healing Progress (Current / Required)",
+        "illness": "Illness",
+        "treatment": {
+          "obstacle": "Treatment Obstacle",
+          "skill": "Treatment Skill",
+          "supplies": {
+            "amount": "Treatment Supplies Amount",
+            "asset": "Treatment Supplies Asset"
+          }
+        }
+      },
+      "injury": {
+        "healProgress": "Healing Progress (Current / Required)",
+        "injury": "Injury",
+        "state": {
+          "active": "Active",
+          "state": "Injury State",
+          "stateWithCurrent": "Injury State<br>(= %s)",
+          "treated": "Treated"
+        },
+        "treatment": {
+          "date": "Last Treatment Date",
+          "obstacle": "Treatment Obstacle",
+          "skill": "Treatment Skill",
+          "supplies": {
+            "amount": "Treatment Supplies Amount",
+            "asset": "Treatment Supplies Asset"
+          }
+        }
+      },
+      "language": {
+        "grade": {
+          "dabbling": "Dabbling",
+          "grade": "Language Grade",
+          "native": "Native",
+          "proficient": "Proficient"
+        },
+        "language": "Language",
+        "readAndWrite": {
+          "cannotReadAndWrite": "Can not Read/Write",
+          "canReadAndWrite": "Can Read/Write",
+          "readAndWrite": "Read/Write Ability",
+          "readAndWriteWithCurrent": "Read/Write Ability<br>(= %s)"
+        }
+      },
       "momentumAction": {
-        "momentumAction": "Momentum Action",
-        "momentumActions": "Momentum Actions",
         "add": "Add Momentum Action",
         "delete": "Delete Momentum Action",
         "desperate": {
           "defaultName": "New Desperate Measure",
-          "name": "Desperate Measure Name",
-          "img": "Desperate Measure Image",
           "description": "Desperate Measure Description",
-          "momentumChange": "Desperate Measure<br>Required Momentum / Momentum Shift"
+          "img": "Desperate Measure Image",
+          "momentumChange": "Desperate Measure<br>Required Momentum / Momentum Shift",
+          "name": "Desperate Measure Name"
         },
         "heroic": {
           "defaultName": "New Heroic Act",
-          "name": "Heroic Act Name",
-          "img": "Heroic Act Image",
           "description": "Heroic Act Description",
-          "momentumChange": "Heroic Act<br>Required Momentum / Momentum Shift"
-        }
+          "img": "Heroic Act Image",
+          "momentumChange": "Heroic Act<br>Required Momentum / Momentum Shift",
+          "name": "Heroic Act Name"
+        },
+        "momentumAction": "Momentum Action",
+        "momentumActions": "Momentum Actions"
+      },
+      "mutation": {
+        "mutation": "Mutation"
+      },
+      "project": {
+        "progress": {
+          "progress": "Progress (Current / Required)"
+        },
+        "project": "Project",
+        "pushes": "Project Pushes"
+      },
+      "projectAndRecipe": {
+        "progress": {
+          "increment": {
+            "abbreviation": "PI",
+            "increment": "Progress Increment (PI)"
+          },
+          "required": "Total Required Progress"
+        },
+        "quality": "Quality",
+        "skill": "Project Skill",
+        "workRate": "Work-Rate"
+      },
+      "recipe": {
+        "product": "Product",
+        "recipe": "Recipe"
+      },
+      "skill": {
+        "actionPoints": "Action Point cost",
+        "advancement": "Advancement (Current/Required)",
+        "baseAttribute": {
+          "baseAttributes": "Base Attributes"
+        },
+        "distance": "Maximum effective distance",
+        "level": "Skill Level",
+        "obstacle": "Test Obstacle",
+        "opposedBy": "Opposing Skill/Expertise",
+        "roll": "Roll a Test of this Skill",
+        "skill": "Skill"
+      },
+      "trait": {
+        "trait": "Trait"
       }
-    }
+    },
+    "messageVisibility": {
+      "gm": "Game-Master",
+      "public": "Public",
+      "query": "Select Message Visibility",
+      "self": "Self",
+      "visibility": "Visibility"
+    },
+    "migration": {
+      "cancelNote": "Please note that you can cancel this process, but your world may not work properly with the current version of the system.",
+      "completion": "Data migration completed!",
+      "completionHint": "Please exit and save your world once to ensure the migration changes are properly saved, before continuing to use the world. After that, your world should be good to go!",
+      "error": "Error",
+      "errorHint": "WARNING: An error has occurred during processing. The error should have been written to your browser's console. Make sure to copy the entire error message and submit an issue at ",
+      "fromVersion": "Your world is currently on system version: ",
+      "initialHint": "Please make sure none of your players are logged in to the world during migration. Also, please be sure to make a manual backup copy of the world, before beginning migration.",
+      "inProgress": "Migration in progress, please wait...",
+      "migrationRequiredUserWarning": "It seems this world is not up to date with the installed system version. Please coordinate with your game master and log out while they migrate the world system.",
+      "performingMigration": "Performing Migration...",
+      "progressNumbers": "Step %{current} of %{total}",
+      "title": "Data Migration",
+      "titleMigrationRequired": "Data Migration Required",
+      "toVersion": "Your world will be migrated to system version: "
+    },
+    "miss": "Miss",
+    "modifier": {
+      "abbreviation": "Mod.",
+      "label": "Modifier"
+    },
+    "name": {
+      "documentDefault": "New Document",
+      "documentName": "Document Name",
+      "edit": "Edit Name",
+      "editOf": "Edit Name of %s"
+    },
+    "none": {
+      "abbreviation": "N/A",
+      "label": "None"
+    },
+    "ok": "OK",
+    "openSheet": "Open Sheet",
+    "ordering": {
+      "moveByDragging": "Move by dragging",
+      "moveDown": "Move down",
+      "moveToBottom": "Move to bottom",
+      "moveToTop": "Move to top",
+      "moveUp": "Move up"
+    },
+    "propertyPath": "Property path",
+    "quarterOfDay": {
+      "abbreviation": "QoD",
+      "quarterOfDay": "Quarter of Day"
+    },
+    "reference": {
+      "referenceFrom": "%{type} from %{pack}"
+    },
+    "reminder": {
+      "ruleReminders": "Rule Reminders"
+    },
+    "roll": {
+      "obstacle": {
+        "abbreviation": "Ob",
+        "edge": "Edge",
+        "forkReminder": "Don't forget to Fork other Known Skills into your Test!",
+        "modifyDice": "Modify Number of Dice",
+        "obstacle": "Roll Obstacle"
+      },
+      "query": "Prepare Roll"
+    },
+    "search": "Search",
+    "select": "Select",
+    "sendToChat": "Send to Chat",
+    "settings": {
+      "autoActionPointRefill": {
+        "hint": "If checked, action points will refill for a character at the start of every combat turn.",
+        "label": "Automatic AP Refilling"
+      },
+      "autoRemoveSameCombatants": {
+        "hint": "If checked, when removing a combatant that belongs to a character with multiple combat initiatives, will also remove the other entries of that character from the combat tracker.",
+        "label": "Synchronized Combatant Removal"
+      },
+      "enableMomentumBar": {
+        "hint": "If checked, will add the Momentum tracker Bar to the combat tracker.",
+        "label": "Enable Combat Tracker Momentum Bar"
+      },
+      "fancyFont": {
+        "hint": "Toggles the 'STRIVE Regular' font off or on.",
+        "label": "STRIVE Regular Font"
+      },
+      "healthConditions": {
+        "configureSystemDefaults": "Configure System Condition Visibilities",
+        "hint": "Allows hiding system default Conditions.",
+        "label": "Condition Customization"
+      },
+      "listItemExpansionMode": {
+        "hint": "Controls how list items on actor sheets are expanded. Window: list items will be expanded into a separate window. Inline: list items will be expanded directly into the sheet they're part of, without any separate window.",
+        "inline": "Inline",
+        "inline_locked": "Inline (Locked)",
+        "label": "List Item Expansion Mode",
+        "window": "Window"
+      },
+      "saveChanges": "Save Changes",
+      "toggleDebug": {
+        "hint": "Toggles debug mode on - increases log verbosity, at the cost of performance.",
+        "label": "Debug Mode"
+      },
+      "toggleExpertiseVisibility": {
+        "hint": "Toggles the visibility of Expertises that are unusable (due to their owning skill's level being too low for the Expertise's requirement).",
+        "label": "Unusable Expertise Visibility"
+      },
+      "toggleReminders": {
+        "hint": "Toggles the display of rule reminders. For example, when toggled off, will no longer show the general combat actions on the character sheet and won't show the reminder to fork skills on the roll dialog.",
+        "label": "Reminder Hints"
+      }
+    },
+    "sort": {
+      "hintReverseKey": "Holding the 'Alt' key reverses the sorting direction.",
+      "sortAscendingBy": "Sort ascending by '%s'",
+      "sortBy": "Sort by '%s'",
+      "sortDescendingBy": "Sort descending by '%s'"
+    },
+    "tag": {
+      "plural": "Tags",
+      "singular": "Tag"
+    },
+    "targetingType": {
+      "areaOfEffect": "Area of Effect",
+      "multipleSingleTarget": "Multiple Single Targets",
+      "none": "None",
+      "singleTarget": "Single Target",
+      "targetingTypeOf": "Targeting Type (%s)"
+    },
+    "timeUnit": {
+      "day": "Day(s)",
+      "hour": "Hour(s)",
+      "minute": "Minute(s)",
+      "none": "None",
+      "second": "Second(s)"
+    },
+    "toggleVisibility": "Toggle visibility"
   }
 }

@@ -105,7 +105,7 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
     let loca = this.localizedDocumentType;
     if ((this.viewModel ?? {}).isEditable) {
       loca = StringUtil.format(
-        StringUtil.getLoca("system.general.edit.editingSheet"),
+        StringUtil.getLoca("system.edit.editingSheet"),
         loca,
       );
     }
@@ -181,17 +181,17 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
       {
         action: "sendToChat",
         icon: "ico ico-speech-bubble",
-        label: "system.general.sendToChat",
+        label: "system.sendToChat",
       },
       {
         action: "enterEditMode",
         icon: "ico ico-edit",
-        label: "system.general.edit.enterEditMode",
+        label: "system.edit.enterEditMode",
       },
       {
         action: "saveEdits",
         icon: "ico ico-floppy",
-        label: "system.general.edit.saveEdits",
+        label: "system.edit.saveEdits",
       },
     ].concat(controls);
   }

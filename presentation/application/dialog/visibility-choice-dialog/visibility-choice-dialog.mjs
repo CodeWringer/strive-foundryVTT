@@ -23,7 +23,7 @@ export default class VisibilityChoiceDialog extends ConfirmableModalDialog {
   constructor(args = {}) {
     super({
       ...args,
-      title: StringUtil.getLoca("system.general.messageVisibility.query"),
+      title: StringUtil.getLoca("system.messageVisibility.query"),
       sections: [
         new DynamicComponent({
           template: InputDropDownViewModel.TEMPLATE,

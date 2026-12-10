@@ -58,7 +58,7 @@ export default class DamageDefinitionListItemViewModel extends InputViewModel {
    * @readonly
    */
   get localizedDeletionHint() { return StringUtil.format(
-    game.i18n.localize("system.general.delete.deleteType"),
+    game.i18n.localize("system.delete.deleteType"),
     game.i18n.localize("system.damageDefinition.label")
   ); }
 

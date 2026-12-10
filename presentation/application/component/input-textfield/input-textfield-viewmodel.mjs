@@ -127,7 +127,7 @@ export default class InputTextFieldViewModel extends InputViewModel {
       parent: this,
       content: '<i class="fas fa-times"></i>',
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.clearCurrentValue"),
+        localized: StringUtil.getLoca("system.clearCurrentValue"),
       }),
       onClick: () => {
         this.value = "";

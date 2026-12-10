@@ -110,7 +110,7 @@ export default class GradedEffectListViewModel extends ValueViewModel {
       content: '<i class="ico ico-burger-menu lg"></i>',
       options: [
         new DropDownOption({
-          localizedValue: StringUtil.getLoca("system.domain.gradedEffect.add"),
+          localizedValue: StringUtil.getLoca("system.gradedEffect.add"),
           onClick: () => {
             const newEntry = new GradedEffect();
             this.value = this.value.concat([newEntry]);

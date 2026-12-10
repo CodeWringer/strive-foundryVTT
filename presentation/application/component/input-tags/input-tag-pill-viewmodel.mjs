@@ -49,8 +49,8 @@ export default class InputTagPillViewModel extends ViewModel {
       content: '<i class="fas fa-times"></i>',
       isEditable: this.isEditable,
       localizedToolTip: StringUtil.format(
-        game.i18n.localize("system.general.delete.deleteTypeOf"),
-        game.i18n.localize("system.general.tag.singular"),
+        game.i18n.localize("system.delete.deleteTypeOf"),
+        game.i18n.localize("system.tag.singular"),
         game.i18n.localize(this.tag.localizableName)
       ),
       onClick: () => {

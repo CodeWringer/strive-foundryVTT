@@ -27,13 +27,13 @@ export async function queryAssetSlotConfiguration(assetSlot = {}) {
 
   const dialog = await new DynamicInputDialog({
     localizedTitle: StringUtil.format(
-      game.i18n.localize("system.general.input.queryFor"), 
+      game.i18n.localize("system.input.queryFor"), 
       game.i18n.localize("system.character.asset.slot.label"), 
     ),
     inputDefinitions: [
       new DynamicInputDefinition({
         name: inputName,
-        localizedLabel: game.i18n.localize("system.general.name.label"),
+        localizedLabel: game.i18n.localize("system.name.label"),
         template: InputTextFieldViewModel.TEMPLATE,
         viewModelFactory: (id, parent, overrides) => new InputTextFieldViewModel({
           id: id,
