@@ -88,7 +88,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       parent: this,
       showSecrets: this.isOwner ?? this.isGM,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.description"),
+        localized: StringUtil.getLoca("system.description"),
       }),
       value: this.document.description,
       onChange: (newValue) => {
@@ -133,7 +133,7 @@ export default class ExpertiseContentViewModel extends BaseItemContentViewModel 
       showValue: false,
       toolTip: new ViewModelToolTipDefinition({
         localized: StringUtil.format(
-          StringUtil.getLoca("system.domain.targetingType.targetingTypeOf"),
+          StringUtil.getLoca("system.targetingType.targetingTypeOf"),
           currentTargetingType.localizedValue,
         ),
         element: "> div > div > .targeting-type",

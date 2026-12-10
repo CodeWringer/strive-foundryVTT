@@ -58,7 +58,7 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
       parent: this,
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.image"),
+        localized: StringUtil.getLoca("system.image"),
       }),
       value: this.document.img,
       onChange: (newValue) => {
@@ -70,7 +70,7 @@ export default class BaseItemHeaderViewModel extends DocumentViewModel {
       parent: this,
       isEditable: this.isEditable,
       toolTip: new ViewModelToolTipDefinition({
-        localized: StringUtil.getLoca("system.general.name.documentName"),
+        localized: StringUtil.getLoca("system.name.documentName"),
       }),
       value: this.document.name,
       onChange: (newValue) => {

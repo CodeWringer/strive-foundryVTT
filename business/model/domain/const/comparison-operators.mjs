@@ -16,27 +16,27 @@ export class ComparisonOperator extends LocalizableConstantEntry {}
 export const COMPARISON_OPERATORS = {
   less_than: new ComparisonOperator({
     name: "less_than",
-    localizableName: "system.general.comparisonOperator.lessThan",
+    localizableName: "system.comparisonOperator.lessThan",
     icon: "ico ico-less-than",
   }),
   less_equals: new ComparisonOperator({
     name: "less_equals",
-    localizableName: "system.general.comparisonOperator.lessEquals",
+    localizableName: "system.comparisonOperator.lessEquals",
     icon: "ico ico-less-than-equals",
   }),
   equals: new ComparisonOperator({
     name: "equals",
-    localizableName: "system.general.comparisonOperator.equals",
+    localizableName: "system.comparisonOperator.equals",
     icon: "ico ico-equals",
   }),
   greater_than: new ComparisonOperator({
     name: "greater_than",
-    localizableName: "system.general.comparisonOperator.greaterThan",
+    localizableName: "system.comparisonOperator.greaterThan",
     icon: "ico ico-greater-than",
   }),
   greater_equals: new ComparisonOperator({
     name: "greater_equals",
-    localizableName: "system.general.comparisonOperator.greaterEquals",
+    localizableName: "system.comparisonOperator.greaterEquals",
     icon: "ico ico-greater-than-equals",
   }),
 };

@@ -1,4 +1,3 @@
-import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import BaseDialog from "../base-dialog/base-dialog.mjs";
 import UiDebugDialogViewModel from "./ui-debug-dialog-viewmodel.mjs";
@@ -25,12 +24,8 @@ export default class UiDebugDialog extends BaseDialog {
   /** @override */
   get id() { return "ui-debug-dialog"; }
 
-  constructor(args = {}) {
-    super({
-      ...args,
-      title: StringUtil.getLoca("system.debug.uiDebugDialogTitle"),
-    });
-  }
+  /** @override */
+  get title() { return "UI Element Debug Dialog"; }
 
   /** @override */
   createViewModel() {

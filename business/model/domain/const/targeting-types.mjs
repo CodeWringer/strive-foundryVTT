@@ -18,22 +18,22 @@ export class TargetingType extends LocalizableConstantEntry {}
 export const TARGETING_TYPES = {
   none: new TargetingType({
     name: "none",
-    localizableName: "system.domain.targetingType.none",
+    localizableName: "system.targetingType.none",
     icon: "ico ico-crossed-circle",
   }),
   singleTarget: new TargetingType({
     name: "singleTarget",
-    localizableName: "system.domain.targetingType.singleTarget",
+    localizableName: "system.targetingType.singleTarget",
     icon: "ico ico-targeting-type-single",
   }),
   areaOfEffect: new TargetingType({
     name: "areaOfEffect",
-    localizableName: "system.domain.targetingType.areaOfEffect",
+    localizableName: "system.targetingType.areaOfEffect",
     icon: "ico ico-targeting-type-aoe",
   }),
   multipleSingleTarget: new TargetingType({
     name: "multipleSingleTarget",
-    localizableName: "system.domain.targetingType.multipleSingleTarget",
+    localizableName: "system.targetingType.multipleSingleTarget",
     icon: "ico ico-targeting-type-multi",
   }),
 };

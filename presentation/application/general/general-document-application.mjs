@@ -101,17 +101,17 @@ export default class GeneralDocumentApplication extends GeneralApplication {
       {
         action: "sendToChat",
         icon: "ico ico-speech-bubble",
-        label: "system.general.sendToChat",
+        label: "system.sendToChat",
       },
       {
         action: "enterEditMode",
         icon: "ico ico-edit",
-        label: "system.general.edit.enterEditMode",
+        label: "system.edit.enterEditMode",
       },
       {
         action: "saveEdits",
         icon: "ico ico-floppy",
-        label: "system.general.edit.saveEdits",
+        label: "system.edit.saveEdits",
       },
     ].concat(controls);
   }

@@ -78,7 +78,7 @@ export default class Document {
    * @virtual
    * @readonly
    */
-  get defaultName() { return StringUtil.getLoca("system.general.name.documentDefault"); }
+  get defaultName() { return StringUtil.getLoca("system.name.documentDefault"); }
 
   /**
    * Returns the id of the document. 

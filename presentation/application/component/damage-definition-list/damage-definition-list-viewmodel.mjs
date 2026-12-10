@@ -141,7 +141,7 @@ export default class DamageDefinitionListViewModel extends InputViewModel {
       id: "vmAddItem",
       parent: this,
       localizedToolTip: StringUtil.format(
-        game.i18n.localize("system.general.add.addOf"),
+        game.i18n.localize("system.add.addOf"),
         game.i18n.localize("system.damageDefinition.label"),
       ),
       content: '<i class="fas fa-plus"></i>',

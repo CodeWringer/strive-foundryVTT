@@ -29,34 +29,34 @@ export class DocumentCollectionSource extends LocalizableConstantEntry {}
 export const DOCUMENT_COLLECTION_SOURCES = {
   all: new DocumentCollectionSource({
     name: "all",
-    localizableName: "system.general.collectionSources.all"
+    localizableName: "system.collectionSources.all"
   }),
   allCompendia: new DocumentCollectionSource({
     name: "allCompendia",
-    localizableName: "system.general.collectionSources.allCompendia"
+    localizableName: "system.collectionSources.allCompendia"
   }),
   systemCompendia: new DocumentCollectionSource({
     name: "systemCompendia",
-    localizableName: "system.general.collectionSources.systemCompendia"
+    localizableName: "system.collectionSources.systemCompendia"
   }),
   moduleCompendia: new DocumentCollectionSource({
     name: "moduleCompendia",
-    localizableName: "system.general.collectionSources.moduleCompendia"
+    localizableName: "system.collectionSources.moduleCompendia"
   }),
   systemAndModuleCompendia: new DocumentCollectionSource({
     name: "systemAndModuleCompendia",
-    localizableName: "system.general.collectionSources.systemAndModuleCompendia"
+    localizableName: "system.collectionSources.systemAndModuleCompendia"
   }),
   worldAndWorldCompendia: new DocumentCollectionSource({
     name: "worldAndWorldCompendia",
-    localizableName: "system.general.collectionSources.worldAndWorldCompendia"
+    localizableName: "system.collectionSources.worldAndWorldCompendia"
   }),
   worldCompendia: new DocumentCollectionSource({
     name: "worldCompendia",
-    localizableName: "system.general.collectionSources.worldCompendia"
+    localizableName: "system.collectionSources.worldCompendia"
   }),
   world: new DocumentCollectionSource({
     name: "world",
-    localizableName: "system.general.collectionSources.world"
+    localizableName: "system.collectionSources.world"
   }),
 }

@@ -36,7 +36,7 @@ export default class MigratorDialogViewModel extends ViewModel {
     this.vmBegin = new ButtonViewModel({
       id: "vmBegin",
       parent: this,
-      content: `<span>${StringUtil.getLoca("system.general.confirm")}</span>`,
+      content: `<span>${StringUtil.getLoca("system.confirm")}</span>`,
       onClick: async() => {
         this.vmInitialSection.visible = false;
         this.vmProgressSection.visible = true;
@@ -88,7 +88,7 @@ export default class MigratorDialogViewModel extends ViewModel {
     this.vmCancel = new ButtonViewModel({
       id: "vmCancel",
       parent: this,
-      content: `<span>${StringUtil.getLoca("system.general.cancel")}</span>`,
+      content: `<span>${StringUtil.getLoca("system.cancel")}</span>`,
       onClick: async() => {
         this.ui.close();
       },
@@ -96,7 +96,7 @@ export default class MigratorDialogViewModel extends ViewModel {
     this.vmClose = new ButtonViewModel({
       id: "vmClose",
       parent: this,
-      content: `<span>${StringUtil.getLoca("system.general.ok")}</span>`,
+      content: `<span>${StringUtil.getLoca("system.ok")}</span>`,
       onClick: async() => {
         this.ui.close();
       },
