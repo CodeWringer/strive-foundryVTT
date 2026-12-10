@@ -123,6 +123,9 @@ export default class SkillDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.skill; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Array<Attribute>}

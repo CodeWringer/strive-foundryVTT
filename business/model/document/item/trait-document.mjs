@@ -55,6 +55,9 @@ export default class TraitDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.trait; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Array<MomentumActionDocument>}

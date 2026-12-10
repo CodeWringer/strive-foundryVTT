@@ -89,6 +89,9 @@ export default class ExpertiseDocument extends SyntheticDocument {
   
   /** @override */
   get type() { return ITEM_TYPES.expertise; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * Index of this Expertise in the parent Skill's array. 

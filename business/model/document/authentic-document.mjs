@@ -70,12 +70,9 @@ export default class AuthenticDocument extends Document {
   get img() { return this._img.value; }
   set img(value) { this._img.value = value; }
 
-  /**
-   * The internal name of the document. 
-   * 
-   * @type {String}
-   */
+  /** @override */
   get name() { return this._name.value; }
+  /** @override */
   set name(value) { this._name.value = value; }
 
   /**
@@ -93,11 +90,30 @@ export default class AuthenticDocument extends Document {
   set gmNotes(value) { this._gmNotes.value = value; }
 
   /**
+   * Internal cache of embedded documents. 
+   * @type {Array<Document>}
+   * @private
+   */
+  #embedded;
+  /**
+   * Returns the collection of embedded documents (= "Items" in FoundryVTT lingo). 
+   * @type {Array<Document>}
+   * @readonly
+   */
+  get embedded() {
+    if (!ValidationUtil.isDefined(this.#embedded)) {
+      this.#embedded = Array.from(this.#document.items).map(it => it.getEnhancedDocument()); 
+    }
+    return this.#embedded;
+  }
+
+  /**
    * @type {Object}
    * @private
    */
   #document;
   /**
+   * FoundryVTT document instance. 
    * @type {Object}
    * @protected
    */
@@ -105,7 +121,7 @@ export default class AuthenticDocument extends Document {
 
   /**
    * @param {Object} args 
-   * @param {Object} args.document FoundryVTT document. 
+   * @param {Object} args.document FoundryVTT document instance. 
    */
   constructor(args = {}) {
     super({
@@ -177,6 +193,21 @@ export default class AuthenticDocument extends Document {
       return await this.document.sheet.render(true);
     } else {
       game.strive.logger.warning("sheet undefined");
+    }
+  }
+
+  /** @override */
+  resolveReference(reference) {
+    const superResolved = super.resolveReference(reference);
+    if (ValidationUtil.isDefined(superResolved)) {
+      return superResolved;
+    }
+
+    for (const embedded of this.embedded) {
+      const resolved = embedded.resolveReference(reference);
+      if (ValidationUtil.isDefined(resolved)) {
+        return resolved;
+      }
     }
   }
 }

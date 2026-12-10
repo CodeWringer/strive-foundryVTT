@@ -60,6 +60,9 @@ export default class FateCardDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.fate_card; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Object}

@@ -21,6 +21,7 @@ import MomentumActionDocument from "./item/momentum-action-document.mjs";
 import ExpertiseDocument from "./item/expertise-document.mjs";
 import ComplicationDocument from "./item/complication-document.mjs";
 import { documentFetcher } from "./document-fetcher/_module.mjs";
+import { GENERAL_DOCUMENT_TYPES } from "./general-document-types.mjs";
 
 /**
  * Contains STRIVE's own document model. The classes herein serve as an 'enhanced' view 
@@ -32,6 +33,7 @@ export const document = {
   dataBridge: dataBridge,
   fetcher: documentFetcher,
   updater: documentUpdater,
+  GENERAL_DOCUMENT_TYPES: GENERAL_DOCUMENT_TYPES,
   actor: {
     BaseActorDocument: BaseActorDocument,
     TransientBaseCharacterActor: TransientBaseCharacterActor,

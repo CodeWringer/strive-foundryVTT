@@ -68,6 +68,9 @@ export default class ProjectDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.project; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Array<ComplicationDocument>}

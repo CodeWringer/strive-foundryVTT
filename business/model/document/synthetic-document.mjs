@@ -94,12 +94,9 @@ export default class SyntheticDocument extends Document {
   get img() { return this._img.value; }
   set img(value) { this._img.value = value; }
 
-  /**
-   * The internal name of the document. 
-   * 
-   * @type {String}
-   */
+  /** @override */
   get name() { return this._name.value; }
+  /** @override */
   set name(value) { this._name.value = value; }
 
   /**

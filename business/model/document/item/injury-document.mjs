@@ -73,6 +73,9 @@ export default class InjuryDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.injury; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {InjuryState}

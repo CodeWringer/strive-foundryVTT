@@ -1,5 +1,5 @@
-import { common } from "../../../../common/_module.mjs";
 import AuthenticDocument from "../authentic-document.mjs";
+import { GENERAL_DOCUMENT_TYPES } from "../general-document-types.mjs";
 
 /**
  * Represents a Character document. 
@@ -42,24 +42,18 @@ export default class BaseActorDocument extends AuthenticDocument {
 
   /** @override */
   get clazz() { return BaseActorDocument; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ACTOR; }
 
-  /**
-   * Internal cache of the items which have been fetched from the Actor instance 
-   * and mapped to enhanced objects. 
-   * @type {Array<AuthenticDocument>}
-   * @private
-   */
-  #items;
   /**
    * Returns the embedded documents of the actor. 
    * 
    * @type {Array<AuthenticDocument>}
    * @readonly
    */
-  get items() { 
-    if (!common.util.validation.isDefined(this.#items)) {
-      this.#items = Array.from(this.document.items).map(it => it.getEnhancedDocument()); 
-    }
-    return this.#items;
+  get items() {
+    game.strive.logger.warn("Deprecated, please migrate to `embedded` property, instead");
+    return this.embedded;
   }
 }

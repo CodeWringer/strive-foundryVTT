@@ -5,8 +5,11 @@ import { ValidationUtil } from "../../common/util/validation-utility.mjs";
  * Provides a means of resolving "@"-references, using a given document. 
  * 
  * For a document to support the `AtReferencer`, it must implement a `resolveReference` method, 
- * with these arguments:
- * * `reference: String` - A string that represents the term to search for. E.g. `"@Heavy Armor"`
+ * which is expected to return the resolved reference, or `undefined`, with the following arguments. 
+ * How it resolves a reference is ultimately its own business, but you can reasonably expect that when 
+ * a human-readable name is available, that it should be used for resolution. 
+ * * `reference: String` - A string that represents the term to search for, which may contain a 
+ * localized type specification. E.g. `"Asset:Heavy Armor"`
  */
 export default class AtReferencer {
   /**
@@ -17,7 +20,7 @@ export default class AtReferencer {
    * @static
    * @readonly
    */
-  static REGEX_PATTERN_AT_REFERENCE = /@[^\s-/*+]+/g;
+  static REGEX_PATTERN_AT_REFERENCE = /@[^\s$]+/g;
 
   /**
    * The regular expression pattern used to find out if an `@`-reference 
@@ -28,87 +31,40 @@ export default class AtReferencer {
    * @static
    * @readonly
    */
-  static REGEX_PATTERN_PROPERTY_PATH = /\.[^\s-/*+]+/i;
+  static REGEX_PATTERN_PROPERTY_PATH = /(\.|\[)[^\s-/*+]+/ig;
 
   /**
    * Returns the property values identified by the `@`-denoted references in the given string, 
    * from the given document. 
-   * 
-   * @param {String} str A string containing `@`-denoted references. 
-   * * E. g. `"@strength"` or localized and capitalized `"@Stärke"`. 
-   * * Abbreviated attribute names are permitted, e. g. `"@wis"` instead of `"@wisdom"`. 
-   * * If a reference's name contains spaces, they must be replaced with underscores. 
+   * @param {object} args
+   * @param {String} args.str A string containing `@`-denoted references. 
+   * * E. g. `"@strength"` or localized `"@Stärke"`. 
+   * * If a reference contains spaces, they must be replaced with underscores. 
    * E. g. `"@Heavy_Armor"`, instead of `"@Heavy Armor"`
-   * * *Can* contain property paths! E. g. `@a_fate_card.cost.miFP`. 
-   * @param {Document | Expertise | Object} document The document 
-   * to look for references in. 
-   * 
+   * * *May* contain property paths! E. g. `@a_fate_card.cost.miFP`. 
+   * @param {Object} args.source The object to try and resolve the references in. 
    * @returns {Map<String, Any | undefined>} A map of the reference key, including the `@`-symbol, to its resolved reference. 
    * * Only contains unique entries. No reference is included more than once. 
    */
-  resolveReferences(str, document) {
+  resolveReferences(args = {}) {
     const result = new Map();
 
     // Get all references from the given string. 
-    const references = this.getReferencesIn(str);
+    const references = this.getReferencesIn(args.str);
     if (references.length === 0) {
       return result;
     }
     
     // Resolve each reference, one by one. 
     for (const reference of references) {
-      // Only the first part is converted to lower case, for easier comparisons. 
-      // E. g. `"@Heavy_Armor.requiredLevel"` -> `"@heavy_armor.requiredLevel"`
-      let lowercaseReference;
-      // A comparable version of the reference. 
-      // Comparable in the sense that underscores "_" are replaced with spaces " " 
-      // or only the last piece of a property path is returned. 
-      // E. g. `"@a.B.cD"` -> `"cD"`
-      // E. g. `"@heavy_armor"` -> `"heavy armor"`
-      let comparableReference;
-      // If defined, this is the property path of the reference. 
-      // E. g. `"@Heavy_Armor.requiredLevel.aBc"` -> `"requiredLevel.aBc"`
-      let propertyPath;
+      // Only consider as yet unhandled references. 
+      if (result.has(reference)) continue;
 
-      const propertyPathMatch = reference.match(AtReferencer.REGEX_PATTERN_PROPERTY_PATH);
-      if (propertyPathMatch !== undefined && propertyPathMatch !== null) {
-        const index = propertyPathMatch.index;
-        const lowerCasedFirstPart = reference.substring(0, index).toLowerCase();
-        const unchangedLastPart = reference.substring(index);
-        lowercaseReference = `${lowerCasedFirstPart}${unchangedLastPart}`
-
-        // Substring to exclude the leading `@`-symbol. 
-        comparableReference = lowerCasedFirstPart.substring(1);
-
-        // The property path from the reference, excluding the leading dot. 
-        // E. g. `"@a.B.cD"` -> `"B.cD"`
-        propertyPath = unchangedLastPart.substring(1);
-      } else {
-        lowercaseReference = reference.toLowerCase();
-        
-        // Substring to exclude the leading `@`-symbol. 
-        comparableReference = lowercaseReference.substring(1);
-      }
-      
-      if (result.has(lowercaseReference)) {
-        // Only bother looking up the same reference once. 
-        continue;
-      }
-
-      // Ensure underscores are replaced with spaces. 
-      comparableReference = comparableReference.replaceAll("_", " ");
-      
-      // In case the document is embedded, choose the owning document to search in. 
-      let searchDocument = document;
-      if (document.owningDocument !== undefined && document.owningDocument.owningDocument !== undefined) {
-        // Given document is an expertise. 
-        searchDocument = document.owningDocument.owningDocument;
-      } else if (document.owningDocument !== undefined) {
-        searchDocument = document.owningDocument;
-      }
-
-      const match = this.resolveReference(searchDocument, comparableReference, propertyPath);
-      result.set(lowercaseReference, match);
+      const resolvedReference = this.resolveReference({
+        reference: reference,
+        source: args.source,
+      });
+      result.set(reference, resolvedReference);
     }
 
     return result;
@@ -117,82 +73,67 @@ export default class AtReferencer {
   /**
    * Tries to return a match for the given reference, within the given document. 
    * 
-   * @param {Document | Expertise | Object} document The document 
-   * to look for references in. 
-   * @param {String} comparableReference A comparable version of a reference. 
-   * * Comparable in the sense that underscores "_" are replaced with spaces " " 
-   * or only the last piece of a property path is returned. 
-   * * E. g. `"@Heavy_Armor"` -> `"@heavy armor"`
-   * * E. g. `"@A.B.c"` -> `"a"`
-   * @param {String | undefined} propertyPath If not undefined, a property path on 
-   * the referenced object. 
-   * * E. g. `"@A.B.c"` -> `"B.c"`
-   * 
+   * Expects the source to implement a `resolveReference` method, which is expected to return 
+   * the resolved reference, or `undefined`, with the following arguments. How it resolves a 
+   * reference is ultimately its own business, but you can reasonably expect that when a 
+   * human-readable name is available, that it should be used for resolution. 
+   * * `reference: String` - A string that represents the term to search for, which may contain a 
+   * localized type specification. E.g. `"Asset:Heavy Armor"`
+   * @param {object} args
+   * @param {String} args.reference A `@`-denoted reference. 
+   * * E. g. `"@strength"` or localized `"@Stärke"`. 
+   * * If the reference contains spaces, they must be replaced with underscores. 
+   * E. g. `"@Heavy_Armor"`, instead of `"@Heavy Armor"`
+   * * *May* contain property paths! E. g. `@a_fate_card.cost.miFP`. 
+   * * *May* contain localized type specification, which should narrow the search resolution! 
+   * E. g. `@Fate-Card:a_fate_card`. 
+   * @param {Object} args.source The object to try and resolve the references in. 
    * @returns {Any | undefined} The matched reference or undefined, 
    * if no match was found. 
    */
-  resolveReference(document, comparableReference, propertyPath) {
-    if (document.name.toLowerCase() === comparableReference) {
-      return document.name;
-    }
+  resolveReference(args) {
+    // Determine if the reference contains a property path. If so, it will be removed from the reference, 
+    // and handled separately, below. 
+    const hasPropertyPathMatch = args.reference.match(AtReferencer.REGEX_PATTERN_PROPERTY_PATH);
+    const hasPropertyPath = ValidationUtil.isDefined(hasPropertyPathMatch);
+    const reference = hasPropertyPath ? args.reference.substring(0, hasPropertyPathMatch.index) : args.reference;
+    const sanitizedReference = reference
+      .substring(1) // Substring(1) to remove the `@`. 
+      .replaceAll("_", " ");
+    
+    // Resolve the reference itself. 
+    let resolved;
+    if (ValidationUtil.isDefined(args.source.resolveReference) && ValidationUtil.isFunction(args.source.resolveReference)) {
+      // Let the source object handle resolution. 
+      resolved = args.source.resolveReference(sanitizedReference);
+    } else {
+      // Try to resolve without help from the source, by looking through its property names and 
+      // selecting its value, if it matches. This is expected to be more of a fallback, and is 
+      // not the preferred path. 
+      for (const propertyName in args.source) {
+        if (!Object.hasOwn(args.source, propertyName)) continue;
+        const comparableReference = sanitizedReference.toLowerCase();
 
-    // If the document defines a resolution function, let it make its 
-    // attempt, first. 
-    if (ValidationUtil.isDefined(document.resolveReference)) {
-      const match = document.resolveReference(comparableReference, propertyPath);
-      if (ValidationUtil.isDefined(match)) {
-        return match;
+        const comparablePropertyName = propertyName.toLowerCase();
+        if (comparableReference != comparablePropertyName) continue;
+        
+        resolved = args.source[propertyName];
+        break;
       }
     }
 
-    // Look in properties. 
-    if (ValidationUtil.isDefined(propertyPath)) {
-      return PropertyUtil.getByPath(document, propertyPath);
+    // Handle a potential property path. 
+    if (hasPropertyPath) {
+      const propertyPath = args.reference.substring(hasPropertyPathMatch.index);
+      return PropertyUtil.getByPath(resolved, propertyPath);
     }
+
     return undefined;
   }
 
   /**
-   * Tries to resolve the given reference in the given list of collections. 
-   * 
-   * This is mostly useful for documents which hold other, embedded documents, 
-   * as the `AtReferencer` won't find them, by default. They must be explicitly 
-   * searched in, with *this* method. 
-   * 
-   * @param {Array<Array<Document | Expertise | Object>>} collectionsToSearch 
-   * The collections to search in. 
-   * @param {String} comparableReference A comparable version of a reference. 
-   * * Comparable in the sense that underscores "_" are replaced with spaces " " 
-   * or only the last piece of a property path is returned. 
-   * * E. g. `"@Heavy_Armor"` -> `"@heavy armor"`
-   * * E. g. `"@A.B.c"` -> `"a"`
-   * @param {String | undefined} propertyPath If not undefined, a property path on 
-   * the referenced object. 
-   * * E. g. `"@A.B.c"` -> `"B.c"`
-   * 
-   * @returns {Any | undefined} The matched reference or undefined, 
-   * if no match was found. 
-   */
-  resolveReferenceInCollections(collectionsToSearch, comparableReference, propertyPath) {
-    for (const collection of collectionsToSearch) {
-      for (const item of collection) {
-        const match = this.resolveReference(item, comparableReference, propertyPath);
-        if (match !== undefined) {
-          return match;
-        }
-      }
-    }
-
-    return undefined;
-  }
-  
-  /**
-   * Returns all `@` denoted references in the given string. 
-   * 
-   * Returns an empty array, if no references could be found. 
-   * 
+   * Returns all `@` denoted references found in the given string. 
    * @param {String} str A string to look in for references. 
-   * 
    * @returns {Array<String>}
    */
   getReferencesIn(str) {

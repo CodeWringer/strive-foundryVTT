@@ -55,6 +55,9 @@ export default class HealthConditionDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.health_condition; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Number}
