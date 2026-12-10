@@ -69,6 +69,9 @@ export default class IllnessDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.illness; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   get treatment() {
     const thiz = this;

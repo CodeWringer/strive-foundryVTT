@@ -1,3 +1,4 @@
+import AtReferencer from "../../../../business/search/at-referencer.mjs"
 import Document from "../../../business/model/document/transient-document.mjs"
 import { DAMAGE_TYPES } from "../../../business/ruleset/damage-types.mjs"
 import DamageAndType from "../../../business/ruleset/skill/damage-and-type.mjs"
@@ -91,7 +92,10 @@ export default class DamageDefinitionListViewModel extends InputViewModel {
           // At this point, the string may contain `@`-references. These must be resolved. 
           let resolvedDamage = damageDefinition.damage;
 
-          const resolvedReferences = this.resolveFormulaContext.resolveReferences(damageDefinition.damage);
+          const resolvedReferences = new AtReferencer().resolveReferences({
+            str: damageDefinition.damage,
+            source: this.resolveFormulaContext,
+          });
           for (const [key, value] of resolvedReferences) {
             // Skip unresolvable values. These are returned as-is. 
             if (value === undefined) continue;

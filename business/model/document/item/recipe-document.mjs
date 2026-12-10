@@ -62,6 +62,9 @@ export default class RecipeDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.recipe; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Array<ComplicationDocument>}

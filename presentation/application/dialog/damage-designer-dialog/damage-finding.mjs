@@ -79,7 +79,10 @@ export class DamageFinding {
 
     if (ValidationUtil.isDefined(this.document)) {
       // Resolve variables using the document. 
-      const resolvedReferences = new AtReferencer().resolveReferences(formula, this.document);
+      const resolvedReferences = new AtReferencer().resolveReferences({
+        str: formula, 
+        source: this.document,
+      });
       for (const key of resolvedReferences.keys()) {
         const replacementObject = resolvedReferences.get(key);
 

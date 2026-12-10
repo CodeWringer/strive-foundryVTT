@@ -38,6 +38,9 @@ export default class ComplicationDocument extends SyntheticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.complication; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Number}

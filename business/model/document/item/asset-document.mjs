@@ -7,6 +7,7 @@ import DataFieldBridge from "../data-bridge/data-field-bridge.mjs"
 import ArrayDataFieldBridge from "../data-bridge/array-data-field-bridge.mjs"
 import { ITEM_TYPES } from "../../domain/const/item-types.mjs"
 import { StringUtil } from "../../../../common/util/string-utility.mjs"
+import { GENERAL_DOCUMENT_TYPES } from "../general-document-types.mjs"
 
 /**
  * Represents an Asset document. 
@@ -84,6 +85,9 @@ export default class AssetDocument extends AuthenticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.asset; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * @type {Number}

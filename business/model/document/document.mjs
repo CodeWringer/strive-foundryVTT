@@ -4,7 +4,6 @@ import { ExtenderUtil } from "../../../common/util/extender-util.mjs";
 import { PropertyUtil } from "../../../common/util/property-utility.mjs";
 import { StringUtil } from "../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
-import AtReferencer from "../../search/at-referencer.mjs";
 import ArrayDataFieldBridge from "./data-bridge/array-data-field-bridge.mjs";
 import DocumentUpdater from "./document-updater/document-updater.mjs";
 
@@ -20,11 +19,13 @@ import DocumentUpdater from "./document-updater/document-updater.mjs";
  * @abstract Inheritors MUST implement: 
  * * `get clazz`
  * * `get id`
+ * * `get general_type`
  * * `get type`
  * * `get pack`
  * * `get isOwner`
  * * `get isEmbedded`
  * * `get isLocked`
+ * * `get name`
  * * `delete()`
  * * `openSheet()`
  * 
@@ -33,6 +34,7 @@ import DocumentUpdater from "./document-updater/document-updater.mjs";
  * * `get system`
  * * `get defaultImg`
  * * `get defaultName`
+ * * `resolveReference()`
  * 
  * @property {Document} clazz
  * @property {String} defaultImg
@@ -88,7 +90,16 @@ export default class Document {
   get id() { throw Error("Not implemented"); }
 
   /**
-   * Returns the internal type name of the document. 
+   * Returns the internal general document type name. See `GENERAL_DOCUMENT_TYPES`. 
+   * 
+   * @type {String}
+   * @abstract
+   * @readonly
+   */
+  get general_type() { throw Error("Not implemented"); }
+
+  /**
+   * Returns the internal type name of the document. See `ACTOR_TYPES` and `ITEM_TYPES`. 
    * 
    * @type {String}
    * @abstract
@@ -158,6 +169,19 @@ export default class Document {
    * @readonly
    */
   get system() { return {}; }
+
+  /**
+   * Returns the internal name of the document. 
+   * @type {String}
+   * @abstract
+   */
+  get name() { throw new Error("Not implemented"); }
+  /**
+   * Sets the internal name of the document. 
+   * @param {String} value
+   * @abstract
+   */
+  set name(value) { throw new Error("Not implemented"); }
 
   /**
    * @type {Callbacks}
@@ -295,62 +319,6 @@ export default class Document {
   async delete() { throw new Error("Not implemented"); }
 
   /**
-   * Returns the property values identified by the `@`-denoted references in the given string, 
-   * from this document. 
-   * 
-   * @param {String} str A string containing `@`-denoted references. 
-   * * E. g. `"@strength"` or localized and capitalized `"@Stärke"`. 
-   * * Abbreviated attribute names are permitted, e. g. `"@wis"` instead of `"@wisdom"`. 
-   * * If a reference's name contains spaces, they must be replaced with underscores. 
-   * E. g. `"@Heavy_Armor"`, instead of `"@Heavy Armor"`
-   * * *Can* contain property paths! E. g. `@a_fate_card.cost.miFP`. 
-   * @returns {Map<String, Any | undefined>} A map of the reference key, including the `@`-symbol, to its resolved reference. 
-   * * Only contains unique entries. No reference is included more than once. 
-   * 
-   * @virtual
-   */
-  resolveReferences(str) {
-    return new AtReferencer().resolveReferences(str, this);
-  }
-
-  /**
-   * Tries to resolve the given reference. 
-   * 
-   * This method will be called implicitly, by an `AtReferencer`, when it tries 
-   * to resolve a reference on *this* document. 
-   * 
-   * @param {String} comparableReference A comparable version of a reference. 
-   * * Comparable in the sense that underscores "_" are replaced with spaces " " 
-   * or only the last piece of a property path is returned. 
-   * * E. g. `"@Heavy_Armor"` -> `"@heavy armor"`
-   * * E. g. `"@A.B.c"` -> `"c"`
-   * @param {String | undefined} propertyPath If not undefined, a property path on 
-   * the referenced object. 
-   * * E. g. `"@A.B.c"` -> `"B.c"`
-   * 
-   * @returns {Any | undefined} The matched reference or undefined, 
-   * if no match was found. 
-   * 
-   * @virtual
-   * @protected
-   */
-  resolveReference(comparableReference, propertyPath) {
-    const collectionsToSearch = [];
-    for (const arrayDataFieldBridge of this._linkedSubDocumentBridges) {
-      for (const element of arrayDataFieldBridge.value) {
-        collectionsToSearch.push(element);
-      }
-    }
-
-    const r = new AtReferencer().resolveReferenceInCollections(collectionsToSearch, comparableReference, propertyPath);
-    if (r !== undefined) {
-      return r;
-    }
-
-    return super.resolveReference(comparableReference, propertyPath);
-  }
-
-  /**
    * Persists all currently outstanding updates to the data base. 
    */
   flushUpdates() {
@@ -383,6 +351,41 @@ export default class Document {
   async openSheet() { throw new Error("Not implemented"); }
 
   /**
+   * Resolves the given `reference`, if possible. 
+   * 
+   * Compares type spec, if available, and then the name of this document, with the reference. If there is a match 
+   * for (type spec and) name, returns this `Document` instance. 
+   * @param {String} reference A string that represents the term to search for, which may contain a 
+   * localized type specification. E.g. `"Asset:Heavy Armor"`
+   * @returns {Any | undefined} The matched reference or undefined, 
+   * if no match was found. 
+   * @virtual
+   */
+  resolveReference(reference) {
+    const matchTypeSpec = reference.match(/^[^:]+:/);
+    const hasTypeSpec = ValidationUtil.isDefined(matchTypeSpec);
+    if (hasTypeSpec) {
+      const typeSpec = reference.substring(0, matchTypeSpec[0].length);
+      const comparableTypeSpec = typeSpec.toLowerCase();
+
+      const thisLowercaseType = this.type.toLowerCase();
+      const thisComparableLocalizedType = StringUtil.getLoca(`TYPES.${this.general_type}.${this.type}`).toLowerCase();
+      if (comparableTypeSpec != thisComparableLocalizedType && comparableTypeSpec != thisLowercaseType) {
+        return undefined
+      };
+
+      const referenceWithoutTypeSpec = reference.substring(0, typeSpec.length);
+      if (referenceWithoutTypeSpec.toLowerCase() == this.name.toLowerCase()) {
+        return this;
+      }
+    } else if (reference.toLowerCase() == this.name.toLowerCase()) {
+      return this;
+    }
+
+    return undefined;
+  }
+
+  /**
    * Subcribes the `onChange` events of all `DataFieldBridge`s that are properties 
    * of this instance. 
    * 
@@ -402,9 +405,17 @@ export default class Document {
   }
 
   /**
+   * Subscribes the `onChange` event of a given property, if it supports it. 
    * 
+   * Will also recursively dig deeper, through any sub-properties of the 
+   * provided `property`, if it has any. 
    * @param {Object | Any} property 
-   * @param {Array<Any>} alreadyLookedAt
+   * @param {Array<Any>} alreadyLookedAt References to all the properties that were 
+   * already considered. 
+   * 
+   * This list will be used to store the references of all already 
+   * recursed-through properties and will prevent infinite recursion, as 
+   * entries already present within will be skipped. 
    * @private
    */
   #tryActivateListenersFor(property, alreadyLookedAt) {
@@ -413,9 +424,6 @@ export default class Document {
     if (ArrayUtil.arrayContains(alreadyLookedAt, property)) return;
 
     if (ValidationUtil.isObject(property)) {
-      // This list will be used to store the names and references of all already 
-      // recursed-through properties and will prevent infinite recursion, as 
-      // entries already present within will be skipped. 
 
       if (ValidationUtil.isDefined(property.onChange)
         && ValidationUtil.isDefined(property.dataPath)
@@ -430,7 +438,7 @@ export default class Document {
           if (!Object.hasOwn(property, propertyName)) continue;
 
           const subProperty = property[propertyName];
-          this.#tryActivateListenersFor(subProperty);
+          this.#tryActivateListenersFor(subProperty, alreadyLookedAt);
         }
       }
     }

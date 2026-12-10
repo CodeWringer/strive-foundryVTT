@@ -72,6 +72,9 @@ export default class MomentumActionDocument extends SyntheticDocument {
 
   /** @override */
   get type() { return ITEM_TYPES.momentum_action; }
+  
+  /** @override */
+  get general_type() { return GENERAL_DOCUMENT_TYPES.ITEM; }
 
   /**
    * Returns the content type of this "document". 
