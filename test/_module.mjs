@@ -1,0 +1,19 @@
+import { TEST_RESULTS } from "./test-results.mjs";
+import AssertionError from "./assertion-error.mjs";
+import TestScopeResult from "./test-scope-result.mjs";
+import TestScope from "./test-scope.mjs";
+import Test from "./test.mjs";
+import TestRunner from "./test-runner.mjs";
+import ArrayUtilTest from "./common/util/array-util-test.mjs";
+
+export const test = {
+  TEST_RESULTS: TEST_RESULTS,
+  AssertionError: AssertionError,
+  TestScopeResult: TestScopeResult,
+  TestScope: TestScope,
+  Test: Test,
+  TestRunner: TestRunner,
+  TESTS: [
+    ArrayUtilTest,
+  ],
+};
