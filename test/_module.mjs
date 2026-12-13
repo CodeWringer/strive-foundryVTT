@@ -5,7 +5,11 @@ import TestScope from "./test-scope.mjs";
 import Test from "./test.mjs";
 import TestRunner from "./test-runner.mjs";
 import ArrayUtilTest from "./common/util/array-util-test.mjs";
+import ConstantsUtilTest from "./common/util/constants-util-test.mjs";
 
+/**
+ * Contains all logic for automated tests. 
+ */
 export const test = {
   TEST_RESULTS: TEST_RESULTS,
   AssertionError: AssertionError,
@@ -15,5 +19,6 @@ export const test = {
   TestRunner: TestRunner,
   TESTS: [
     ArrayUtilTest,
+    ConstantsUtilTest,
   ],
 };

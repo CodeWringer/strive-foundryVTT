@@ -1,6 +1,13 @@
-import { TEST_RESULTS } from "./test-results.mjs";
+import { ValidationUtil } from "../common/util/validation-utility.mjs";
+import AssertionError from "./assertion-error.mjs";
+import { TEST_RESULTS as TEST_BLOCK_RESULTS } from "./test-results.mjs";
 import TestScopeResult from "./test-scope-result.mjs";
 
+/**
+ * Represents a hierarchical structure of a `Test`'s scopes. Each scope has its own executable 
+ * code block and a descriptive name. The main API of this type are exposed through `given()`, 
+ * `when()` and `then()`. 
+ */
 export default class TestScope {
   /**
    * @type {TestScopeResult | undefined}
@@ -8,27 +15,60 @@ export default class TestScope {
    */
   #result;
   /**
+   * Returns the result of this scope. 
+   * 
+   * Note this will only become non-undefined after the code `block` has actually run!
    * @type {TestScopeResult | undefined}
    * @readonly
    */
-  get result() { return this.#result; }
+  get result() {
+    let state = TEST_BLOCK_RESULTS.SUCCEEDED;
+
+    if (ValidationUtil.isDefined(this.#result)) {
+      state = this.#result.state;
+    }
+
+    let isAnySubscopeUnsuccessful = false;
+    for (const subscope of this.#subscopes) {
+      if (ValidationUtil.isDefined(subscope.result) && subscope.result.state !== TEST_BLOCK_RESULTS.SUCCEEDED) {
+        isAnySubscopeUnsuccessful = true;
+        break;
+      }
+    }
+
+    if (state === TEST_BLOCK_RESULTS.SUCCEEDED && isAnySubscopeUnsuccessful) {
+      state = TEST_BLOCK_RESULTS.PARTIALLY_SUCCEEDED;
+    }
+
+    return new TestScopeResult({
+      description: this.#result.description,
+      state: state,
+      error: this.#result.error,
+    });
+  }
 
   /**
    * @type {Array<TestScope>}
    * @private
    */
-  #subScopes = [];
+  #subscopes = [];
   /**
+   * Returns all sub-scopes of this scope. 
    * @type {Array<TestScope>}
    * @readonly
    */
-  get subScopes() { return this.#subScopes; }
+  get subscopes() { return this.#subscopes; }
 
   /**
+   * Creates a new instance. 
+   * 
+   * ONLY use this to create a new instance if absolutely necessary! Under normal circumstances, 
+   * you should NOT NEED to create instances manually! Use the `given()`, `when()` and `then()` 
+   * methods on instances provided by your `Test`!
    * @param {Object} args 
-   * @param {TestScope | undefined} args.parentScope 
-   * @param {String | undefined} args.description 
-   * @param {Function<Any> | undefined} args.block 
+   * @param {TestScope | undefined} args.parentScope Parent scope, if there is one. 
+   * @param {String | undefined} args.description The description of this scope. 
+   * @param {Function<Any> | undefined} args.block The code block of this scope. 
    */
   constructor(args = {}) {
     this.parentScope = args.parentScope;
@@ -38,10 +78,19 @@ export default class TestScope {
 
   /**
    * Creates and executes a new "Given" sub-scope. 
+   * 
+   * Typically used to set-up variables for use sub-scopes. 
    * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope.
+   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
    * @returns {Promise<void>}
    * @async
+   * @example
+   * ```
+   * scope.given("My description", (scope) => {
+   *   // ...
+   * });
+   * ```
    */
   async given(description, block) {
     return await this.#runSubScope(`Given ${description}`, block);
@@ -49,10 +98,20 @@ export default class TestScope {
 
   /**
    * Creates and executes a new "When" sub-scope. 
+   * 
+   * Typically used to run a particular piece of the system-under-test, for example by calling 
+   * one of its methods and storing the result in a variable. 
    * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope.
+   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
    * @returns {Promise<void>}
    * @async
+   * @example
+   * ```
+   * scope.when("My description", (scope) => {
+   *   // ...
+   * });
+   * ```
    */
   async when(description, block) {
     return await this.#runSubScope(`When ${description}`, block);
@@ -60,8 +119,13 @@ export default class TestScope {
 
   /**
    * Creates and executes a new "Then" sub-scope. 
+   * 
+   * Typically used to validate the result of the system-under-test. 
    * @param {String} description Description of the new scope. 
    * @param {Function<Boolean>} assertion A function that must return a `Boolean` value. 
+   * Note this function receives no arguments and thus also does NOT offer the `given()`, 
+   * `when()` and `then()` API. This is expected to be a leaf-function, at the end of a scope 
+   * hierarchy. 
    * @returns {Promise<void>}
    * @async
    */
@@ -80,21 +144,24 @@ export default class TestScope {
 
   /**
    * Executes the code block of this scope. 
+   * 
+   * DON'T EXECUTE THIS FUNCTION unless you are absolutely sure it won't brick something! 
+   * It is only exposed to allow the root scope of a `Test` to correctly run. 
    * @returns {Promise<void>}
    * @async
-   * @protected
+   * @package
    */
   async _run() {
     try {
       await this.block(this);
       this.#result = new TestScopeResult({
         description: this.description,
-        state: TEST_RESULTS.SUCCEEDED,
+        state: TEST_BLOCK_RESULTS.SUCCEEDED,
       });
     } catch (error) {
       this.#result = new TestScopeResult({
         description: this.description,
-        state: TEST_RESULTS.FAILED,
+        state: TEST_BLOCK_RESULTS.FAILED,
         error: error,
       });
     }
@@ -109,12 +176,12 @@ export default class TestScope {
    * @private
    */
   async #runSubScope(description, block) {
-    const subScope = new TestScope({
+    const subscope = new TestScope({
       parentScope: this,
       description: description,
       block: block,
     });
-    this.#subScopes.push(subScope);
-    return await subScope._run();
+    this.#subscopes.push(subscope);
+    return await subscope._run();
   }
 }

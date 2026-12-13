@@ -8,6 +8,39 @@ import TestScope from "./test-scope.mjs";
  * @abstract Inheritors MUST override:
  * * `async _run()`
  * 
+ * @example
+ * ```
+ * export default class ArrayUtilTest extends Test {
+ *  constructor(args = {}) {
+ *    super({
+ *      ...args,
+ *      name: "ArrayUtilTest",
+ *    });
+ *  }
+ *
+ *  _run(scope) {
+ *    const arrayUtil = ArrayUtil;
+ *
+ *    scope.given('["A", "B", "C"]', (scope) => {
+ *      const elmA = "A"
+ *      const elmB = "B"
+ *      const elmC = "C"
+ *      const array = [elmA, elmB, elmC];
+ *
+ *      scope.when("moveArrayElement to index 2", (scope) => {
+ *        arrayUtil.moveArrayElement(array, elmA, 2);
+ *
+ *        scope.then("'A' should be last", () =>
+ *          array[0] == elmB && array[1] == elmC && array[2] == elmA
+ *        );
+ *        scope.then("array should have length = 3", () =>
+ *          array.length === 3
+ *        );
+ *      });
+ *    });
+ *  }
+ *}
+ * ```
  */
 export default class Test {
   /**
@@ -16,6 +49,8 @@ export default class Test {
    */
   #rootScope;
   /**
+   * Returns the root `TestScope`. By traversing its hierarchy, you can collect results from 
+   * sub-scopes. 
    * @type {TestScope}
    * @readonly
    */
@@ -27,6 +62,9 @@ export default class Test {
    */
   #result;
   /**
+   * Returns the `Test`'s result. 
+   * 
+   * Note this will only become non-undefined after the test has actually run!
    * @type {TestScopeResult | undefined}
    * @readonly
    */
@@ -34,7 +72,7 @@ export default class Test {
 
   /**
    * @param {Object} args 
-   * @param {String | undefined} args.name Name of the test
+   * @param {String | undefined} args.name Name of the test. 
    * @param {Array<Test> | undefined} args.requires Other tests that must precede this one's execution. 
    */
   constructor(args = {}) {

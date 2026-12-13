@@ -1,11 +1,14 @@
 import Test from "./test.mjs";
 
+/**
+ * Defines and runs a suite of tests sequentially. 
+ */
 export default class TestRunner {
   /**
    * Test definitions/constructor functions. 
    * @type {Array<Test>}
    */
-  #tests;
+  #testDefinitions;
 
   /**
    * Test instances. 
@@ -14,18 +17,19 @@ export default class TestRunner {
    */
   #testInstances = [];
   /**
-   * Returns the run tests. 
+   * Returns the tests that were run. 
    * @type {Array<Test>}
-   * @private
+   * @readonly
    */
   get tests() { return this.#testInstances; }
 
   /**
    * @param {Object} args 
-   * @param {Array<Test> | undefined} args.tests 
+   * @param {Array<Test> | undefined} args.tests A list of the **class definitions / constructors** of 
+   * the tests that are to be run. 
    */
   constructor(args = {}) {
-    this.#tests = args.tests ?? [];
+    this.#testDefinitions = args.tests ?? [];
   }
 
   /**
@@ -48,9 +52,9 @@ export default class TestRunner {
    * @returns {Array<Test>}
    */
   #sortTests() {
-    const sorted = this.#tests.concat([]);
+    const sorted = this.#testDefinitions.concat([]);
 
-    // TODO
+    // TODO #788
 
     return sorted;
   }

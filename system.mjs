@@ -200,20 +200,22 @@ Hooks.once("ready", function () {
       const recursivelyReportSubScopeResults = (scope, depth = 0) => {
         let depthIndents = "";
         for (let i = 0; i < depth; i++) {
-          depthIndents = `${depthIndents} `;
+          depthIndents = `${depthIndents}  `;
         }
 
         if (scope.result.state === TEST_RESULTS.FAILED) {
-          game.strive.logger.error(`${depthIndents}FAILED: ${scope.result.description}`);
+          game.strive.logger.error(`${depthIndents}❌: ${scope.result.description}`);
           game.strive.logger.error(scope.result.error);
+        } else if (scope.result.state === TEST_RESULTS.PARTIALLY_SUCCEEDED) {
+          game.strive.logger.warning(`${depthIndents}⚠️: ${scope.result.description}`);
         } else if (scope.result.state === TEST_RESULTS.SKIPPED) {
-          game.strive.logger.warning(`${depthIndents}SKIPPED: ${scope.result.description}`);
+          game.strive.logger.warning(`${depthIndents}❔: ${scope.result.description}`);
         } else {
-          game.strive.logger.debug(`${depthIndents}SUCCESS: ${scope.result.description}`);
+          game.strive.logger.debug(`${depthIndents}✅ ${scope.result.description}`);
         }
 
-        for (const subScope of scope.subScopes) {
-          recursivelyReportSubScopeResults(subScope, depth + 1);
+        for (const subscope of scope.subscopes) {
+          recursivelyReportSubScopeResults(subscope, depth + 1);
         }
       };
 

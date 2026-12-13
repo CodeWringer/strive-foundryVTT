@@ -179,7 +179,10 @@ export default class BaseDialog extends FoundryWrapper.HandlebarsApplicationMixi
    * @virtual
    */
   async _postRender(context, options) {
-    this.#html = $(`#${context.viewModel.id}`).closest("form");
+    this.#html = $(context.viewModel.ui.form);
+    if (!ValidationUtil.isDefined(this.#html) || this.#html.length === 0) {
+      game.strive.logger.warning("Failed to acquire dialog element");
+    }
     this.#content = $(this.html).find(".window-content");
     
     await this.viewModel.activateListeners(this.#html);

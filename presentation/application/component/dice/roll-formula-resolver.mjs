@@ -5,6 +5,7 @@ import InputDropDownViewModel from "../component/input-choice/input-dropdown/inp
 import InputTextFieldViewModel from "../component/input-textfield/input-textfield-viewmodel.mjs";
 import DynamicInputDefinition from "../dialog/dynamic-input-dialog/dynamic-input-definition.mjs";
 import DynamicInputDialog from "../dialog/dynamic-input-dialog/dynamic-input-dialog.mjs";
+import { ChoicesUtil } from "../../../util/choices-utility.mjs";
 
 /**
  * Provides a means to fully resolve roll formulae. 
@@ -200,6 +201,7 @@ export default class RollFormulaResolver {
    * @private
    */
   _getDynamicDialogInputDefinitions(unresolvedReferences, inputNameVisibility) {
+    const visibilityChoices = ChoicesUtil.getAsChoices(VISIBILITY_MODES);
     const inputDefinitions = [
       new DynamicInputDefinition({
         name: "promptUnresolvedReferences",
@@ -212,8 +214,8 @@ export default class RollFormulaResolver {
         viewModelFactory: (id, parent, overrides) => new InputDropDownViewModel({
           id: id,
           parent: parent,
-          options: VISIBILITY_MODES.asChoices(),
-          value: VISIBILITY_MODES.asChoices().find(it => it.value === VISIBILITY_MODES.public.name),
+          options: visibilityChoices,
+          value: visibilityChoices.find(it => it.value === VISIBILITY_MODES.public.name),
           ...overrides,
         }),
       }),
