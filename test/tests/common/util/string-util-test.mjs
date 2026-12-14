@@ -114,11 +114,151 @@ export default class StringUtilTest extends Test {
     });
 
     scope.when("findClosing", (scope) => {
-      // TODO #788
+
+      scope.when("str is blank", (scope) => {
+        scope.then("it throws", (scope) => {
+          scope.assert.throws(() => {
+            util.findClosing("", StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          });
+        });
+      });
+
+      scope.when("char is undefined", (scope) => {
+        scope.then("it throws", (scope) => {
+          scope.assert.throws(() => {
+            util.findClosing("abc<def>", undefined);
+          });
+        });
+      });
+
+      scope.given("'abc<def>ghi'", (scope) => {
+        const given = "abc<def>ghi";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          scope.then("r is 7", (scope) => {
+            scope.assert.equals(r, 7);
+          });
+        });
+        
+        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is -1", (scope) => {
+            scope.assert.equals(r, -1);
+          });
+        });
+      });
+
+      scope.given("'ab<[cdef>]ghi'", (scope) => {
+        const given = "ab<[cdef>]ghi";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          scope.then("r is 8", (scope) => {
+            scope.assert.equals(r, 8);
+          });
+        });
+
+        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is 9", (scope) => {
+            scope.assert.equals(r, 9);
+          });
+        });
+      });
+
+      scope.given("'ab(cde(fghi))'", (scope) => {
+        const given = "ab(cde(fghi))";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 0", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 0);
+          scope.then("r is 12", (scope) => {
+            scope.assert.equals(r, 12);
+          });
+        });
+
+        scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 3", (scope) => {
+          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 3);
+          scope.then("r is 11", (scope) => {
+            scope.assert.equals(r, 11);
+          });
+        });
+      });
+
     });
 
     scope.when("findOpening", (scope) => {
-      // TODO #788
+
+      scope.when("str is blank", (scope) => {
+        scope.then("it throws", (scope) => {
+          scope.assert.throws(() => {
+            util.findOpening("", StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          });
+        });
+      });
+
+      scope.when("char is undefined", (scope) => {
+        scope.then("it throws", (scope) => {
+          scope.assert.throws(() => {
+            util.findOpening("abc<def>", undefined);
+          });
+        });
+      });
+
+      scope.given("'abc<def>ghi'", (scope) => {
+        const given = "abc<def>ghi";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, index = 7", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 7);
+          scope.then("r is 3", (scope) => {
+            scope.assert.equals(r, 3);
+          });
+        });
+        
+        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is -1", (scope) => {
+            scope.assert.equals(r, -1);
+          });
+        });
+      });
+
+      scope.given("'ab<[cdef>]ghi'", (scope) => {
+        const given = "ab<[cdef>]ghi";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, index = 8", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 8);
+          scope.then("r is 2", (scope) => {
+            scope.assert.equals(r, 2);
+          });
+        });
+
+        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS, index = 9", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.BRACKETS, 9);
+          scope.then("r is 3", (scope) => {
+            scope.assert.equals(r, 3);
+          });
+        });
+      });
+
+      scope.given("'ab(cde(fghi))'", (scope) => {
+        const given = "ab(cde(fghi))";
+
+        scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 12", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 12);
+          scope.then("r is 2", (scope) => {
+            scope.assert.equals(r, 2);
+          });
+        });
+
+        scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 11", (scope) => {
+          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 11);
+          scope.then("r is 6", (scope) => {
+            scope.assert.equals(r, 6);
+          });
+        });
+      });
+
     });
   }
 }

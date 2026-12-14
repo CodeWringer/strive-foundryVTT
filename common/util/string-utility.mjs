@@ -170,11 +170,12 @@ export const StringUtil = {
    * E. g. `"(a (b))"`
    * @param {Number} char Indicates the type of matchable character. 
    * See `StringUtil.MATCHABLE_CHARS`. 
-   * @param {Number} index Index to start searching from.
+   * @param {Number | undefined} index Index to start searching from.
+   * * default `0`
    * @returns {Number} Index of the closing character, or `-1`, if it 
    * couldn't find it. 
    */
-  findClosing(str, char, index) {
+  findClosing(str, char, index = 0) {
     if (ValidationUtil.isBlankOrUndefined(str)) {
       throw new Error("`str` must not be blank or null");
     }
@@ -185,6 +186,7 @@ export const StringUtil = {
       throw new Error("`index` must not undefined or null");
     }
 
+    let firstOpeningIndex = -1;
     let open = 0;
     for (let i = index; i < str.length; i++) {
       const c = str[i];
@@ -192,30 +194,42 @@ export const StringUtil = {
       if (char === StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS) {
         if (c === "<") {
           open++;
+          if (firstOpeningIndex < 0) {
+            firstOpeningIndex = i;
+          }
         } else if (c === ">") {
           open--;
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.BRACKETS) {
         if (c === "[") {
           open++;
+          if (firstOpeningIndex < 0) {
+            firstOpeningIndex = i;
+          }
         } else if (c === "]") {
           open--;
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.CURLY_BRACES) {
         if (c === "{") {
           open++;
+          if (firstOpeningIndex < 0) {
+            firstOpeningIndex = i;
+          }
         } else if (c === "}") {
           open--;
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.PARENTHESES) {
         if (c === "(") {
           open++;
+          if (firstOpeningIndex < 0) {
+            firstOpeningIndex = i;
+          }
         } else if (c === ")") {
           open--;
         }
       }
 
-      if (open === 0) {
+      if (open === 0 && firstOpeningIndex >= 0) {
         return i;
       }
     }
@@ -228,11 +242,12 @@ export const StringUtil = {
    * E. g. `"(a (b))"`
    * @param {Number} char Indicates the type of matchable character. 
    * See `StringUtil.MATCHABLE_CHARS`. 
-   * @param {Number} index Index to start searching from.
+   * @param {Number | undefined} index Index to start searching from.
+   * * default `str.length - 1`
    * @returns {Number} Index of the opening character, or `-1`, if it 
    * couldn't find it. 
    */
-  findOpening(str, char, index) {
+  findOpening(str, char, index = str.length - 1) {
     if (ValidationUtil.isBlankOrUndefined(str)) {
       throw new Error("`str` must not be blank or null");
     }
@@ -243,6 +258,7 @@ export const StringUtil = {
       throw new Error("`index` must not undefined or null");
     }
 
+    let firstClosingIndex = -1;
     let open = 0;
     for (let i = index; i >= 0; i--) {
       const c = str[i];
@@ -252,28 +268,40 @@ export const StringUtil = {
           open++;
         } else if (c === "<") {
           open--;
+          if (firstClosingIndex < 0) {
+            firstClosingIndex = i;
+          }
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.BRACKETS) {
         if (c === "]") {
           open++;
         } else if (c === "[") {
           open--;
+          if (firstClosingIndex < 0) {
+            firstClosingIndex = i;
+          }
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.CURLY_BRACES) {
         if (c === "}") {
           open++;
         } else if (c === "{") {
           open--;
+          if (firstClosingIndex < 0) {
+            firstClosingIndex = i;
+          }
         }
       } else if (char === StringUtil.MATCHABLE_CHARS.PARENTHESES) {
         if (c === ")") {
           open++;
         } else if (c === "(") {
           open--;
+          if (firstClosingIndex < 0) {
+            firstClosingIndex = i;
+          }
         }
       }
 
-      if (open === 0) {
+      if (open === 0 && firstClosingIndex >= 0) {
         return i;
       }
     }
