@@ -6,6 +6,8 @@ import Test from "./test.mjs";
 import TestRunner from "./test-runner.mjs";
 import ArrayUtilTest from "./common/util/array-util-test.mjs";
 import ConstantsUtilTest from "./common/util/constants-util-test.mjs";
+import FormulaUtilTest from "./common/util/formula-util-test.mjs";
+import PropertyUtilTest from "./common/util/property-util-test.mjs";
 
 /**
  * Contains all logic for automated tests. 
@@ -20,5 +22,7 @@ export const test = {
   TESTS: [
     ArrayUtilTest,
     ConstantsUtilTest,
+    FormulaUtilTest,
+    PropertyUtilTest,
   ],
 };

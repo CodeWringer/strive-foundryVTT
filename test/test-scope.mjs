@@ -143,6 +143,25 @@ export default class TestScope {
   }
 
   /**
+   * Creates and executes a new "Then" sub-scope, expecting an error to be thrown. 
+   * 
+   * Typically used to validate the result of the system-under-test. 
+   * @param {Function<void>} block The code block that when run is expected to throw an error. 
+   * @returns {Promise<void>}
+   * @async
+   */
+  async thenItThrows(block) {
+    return await this.#runSubScope("Then it throws", async () => {
+      try {
+        await block();
+      } catch (error) {
+        return;
+      }
+      throw new AssertionError("Should have thrown, but didn't");
+    });
+  }
+
+  /**
    * Executes the code block of this scope. 
    * 
    * DON'T EXECUTE THIS FUNCTION unless you are absolutely sure it won't brick something! 

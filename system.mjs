@@ -204,12 +204,12 @@ Hooks.once("ready", function () {
         }
 
         if (scope.result.state === TEST_RESULTS.FAILED) {
-          game.strive.logger.error(`${depthIndents}❌: ${scope.result.description}`);
+          game.strive.logger.error(`${depthIndents}❌ ${scope.result.description}`);
           game.strive.logger.error(scope.result.error);
         } else if (scope.result.state === TEST_RESULTS.PARTIALLY_SUCCEEDED) {
-          game.strive.logger.warning(`${depthIndents}⚠️: ${scope.result.description}`);
+          game.strive.logger.warning(`${depthIndents}⚠️ ${scope.result.description}`);
         } else if (scope.result.state === TEST_RESULTS.SKIPPED) {
-          game.strive.logger.warning(`${depthIndents}❔: ${scope.result.description}`);
+          game.strive.logger.warning(`${depthIndents}❔ ${scope.result.description}`);
         } else {
           game.strive.logger.debug(`${depthIndents}✅ ${scope.result.description}`);
         }
