@@ -197,21 +197,40 @@ Hooks.once("ready", function () {
 
       await testRunner.run();
 
+      let total = 0;
+      let succeeded = 0;
+      let skipped = 0;
+      let failed = 0;
+
       const recursivelyReportSubScopeResults = (scope, depth = 0) => {
         let depthIndents = "";
         for (let i = 0; i < depth; i++) {
           depthIndents = `${depthIndents}  `;
         }
 
+        const isLeaf = scope.subscopes.length === 0;
+        if (isLeaf) {
+          total++;
+        }
+
         if (scope.result.state === TEST_RESULTS.FAILED) {
           game.strive.logger.error(`${depthIndents}❌ ${scope.result.description}`);
           game.strive.logger.error(scope.result.error);
+          if (isLeaf) {
+            failed++;
+          }
         } else if (scope.result.state === TEST_RESULTS.PARTIALLY_SUCCEEDED) {
           game.strive.logger.warning(`${depthIndents}⚠️ ${scope.result.description}`);
         } else if (scope.result.state === TEST_RESULTS.SKIPPED) {
           game.strive.logger.warning(`${depthIndents}❔ ${scope.result.description}`);
+          if (isLeaf) {
+            skipped++;
+          }
         } else {
           game.strive.logger.debug(`${depthIndents}✅ ${scope.result.description}`);
+          if (isLeaf) {
+            succeeded++;
+          }
         }
 
         for (const subscope of scope.subscopes) {
@@ -222,6 +241,8 @@ Hooks.once("ready", function () {
       for (const test of testRunner.tests) {
         recursivelyReportSubScopeResults(test.rootScope);
       }
+
+      game.strive.logger.debug(`total tests ran: ${total}, succeeded ✅: ${succeeded}, skipped ❔: ${skipped}, failed ❌: ${failed}`);
     };
 
     game.strive.showUiDebugDialog = () => {

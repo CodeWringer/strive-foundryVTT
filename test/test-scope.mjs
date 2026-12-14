@@ -120,46 +120,129 @@ export default class TestScope {
   /**
    * Creates and executes a new "Then" sub-scope. 
    * 
-   * Typically used to validate the result of the system-under-test. 
+   * Typically used to validate the results of prior operations. 
    * @param {String} description Description of the new scope. 
-   * @param {Function<Boolean>} assertion A function that must return a `Boolean` value. 
-   * Note this function receives no arguments and thus also does NOT offer the `given()`, 
-   * `when()` and `then()` API. This is expected to be a leaf-function, at the end of a scope 
-   * hierarchy. 
+   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
    * @returns {Promise<void>}
    * @async
+   * @example
+   * ```
+   * scope.then("My description", (scope) => {
+   *   // ...
+   * });
+   * ```
    */
-  async then(description, assertion) {
-    return await this.#runSubScope(`Then ${description}`, () => {
-      const assertionResult = typeof assertion === "function"
-        ? assertion()
-        : false;
-
-      if (!assertionResult) {
-        // TODO #788 More granular error tracking, perhaps with a DSL that allows readable assertions like "scope.assertEquals(a, b)" and such; And should allow defining an expected vs. an actual value
-        throw new AssertionError();
-      }
-    });
+  async then(description, block) {
+    return await this.#runSubScope(`Then ${description}`, block);
   }
 
   /**
-   * Creates and executes a new "Then" sub-scope, expecting an error to be thrown. 
-   * 
-   * Typically used to validate the result of the system-under-test. 
-   * @param {Function<void>} block The code block that when run is expected to throw an error. 
-   * @returns {Promise<void>}
-   * @async
+   * Provides a DSL for common assertions in testing. 
+   * @readonly
    */
-  async thenItThrows(block) {
-    return await this.#runSubScope("Then it throws", async () => {
+  assert = {
+    /**
+     * Asserts that both given objects are value-equal.
+     * @param {Any} a Object to compare. 
+     * @param {Any} b Object to compare with. 
+     * @throws {AssertionError} On failed validation. 
+     */
+    equals: (a, b) => {
+      if (ValidationUtil.isObject(a) && ValidationUtil.isObject(b)) {
+        // Compare a against b.
+        for (const propertyName in a) {
+          if (!Object.hasOwn(a, propertyName)) continue;
+          
+          const property = a[propertyName];
+          if (b[propertyName] === undefined) {
+            throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+          }
+          try {
+            this.assert.equals(property, b[propertyName])
+          } catch (error) {
+            throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+          }
+        }
+        // Compare b against a.
+        for (const propertyName in b) {
+          if (!Object.hasOwn(b, propertyName)) continue;
+
+          const property = b[propertyName];
+          if (a[propertyName] === undefined) {
+            throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+          }
+          try {
+            this.assert.equals(property, a[propertyName])
+          } catch (error) {
+            throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+          }
+        }
+      } else if (ValidationUtil.isArray(a) && ValidationUtil.isArray(b)) {
+        if (a.length !== b.length) {
+          throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+        }
+        try {
+        for (let i = 0; i < a.length; i++) {
+            this.assert.equals(a[i], b[i]);
+          }
+        } catch (error) {
+          throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
+        }
+      } else {
+        if (a !== b) {
+          throw new AssertionError(`${a} and ${b} are not equal`);
+        }
+      }
+    },
+
+    /**
+     * Asserts that the given `value` is equal to `undefined`. 
+     * @param {Any | undefined} value The value to verify. 
+     * @throws {AssertionError} On failed validation. 
+     */
+    isUndefined(value) {
+      if (value !== undefined) throw new AssertionError(`${value} is not undefined`);
+    },
+
+    /**
+     * Asserts that the given `value` is NOT equal to `undefined`. 
+     * @param {Any} value The value to verify. 
+     * @throws {AssertionError} On failed validation. 
+     */
+    isNotUndefined(value) {
+      if (value === undefined) throw new AssertionError(`${value} is undefined`);
+    },
+
+    /**
+     * Asserts that the given `callback` throws an error. 
+     * @param {Function<void>} callback A code-block that receives no arguments and 
+     * is not expected to return anything. 
+     * @throws {AssertionError} On failed validation. 
+     */
+    throws: async (callback) => {
       try {
-        await block();
+        await callback();
       } catch (error) {
         return;
       }
       throw new AssertionError("Should have thrown, but didn't");
-    });
-  }
+    },
+
+    /**
+     * Asserts that the given `callback` does NOT throw an error. 
+     * @param {Function<void>} callback A code-block that receives no arguments and 
+     * is not expected to return anything. 
+     * @throws {AssertionError} On failed validation. 
+     */
+    doesNotThrow: async (callback) => {
+      try {
+        await callback();
+      } catch (error) {
+        throw new AssertionError("Should not have thrown, but did");
+      }
+    },
+  };
 
   /**
    * Executes the code block of this scope. 

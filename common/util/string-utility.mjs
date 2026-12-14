@@ -129,28 +129,6 @@ export const StringUtil = {
   },
 
   /**
-   * Returns a parsed/coerced value, based on the given string value. 
-   * 
-   * @param {String} value A string value to parse/coerce. 
-   * 
-   * @returns {Boolean | Number | String}
-   */
-  coerce: function (value) {
-    const matchFloat = value.match(this.REGEX_FLOAT);
-    const matchInt = value.match(this.REGEX_INT);
-
-    if (value === "true" || value === "false") {
-      return value === "true";
-    } else if (matchFloat !== null && matchFloat[0].length === value.length) {
-      return parseFloat(value);
-    } else if (matchInt !== null && matchInt[0].length === value.length) {
-      return parseInt(value);
-    } else {
-      return value;
-    }
-  },
-
-  /**
    * Escapes all HTML special characters contained in the given string 
    * and then returns a new string with these replacements. 
    * 
@@ -159,9 +137,8 @@ export const StringUtil = {
    * @returns {String} The new string with escape replacements. 
    */
   escapeHtml(string) {
-    const thiz = this;
-    return String(string).replace(/[&<>"'`=\/]/g, function (s) {
-      return thiz._htmlSpecialCharactersEscapeMap[s];
+    return String(string).replace(/[&<>"'`=\/]/g, (s) => {
+      return this._htmlSpecialCharactersEscapeMap[s];
     });
   },
 

@@ -4,10 +4,12 @@ import TestScopeResult from "./test-scope-result.mjs";
 import TestScope from "./test-scope.mjs";
 import Test from "./test.mjs";
 import TestRunner from "./test-runner.mjs";
-import ArrayUtilTest from "./common/util/array-util-test.mjs";
-import ConstantsUtilTest from "./common/util/constants-util-test.mjs";
-import FormulaUtilTest from "./common/util/formula-util-test.mjs";
-import PropertyUtilTest from "./common/util/property-util-test.mjs";
+import TestScopeTest from "./tests/test/test-scope-test.mjs";
+import ArrayUtilTest from "./tests/common/util/array-util-test.mjs";
+import ConstantsUtilTest from "./tests/common/util/constants-util-test.mjs";
+import FormulaUtilTest from "./tests/common/util/formula-util-test.mjs";
+import PropertyUtilTest from "./tests/common/util/property-util-test.mjs";
+import StringUtilTest from "./tests/common/util/string-util-test.mjs";
 
 /**
  * Contains all logic for automated tests. 
@@ -20,9 +22,11 @@ export const test = {
   Test: Test,
   TestRunner: TestRunner,
   TESTS: [
+    TestScopeTest,
     ArrayUtilTest,
     ConstantsUtilTest,
     FormulaUtilTest,
     PropertyUtilTest,
+    StringUtilTest,
   ],
 };

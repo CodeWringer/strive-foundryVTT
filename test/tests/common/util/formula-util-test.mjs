@@ -1,5 +1,5 @@
-import { FormulaUtil } from "../../../common/util/formula-utility.mjs";
-import Test from "../../test.mjs";
+import { FormulaUtil } from "../../../../common/util/formula-utility.mjs";
+import Test from "../../../test.mjs";
 
 export default class FormulaUtilTest extends Test {
   constructor(args = {}) {
@@ -19,9 +19,9 @@ export default class FormulaUtilTest extends Test {
       scope.when("eval", (scope) => {
         const r = formulaUtil.eval(given);
 
-        scope.then("result should be 33.11", () =>
-          r === 33.11
-        );
+        scope.then("result should be 33.11", (scope) => {
+          scope.assert.equals(r, 33.11);
+        });
       });
     });
 
@@ -31,9 +31,9 @@ export default class FormulaUtilTest extends Test {
       scope.when("eval", (scope) => {
         const r = formulaUtil.eval(given);
 
-        scope.then("result should be 14.055", () =>
-          r === 14.055
-        );
+        scope.then("result should be 14.055", (scope) => {
+          scope.assert.equals(r, 14.055);
+        });
       });
     });
 
@@ -43,9 +43,9 @@ export default class FormulaUtilTest extends Test {
       scope.when("eval", (scope) => {
         const r = formulaUtil.eval(given);
 
-        scope.then("result should be 17", () =>
-          r === 17
-        );
+        scope.then("result should be 17", (scope) => {
+          scope.assert.equals(r, 17);
+        });
       });
     });
 
@@ -55,9 +55,9 @@ export default class FormulaUtilTest extends Test {
       scope.when("eval", (scope) => {
         const r = formulaUtil.eval(given);
 
-        scope.then("result should be -32.61", () =>
-          r === -32.61
-        );
+        scope.then("result should be -32.61", (scope) => {
+          scope.assert.equals(r, -32.61);
+        });
       });
     });
 
@@ -67,9 +67,9 @@ export default class FormulaUtilTest extends Test {
       scope.when("eval", (scope) => {
         const r = formulaUtil.eval(given);
 
-        scope.then("result should be -7", () =>
-          r === -7
-        );
+        scope.then("result should be -7", (scope) => {
+          scope.assert.equals(r, -7);
+        });
       });
     });
   }
