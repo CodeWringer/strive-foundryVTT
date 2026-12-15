@@ -38,40 +38,40 @@
 
 .theme-dark {
   .strive.checkbox-button {
-    background-color: $c-bg-input-dark;
-    border-color: $c-border-dark-secondary;
+    background-color: var(--color-bg-input);
+    border-color: var(--color-border-secondary);
 
     &.active {
-      background-color: $c-bg-button-primary-dark;
+      background-color: var(--color-bg-button-primary);
 
       &.disabled {
-        background-color: $c-bg-button-primary-disabled-dark;
+        background-color: var(--color-bg-button-primary-disabled);
       }
     }
 
     &.disabled {
       background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-      background-color: $c-bg-input-disabled-dark;
+      background-color: var(--color-bg-input-disabled);
     }
   }
 }
 
 .theme-light {
   .strive.checkbox-button {
-    background-color: $c-bg-input-light;
-    border-color: $c-border-light-secondary;
+    background-color: var(--color-bg-input);
+    border-color: var(--color-border-secondary);
 
     &.active {
-      background-color: $c-bg-button-primary-light;
+      background-color: var(--color-bg-button-primary);
 
       &.disabled {
-        background-color: $c-bg-button-primary-disabled-light;
+        background-color: var(--color-bg-button-primary-disabled);
       }
     }
 
     &.disabled {
       background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-      background-color: $c-bg-input-disabled-light;
+      background-color: var(--color-bg-input-disabled);
     }
   }
 }

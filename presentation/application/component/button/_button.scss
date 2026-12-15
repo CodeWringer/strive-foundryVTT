@@ -18,25 +18,25 @@
 }
 
 .theme-dark .strive.button {
-  background-color: $c-bg-input-dark;
-  border-color: $c-border-dark-secondary;
+  background-color: var(--color-bg-input);
+  border-color: var(--color-border-secondary);
   
   &:hover,
   &:focus,
   &:focus-within {
-    border-color: $c-border-highlight-dark;
-    background-color: $c-bg-input-focus-dark;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
+    border-color: var(--color-border-highlight);
+    background-color: var(--color-bg-input-focus);
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
   }
   
   &.primary {
-    background-color: $c-bg-button-primary-dark;
+    background-color: var(--color-bg-button-primary);
 
     &:hover,
     &:focus,
     &:focus-within {
-      border-color: $c-border-highlight-dark;
-      background-color: $c-border-highlight-primary-dark;
+      border-color: var(--color-border-highlight);
+      background-color: var(--color-border-highlight-primary);
     }
   }
 
@@ -46,25 +46,25 @@
 }
 
 .theme-light .strive.button {
-  background-color: $c-bg-input-light;
-  border-color: $c-border-light-secondary;
+  background-color: var(--color-bg-input);
+  border-color: var(--color-border-secondary);
 
   &:hover,
   &:focus,
   &:focus-within {
-    border-color: $c-border-highlight-light;
-    background-color: $c-bg-input-focus-light;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
+    border-color: var(--color-border-highlight);
+    background-color: var(--color-bg-input-focus);
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
   }
 
   &.primary {
-    background-color: $c-bg-button-primary-light;
+    background-color: var(--color-bg-button-primary);
 
     &:hover,
     &:focus,
     &:focus-within {
-      border-color: $c-border-highlight-light;
-      background-color: $c-border-highlight-primary-light;
+      border-color: var(--color-border-highlight);
+      background-color: var(--color-border-highlight-primary);
     }
   }
 

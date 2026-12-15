@@ -104,12 +104,12 @@ $grid-border-thickness: 1px;
   .grid {
     &.border-between-rows {
       > *::after {
-        background-color: $c-border-dark-secondary;
+        background-color: var(--color-border-secondary);
       }
     }
     &.border-between-cols {
       > *::before {
-        background-color: $c-border-dark-secondary;
+        background-color: var(--color-border-secondary);
       }
     }
   }
@@ -118,12 +118,12 @@ $grid-border-thickness: 1px;
   .grid {
     &.border-between-rows {
       > *::after {
-        background-color: $c-border-light-secondary;
+        background-color: var(--color-border-secondary);
       }
     }
     &.border-between-cols {
       > *::before {
-        background-color: $c-border-light-secondary;
+        background-color: var(--color-border-secondary);
       }
     }
   }

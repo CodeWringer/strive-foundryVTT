@@ -20,7 +20,7 @@
   &:hover,
   &:focus,
   &:focus-within {
-    text-shadow: 0 0 0.3rem $c-bg-themed;
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
   }
 }
 
@@ -29,6 +29,6 @@
   &:hover,
   &:focus,
   &:focus-within {
-    text-shadow: 0 0 0.3rem $c-bg-themed;
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
   }
 }

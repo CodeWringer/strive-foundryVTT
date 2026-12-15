@@ -15,9 +15,9 @@
     &:hover,
     &:focus,
     &:focus-within {
-      color: $c-text-dark-highlight;
-      text-shadow: 0 0 0.3rem $c-bg-themed;
-      filter: drop-shadow(0 0 4px $c-bg-themed);
+      color: var(--color-text-highlight);
+      text-shadow: 0 0 0.3rem var(--color-bg-themed);
+      filter: drop-shadow(0 0 4px var(--color-bg-themed));
     }
   }
 }
@@ -27,9 +27,9 @@
     &:hover,
     &:focus,
     &:focus-within {
-      color: $c-text-light-highlight;
-      text-shadow: 0 0 0.3rem $c-bg-themed;
-      filter: drop-shadow(0 0 4px $c-bg-themed);
+      color: var(--color-text-highlight);
+      text-shadow: 0 0 0.3rem var(--color-bg-themed);
+      filter: drop-shadow(0 0 4px var(--color-bg-themed));
     }
   }
 }

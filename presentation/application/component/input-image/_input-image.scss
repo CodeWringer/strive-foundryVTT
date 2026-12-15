@@ -23,25 +23,25 @@
 .theme-light {
   
   .strive.image > .edit-mode > img {
-    background: $c-bg-input-light;
-    border-bottom: 1px solid $c-border-light;
+    background: var(--color-bg-input);
+    border-bottom: 1px solid var(--color-border);
 
     &:hover,
     &:focus {
-      background: $c-bg-input-focus-light;
-      border-bottom: 1px solid  $c-border-highlight-light;
+      background: var(--color-bg-input-focus);
+      border-bottom: 1px solid  var(--color-border-highlight);
     }
   }
 }
 .theme-dark {
   .strive.image > .edit-mode > img {
-    background: $c-bg-input-dark;
-    border-bottom: 1px solid  $c-border-dark;
+    background: var(--color-bg-input);
+    border-bottom: 1px solid  var(--color-border);
 
     &:hover,
     &:focus {
-      background: $c-bg-input-focus-dark;
-      border-bottom: 1px solid  $c-border-highlight-dark;
+      background: var(--color-bg-input-focus);
+      border-bottom: 1px solid  var(--color-border-highlight);
     }
   }
 }

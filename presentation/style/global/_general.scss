@@ -83,7 +83,7 @@
 
 .hotkey {
   border-radius: $border-radius-md;
-  border: 1px solid $c-border-dark-secondary;
+  border: 1px solid var(--color-border-secondary);
   padding-left: $padding-sm;
   padding-right: $padding-sm;
 }
@@ -93,34 +93,34 @@
   .v-divider,
   .h-divider,
   .h-divider-full {
-    background-color: $c-border-dark-secondary;
+    background-color: var(--color-border-secondary);
   }
 
   .gm-only {
-    background-color: $c-bg-gm-dark;
-    border-top: 1px solid $c-border-dark-secondary;
+    background-color: var(--color-bg-gm);
+    border-top: 1px solid var(--color-border-secondary);
   }
 
   .strive {
     .input {
       .edit-mode {
-        background-color: $c-bg-input-dark;
+        background-color: var(--color-bg-input);
         border-bottom-style: solid;
         border-bottom-width: 1px;
         border-top: unset;
         border-left: unset;
         border-right: unset;
-        border-bottom-color: $c-border-dark;
-        color: $c-text-dark;
+        border-bottom-color: var(--color-border);
+        color: var(--color-text);
 
         &:hover,
         &:focus,
         &:focus-within {
-          background-color: $c-bg-input-focus-dark;
+          background-color: var(--color-bg-input-focus);
           border-top: unset;
           border-left: unset;
           border-right: unset;
-          border-bottom: 1px solid $c-border-highlight-dark;
+          border-bottom: 1px solid var(--color-border-highlight);
           outline: unset;
           box-shadow: none;
         }
@@ -146,8 +146,8 @@
   }
 
   .embolden {
-    background-color: $c-border-dark;
-    color: $c-text-light;
+    background-color: var(--color-border);
+    color: var(--color-text);
     
     *,
     input[type=text],
@@ -159,15 +159,15 @@
     input[type=search],
     input[type=file],
     select {
-      background-color: $c-border-dark;
-      color: $c-text-light;
+      background-color: var(--color-border);
+      color: var(--color-text);
     }
   }
 
   .interactible:hover {
-    color: $c-text-dark-highlight;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
-    filter: drop-shadow(0 0 4px $c-bg-themed);
+    color: var(--color-text-highlight);
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
+    filter: drop-shadow(0 0 4px var(--color-bg-themed));
   }
 }
 
@@ -176,34 +176,34 @@
   .v-divider,
   .h-divider,
   .h-divider-full {
-    background-color: $c-border-light-secondary;
+    background-color: var(--color-border-secondary);
   }
 
   .gm-only {
-    background-color: $c-bg-gm-light;
-    border-top: 1px solid $c-border-light-secondary;
+    background-color: var(--color-bg-gm-light);
+    border-top: 1px solid var(--color-border-secondary);
   }
 
   .strive {
     .input {
       .edit-mode {
-        background-color: $c-bg-input-light;
+        background-color: var(--color-bg-input);
         border-bottom-style: solid;
         border-bottom-width: 1px;
         border-top: unset;
         border-left: unset;
         border-right: unset;
-        border-bottom-color: $c-border-light;
-        color: $c-text-light;
+        border-bottom-color: var(--color-border);
+        color: var(--color-text);
 
         &:hover,
         &:focus,
         &:focus-within {
-          background-color: $c-bg-input-focus-light;
+          background-color: var(--color-bg-input-focus);
           border-top: unset;
           border-left: unset;
           border-right: unset;
-          border-bottom: 1px solid $c-border-highlight-light;
+          border-bottom: 1px solid var(--color-border-highlight);
           outline: unset;
           box-shadow: none;
         }
@@ -224,8 +224,8 @@
   }
 
   .embolden {
-    background-color: $c-border-light;
-    color: $c-text-dark;
+    background-color: var(--color-border);
+    color: var(--color-text);
     
     *,
     input[type=text],
@@ -237,15 +237,15 @@
     input[type=search],
     input[type=file],
     select {
-      background-color: $c-border-light;
-      color: $c-text-dark;
+      background-color: var(--color-border);
+      color: var(--color-text);
     }
   }
 
   .interactible:hover {
-    color: $c-text-light-highlight;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
-    filter: drop-shadow(0 0 4px $c-bg-themed);
+    color: var(--color-text-highlight);
+    text-shadow: 0 0 0.3rem var(--color-bg-themed);
+    filter: drop-shadow(0 0 4px var(--color-bg-themed));
   }
 }
 

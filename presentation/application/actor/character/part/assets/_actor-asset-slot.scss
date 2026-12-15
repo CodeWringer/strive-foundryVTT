@@ -1,5 +1,5 @@
 .strive-asset-slot {
-  border-bottom: $c-text-underline 1px solid;
+  border-bottom: var(--color-text-underline) 1px solid;
   margin-bottom: $padding-lg;
   padding-bottom: $padding-md;
   &:last-of-type {

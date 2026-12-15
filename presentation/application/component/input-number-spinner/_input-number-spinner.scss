@@ -16,7 +16,7 @@
   a.button-spinner {
     &:hover,
     &:focus {
-      background: $c-bg-input-focus-light;
+      background: var(--color-bg-input-focus);
     }
   }
 }
@@ -24,7 +24,7 @@
   a.button-spinner {
     &:hover,
     &:focus {
-      background: $c-bg-input-focus-dark;
+      background: var(--color-bg-input-focus);
     }
   }
 }

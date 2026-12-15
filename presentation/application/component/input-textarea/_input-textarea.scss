@@ -6,7 +6,7 @@ textarea, .textarea-auto-resize-sibling {
   padding: 4px;
   margin: 0;
   box-sizing: border-box;
-  border: 1px solid $c-border-input;
+  border: 1px solid var(--color-border-input);
   max-height: 600px;
   overflow: scroll;
   
@@ -18,6 +18,6 @@ textarea, .textarea-auto-resize-sibling {
   }
   // Default textarea override
   &.custom-system-edit {
-    border-color: $c-border-input;
+    border-color: var(--color-border-input);
   }
 }

@@ -1,11 +1,11 @@
-$c-neutral: #191813;
-$c-neutral-muted: #676662;
-$c-hit: #18520b;
-$c-hit-muted: #5b7455;
-$c-miss: #712625;
-$c-miss-muted: #7b5655;
-$c-ob: #2e2e2e;
-$c-ob-muted: #666666;
+$color-neutral: #191813;
+$color-neutral-muted: #676662;
+$color-hit: #18520b;
+$color-hit-muted: #5b7455;
+$color-miss: #712625;
+$color-miss-muted: #7b5655;
+$color-ob: #2e2e2e;
+$color-ob-muted: #666666;
 
 $die-size-sm: 20px;
 $die-size-md: 26px;
@@ -39,7 +39,7 @@ $die-size-md: 26px;
 .d6 {
   background-color: rgba(0, 0, 0, 0.12);
   border-radius: 3px;
-  color: $c-neutral;
+  color: $color-neutral;
   float: left;
   font-weight: bold;
   margin: 2px;
@@ -50,15 +50,15 @@ $die-size-md: 26px;
   font-size: $font-size-md;
 
   &.miss {
-    color: $c-miss;
+    color: $color-miss;
   }
 
   &.uncounted-hit {
-    color: $c-hit-muted;
+    color: $color-hit-muted;
   }
 
   &.hit {
-    color: $c-hit;
+    color: $color-hit;
   }
 
   &.missing {
@@ -73,13 +73,13 @@ $die-size-md: 26px;
   height: $die-size-md;
   line-height: $die-size-md;
   font-size: $font-size-md;
-  color: $c-ob;
+  color: $color-ob;
   width: auto;
   padding: 0 3px;
   margin: 2px;
   background-color: transparent;
-  // border-left: 2px solid $c-border-medium;
-  // border-right: 2px solid $c-border-medium;
+  // border-left: 2px solid var(--color-border-medium);
+  // border-right: 2px solid var(--color-border-medium);
   border-radius: 3px;
   font-weight: bold;
   text-align: center;
@@ -96,14 +96,14 @@ $die-size-md: 26px;
     height: $die-size-sm;
     font-size: $font-size-sm;
     line-height: $die-size-sm;
-    color: $c-neutral-muted;
+    color: $color-neutral-muted;
 
     &.hit {
-      color: $c-hit-muted;
+      color: $color-hit-muted;
     }
 
     &.miss {
-      color: $c-miss-muted;
+      color: $color-miss-muted;
     }
 
     &.missing {
@@ -116,6 +116,6 @@ $die-size-md: 26px;
     line-height: $die-size-sm;
     font-size: $font-size-sm;
     background-color: rgba(0, 0, 0, 0.1);
-    color: $c-ob-muted;
+    color: $color-ob-muted;
   }
 }

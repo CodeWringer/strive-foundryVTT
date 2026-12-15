@@ -32,19 +32,19 @@
 
 .theme-dark {
   .strive.input.radio-button-group {
-    border: 1px solid $c-border-dark-secondary;
-    background-color: $c-bg-input-dark;
+    border: 1px solid var(--color-border-secondary);
+    background-color: var(--color-bg-input);
 
     >.edit-mode {
       >label {
-        background-color: $c-bg-input-dark;
-        border-right: 1px solid $c-border-dark-secondary;
-        color: $c-text-dark-disabled;
+        background-color: var(--color-bg-input);
+        border-right: 1px solid var(--color-border-secondary);
+        color: var(--color-text-disabled);
   
         &.active {
-          background-color: $c-bg-input-focus-dark;
-          text-shadow: 0 0 10px $c-text-dark-highlight;
-          color: $c-text-dark;
+          background-color: var(--color-bg-input-focus);
+          text-shadow: 0 0 10px var(--color-text-highlight);
+          color: var(--color-text);
         }
         &:last-child {
           border-right: none;
@@ -53,22 +53,22 @@
           &:hover,
           &:focus,
           &:focus-within {
-            background-color: $c-bg-input-focus-dark;
-            color: $c-text-dark-highlight;
-            text-shadow: 0 0 0.3rem $c-bg-themed;
-            filter: drop-shadow(0 0 4px $c-bg-themed);
+            background-color: var(--color-bg-input-focus);
+            color: var(--color-text-highlight);
+            text-shadow: 0 0 0.3rem var(--color-bg-themed);
+            filter: drop-shadow(0 0 4px var(--color-bg-themed));
           }
         }
       }
     }
     >.read-mode {
       >span {
-        border-right: 1px solid $c-border-dark-secondary;
+        border-right: 1px solid var(--color-border-secondary);
 
         &.active {
-          background-color: $c-bg-input-focus-dark;
-          text-shadow: 0 0 10px $c-text-dark-highlight;
-          color: $c-text-dark;
+          background-color: var(--color-bg-input-focus);
+          text-shadow: 0 0 10px var(--color-text-highlight);
+          color: var(--color-text);
         }
         &:last-child {
           border-right: none;
@@ -80,19 +80,19 @@
 
 .theme-light {
   .strive.input.radio-button-group {
-    border: 1px solid $c-border-light-secondary;
-    background-color: $c-bg-input-light;
+    border: 1px solid var(--color-border-secondary);
+    background-color: var(--color-bg-input);
 
     >.edit-mode {
       >label {
-        background-color: $c-bg-input-light;
-        border-right: 1px solid $c-border-light-secondary;
-        color: $c-text-light-disabled;
+        background-color: var(--color-bg-input);
+        border-right: 1px solid var(--color-border-secondary);
+        color: var(--color-text-disabled);
   
         &.active {
-          background-color: $c-bg-input-focus-light;
-          text-shadow: 0 0 10px $c-text-light-highlight;
-          color: $c-text-light;
+          background-color: var(--color-bg-input-focus);
+          text-shadow: 0 0 10px var(--color-text-highlight);
+          color: var(--color-text);
         }
         &:last-child {
           border-right: none;
@@ -101,22 +101,22 @@
           &:hover,
           &:focus,
           &:focus-within {
-            background-color: $c-bg-input-focus-light;
-            color: $c-text-light-highlight;
-            text-shadow: 0 0 0.3rem $c-bg-themed;
-            filter: drop-shadow(0 0 4px $c-bg-themed);
+            background-color: var(--color-bg-input-focus);
+            color: var(--color-text-highlight);
+            text-shadow: 0 0 0.3rem var(--color-bg-themed);
+            filter: drop-shadow(0 0 4px var(--color-bg-themed));
           }
         }
       }
     }
     >.read-mode {
       >span {
-        border-right: 1px solid $c-border-light-secondary;
+        border-right: 1px solid var(--color-border-secondary);
 
         &.active {
-          background-color: $c-bg-input-focus-light;
-          text-shadow: 0 0 10px $c-text-light-highlight;
-          color: $c-text-light;
+          background-color: var(--color-bg-input-focus);
+          text-shadow: 0 0 10px var(--color-text-highlight);
+          color: var(--color-text);
         }
         &:last-child {
           border-right: none;

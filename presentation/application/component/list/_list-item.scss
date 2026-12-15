@@ -7,14 +7,14 @@
 .theme-dark {
   .list-item {
     &:hover {
-      background-color: $c-bg-hover-dark;
+      background-color: var(--color-bg-hover);
     }
   }
 }
 .theme-light {
   .list-item {
     &:hover {
-      background-color: $c-bg-hover-light;
+      background-color: var(-color-bg-hover);
     }
   }
 }

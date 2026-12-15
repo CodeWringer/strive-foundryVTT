@@ -1,4 +1,4 @@
-$c-bg-tooltip: #464646;
+$color-bg-tooltip: #464646;
 $arrow-size: 8px;
 $arrow-size-corner: 12px;
 
@@ -7,7 +7,7 @@ $arrow-size-corner: 12px;
   position: absolute;
   height: $arrow-size;
   width: $arrow-size;
-  background-color: $c-bg-tooltip;
+  background-color: $color-bg-tooltip;
   border-bottom: inherit;
   border-right: inherit;
   box-shadow: inherit;
@@ -23,7 +23,7 @@ $arrow-size-corner: 12px;
   position: absolute;
   display: inline-block;
   border-radius: 0.3rem;
-  background-color: $c-bg-tooltip;
+  background-color: $color-bg-tooltip;
   color: var(--color-text-light-highlight);
   z-index: 9999;
   padding: 0.25rem;
@@ -77,7 +77,7 @@ $arrow-size-corner: 12px;
       @include tooltip-corner-template();
       top: calc(0% - ($arrow-size-corner / 2));
       left: 0%;
-      border-bottom: $arrow-size-corner solid $c-bg-tooltip;
+      border-bottom: $arrow-size-corner solid $color-bg-tooltip;
       border-right: $arrow-size-corner solid transparent;
     }
   }
@@ -87,7 +87,7 @@ $arrow-size-corner: 12px;
       @include tooltip-corner-template();
       top: calc(0% - ($arrow-size-corner / 2));
       left: calc(100% - $arrow-size-corner);
-      border-bottom: $arrow-size-corner solid $c-bg-tooltip;
+      border-bottom: $arrow-size-corner solid $color-bg-tooltip;
       border-left: $arrow-size-corner solid transparent;
     }
   }
@@ -97,7 +97,7 @@ $arrow-size-corner: 12px;
       @include tooltip-corner-template();
       top: calc(100% - ($arrow-size-corner / 2));
       left: 0%;
-      border-top: $arrow-size-corner solid $c-bg-tooltip;
+      border-top: $arrow-size-corner solid $color-bg-tooltip;
       border-right: $arrow-size-corner solid transparent;
     }
   }
@@ -107,7 +107,7 @@ $arrow-size-corner: 12px;
       @include tooltip-corner-template();
       top: calc(100% - ($arrow-size-corner / 2));
       left: calc(100% - $arrow-size-corner);
-      border-top: $arrow-size-corner solid $c-bg-tooltip;
+      border-top: $arrow-size-corner solid $color-bg-tooltip;
       border-left: $arrow-size-corner solid transparent;
     }
   }

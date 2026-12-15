@@ -1,7 +1,7 @@
-$c-bg-overlay-dark: #595661b6;
-$c-bg-overlay-highlight-dark: #595661ce;
-$c-bg-overlay-light: #a79e84b0;
-$c-bg-overlay-highlight-light: #a79e84c5;
+$color-bg-overlay-dark: #595661b6;
+$color-bg-overlay-highlight-dark: #595661ce;
+$color-bg-overlay-light: #a79e84b0;
+$color-bg-overlay-highlight-light: #a79e84c5;
 
 .drag-accept {
   position: absolute;
@@ -11,21 +11,21 @@ $c-bg-overlay-highlight-light: #a79e84c5;
 }
 
 .theme-dark .drag-accept {
-  border-color: $c-border-dark-secondary;
-  background-color: $c-bg-overlay-dark;
+  border-color: var(--color-border-secondary);
+  background-color: $color-bg-overlay-dark;
   
   &:hover {
-    border-color: $c-border-dark;
-    background-color: $c-bg-overlay-highlight-dark;
+    border-color: var(--color-border);
+    background-color: $color-bg-overlay-highlight-dark;
   }
 }
 
 .theme-light .drag-accept {
-  border-color: $c-border-light-secondary;
-  background-color: $c-bg-overlay-light;
+  border-color: var(--color-border-secondary);
+  background-color: $color-bg-overlay-light;
   
   &:hover {
-    border-color: $c-border-light;
-    background-color: $c-bg-overlay-highlight-light;
+    border-color: var(--color-border);
+    background-color: $color-bg-overlay-highlight-light;
   }
 }

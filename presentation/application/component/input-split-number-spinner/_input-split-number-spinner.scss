@@ -27,7 +27,7 @@
         &:hover,
         &:focus,
         &:focus-within {
-          background-color: $c-bg-input-focus-dark;
+          background-color: var(--color-bg-input-focus);
           border-bottom: unset;
         }
       }

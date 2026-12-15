@@ -11,8 +11,8 @@
 .theme-dark {
   .dropdown.attribute {
     .read-mode {
-      background-color: $c-border-dark;
-      color: $c-text-light;
+      background-color: var(--color-border);
+      color: var(--color-text);
     }
   }
 }
@@ -20,8 +20,8 @@
 .theme-light {
   .dropdown.attribute {
     .read-mode {
-      background-color: $c-border-light;
-      color: $c-text-dark;
+      background-color: var(--color-border);
+      color: var(--color-text);
     }
   }
 }
