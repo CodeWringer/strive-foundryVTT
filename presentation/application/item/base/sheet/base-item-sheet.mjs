@@ -47,7 +47,7 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
       sendToChat: {
         buttons: [0],
         handler: (event, element) => {
-          const id = $(element).parent().parent().attr("id")
+          const id = $(element).parent().parent().attr("id");
           const viewModel = game.strive.viewModels.get(id);
           viewModel.sendToChat();
         },
@@ -55,7 +55,7 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
       enterEditMode: {
         buttons: [0],
         handler: (event, element) => {
-          const id = $(element).parent().parent().attr("id")
+          const id = $(element).parent().parent().attr("id");
           const viewModel = game.strive.viewModels.get(id);
           viewModel.enterEditMode();
         },
@@ -63,7 +63,7 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
       saveEdits: {
         buttons: [0],
         handler: (event, element) => {
-          const id = $(element).parent().parent().attr("id")
+          const id = $(element).parent().parent().attr("id");
           const viewModel = game.strive.viewModels.get(id);
           viewModel.saveEdits();
         },

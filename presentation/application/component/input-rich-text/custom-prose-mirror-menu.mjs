@@ -26,7 +26,7 @@ export default class CustomProseMirrorMenu extends FoundryWrapper.ProseMirrorMen
 
     const richTextElement = $(view.dom).closest(".strive.rich-text");
     const id = richTextElement.attr("id");
-    const viewModel = _findViewModel(id, game.strive.viewModels.getAll());
+    const viewModel = _findViewModel(id, game.strive.viewModels.values());
     if (ValidationUtil.isDefined(viewModel) && ValidationUtil.isDefined(viewModel.flushValue)) {
       viewModel.flushValue();
     }

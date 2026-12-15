@@ -18,6 +18,39 @@ import ViewModel from "./view-model.mjs";
  */
 export default class BaseSheetViewModel extends DocumentViewModel {
   /**
+   * Returns `true`, if the sheet represented by this `ViewModel` is currently focused. 
+   * @type {Boolean}
+   */
+ get isFocusedWindow() { return (game.strive.viewStates.get("focusedWindow") === this.id) ?? false; }
+  /**
+   * Sets whether the sheet represented by this `ViewModel` is currently focused. 
+   * 
+   * Only one can be focused, globally. 
+   * @param {Boolean} value
+   */
+  set isFocusedWindow(value) {
+    if (value) {
+      game.strive.viewStates.set("focusedWindow", this.id);
+      if (ValidationUtil.isDefined(this.element)) {
+        this.element.addClass("focus");
+      }
+    } else if (this.isFocusedWindow) {
+      game.strive.viewStates.set("focusedWindow", null);
+      if (ValidationUtil.isDefined(this.element)) {
+        this.element.removeClass("focus");
+      }
+    }
+
+    for (const [key, viewModel] of game.strive.viewModels) {
+      if (key !== this.id) {
+        if (ValidationUtil.isDefined(viewModel.element)) {
+          viewModel.element.removeClass("focus");
+        }
+      }
+    }
+  }
+
+  /**
    * @param {Object} args The arguments object. 
    * @param {String | undefined} args.id Unique ID of this view model instance. 
    * 
@@ -51,7 +84,7 @@ export default class BaseSheetViewModel extends DocumentViewModel {
     // Prepare scroll value. 
     this.saveScrollPosition();
 
-    game.strive.viewModels.add(this);
+    game.strive.viewModels.set(this.id, this);
   }
 
   /** @override */
@@ -80,9 +113,17 @@ export default class BaseSheetViewModel extends DocumentViewModel {
     this.sheet.scrollValue = this._scrollValue;
   }
 
+  /** @override @inheritdoc */
+  async activateListeners(html) {
+    await super.activateListeners(html);
+
+    this.restoreScrollPosition();
+    this.isFocusedWindow = true;
+  }
+
   /** @override */
   dispose() {
-    game.strive.viewModels.remove(this.id);
+    game.strive.viewModels.delete(this.id);
     super.dispose();
   }
 }

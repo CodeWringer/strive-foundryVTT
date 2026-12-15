@@ -91,10 +91,11 @@ Hooks.once('init', function () {
      * Any newly instantiated view models will be added to this list. Then, during their activateListeners-call, 
      * they'll pull (remove) themselves from this list and add themselves to their corresponding owner. 
      * An owner could be an {ActorSheet} or {ItemSheet}. 
-     * @type {ViewModelCollection}
+     * @type {Map<String, ViewModel>}
      * @readonly
      */
-    viewModels: new presentation.application.viewModel.ViewModelCollection(),
+    viewModels: new Map(),
+    
     /**
      * The global view states map. 
      * 
