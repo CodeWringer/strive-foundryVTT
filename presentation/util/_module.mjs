@@ -2,7 +2,8 @@ import { ChatUtil } from "./chat-utility.mjs";
 import { ChoicesUtil } from "./choices-utility.mjs";
 import ClipboardHandler from "./clipboard-handler.mjs";
 import HandlebarsWrapper from "./handlebars-wrapper.mjs";
-import { KEY_CODES, MODIFIER_KEY_CODES } from "./keyboard/key-codes.mjs";
+import HotKey from "./hot-key.mjs";
+import { KEY_CODES, KeyCode, MODIFIER_KEY_CODES, ModifierKeyCode } from "./keyboard/key-codes.mjs";
 import { KEYBOARD } from "./keyboard/keyboard.mjs";
 import { SheetUtil } from "./sheet-utility.mjs";
 
@@ -11,6 +12,8 @@ import { SheetUtil } from "./sheet-utility.mjs";
  */
 export const util = {
   keyboard: {
+    KeyCode: KeyCode,
+    ModifierKeyCode: ModifierKeyCode,
     KEY_CODES: KEY_CODES,
     MODIFIER_KEY_CODES: MODIFIER_KEY_CODES,
     KEYBOARD: KEYBOARD,
@@ -20,6 +23,7 @@ export const util = {
   sheet: SheetUtil,
   chat: ChatUtil,
   choices: ChoicesUtil,
+  HotKey: HotKey,
   /**
    * Initialization to be called during the system's "ready" hook. 
    */

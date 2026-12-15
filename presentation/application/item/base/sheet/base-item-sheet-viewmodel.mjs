@@ -4,8 +4,8 @@ import { SlideDisplaceAnim } from "../../../../animation/slide-displace-anim.mjs
 import { SlideFromBottomAnim } from "../../../../animation/slide-from-bottom-anim.mjs";
 import { SlideFromTopAnim } from "../../../../animation/slide-from-top-anim.mjs";
 import { ChatUtil } from "../../../../util/chat-utility.mjs";
+import HotKey from "../../../../util/hot-key.mjs";
 import { KEY_CODES, MODIFIER_KEY_CODES } from "../../../../util/keyboard/key-codes.mjs";
-import { KEYBOARD } from "../../../../util/keyboard/keyboard.mjs";
 import Tooltip from "../../../component/tooltip/tooltip.mjs";
 import VisibilityChoiceDialog from "../../../dialog/visibility-choice-dialog/visibility-choice-dialog.mjs";
 import { TEMPLATES } from "../../../templates.mjs";
@@ -69,6 +69,32 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
    * @protected
    */
   get contentViewModel() { return this._contentViewModel ?? this; }
+
+  /** @override */
+  get hotKeys() {
+    return [
+      new HotKey({
+        selector: `> header > button[data-action=enterEditMode]`,
+        keyCodes: [KEY_CODES.e],
+        modifier: MODIFIER_KEY_CODES.ctrl,
+        handler: () => {
+          if (this.isFocusedWindow) {
+            this.enterEditMode();
+          }
+        },
+      }),
+      new HotKey({
+        selector: `> header > button[data-action=saveEdits]`,
+        keyCodes: [KEY_CODES.s],
+        modifier: MODIFIER_KEY_CODES.ctrl,
+        handler: () => {
+          if (this.isFocusedWindow) {
+            this.saveEdits();
+          }
+        },
+      }),
+    ];
+  }
 
   /**
    * @param {Object} args The arguments object. 
@@ -192,8 +218,6 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
   dispose() {
     super.dispose();
     this.document.discardUpdates();
-    KEYBOARD.offKeyDown(this._editHotKeyListenerId);
-    KEYBOARD.offKeyDown(this._saveHotKeyListenerId);
 
     // An extremely aggressive band-aid solution. But, this ensures lingering tool tip elements 
     // with (at least partially) dynamic IDs are always cleared properly. 
@@ -244,26 +268,6 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
       } else {
         this._exitModeButton.addClass("hidden");
       }
-
-      // Ensure hot-keys. 
-      this._editHotKeyListenerId = KEYBOARD.onKeyDown({
-        keyCodes: [KEY_CODES.E],
-        modifier: MODIFIER_KEY_CODES.CTRL,
-        handler: () => {
-          if (this.isFocusedWindow) {
-            this.enterEditMode();
-          }
-        },
-      });
-      this._saveHotKeyListenerId = KEYBOARD.onKeyDown({
-        keyCodes: [KEY_CODES.S],
-        modifier: MODIFIER_KEY_CODES.CTRL,
-        handler: () => {
-          if (this.isFocusedWindow) {
-            this.saveEdits();
-          }
-        },
-      });
     } else {
       this._enterModeButton.addClass("hidden");
       this._exitModeButton.addClass("hidden");

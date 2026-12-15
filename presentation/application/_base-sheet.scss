@@ -1,21 +1,8 @@
-.theme-dark {
-  form.strive.focus {
-    box-shadow: 0 0 10px $c-border-highlight-primary-dark;
-    
-    >header,
-    .window-header {
-      background-color: $c-bg-hover-dark;
-    }
-  }
-}
-
-.theme-light {
-  form.strive.focus {
-    box-shadow: 0 0 10px $c-border-highlight-primary-light;
-
-    >header,
-    .window-header {
-      background-color: $c-bg-hover-light;
-    }
+form.strive.focus {
+  box-shadow: 0 0 10px $c-border-highlight-primary-dark;
+  
+  >header,
+  .window-header {
+    background-color: $c-bg-hover-dark;
   }
 }

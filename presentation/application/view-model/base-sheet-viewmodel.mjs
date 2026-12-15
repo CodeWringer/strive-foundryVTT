@@ -1,4 +1,7 @@
+import { StringUtil } from "../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
+import HotKey from "../../util/hot-key.mjs";
+import { KEYBOARD } from "../../util/keyboard/keyboard.mjs";
 import DocumentViewModel from "./document-viewmodel.mjs";
 import ViewModel from "./view-model.mjs";
 
@@ -11,6 +14,9 @@ import ViewModel from "./view-model.mjs";
  * * `static get TEMPLATE`
  * * `get clazz`
  * 
+ * Inheritors _may_ override:
+ * * `get hotKeys`
+ * 
  * @property {Document} document The underlying data document instance. 
  * This represents a concrete Actor or Item document instance. 
  * @property {Number} _scrollValue Cached scroll value of the sheet. 
@@ -21,7 +27,7 @@ export default class BaseSheetViewModel extends DocumentViewModel {
    * Returns `true`, if the sheet represented by this `ViewModel` is currently focused. 
    * @type {Boolean}
    */
- get isFocusedWindow() { return (game.strive.viewStates.get("focusedWindow") === this.id) ?? false; }
+  get isFocusedWindow() { return (game.strive.viewStates.get("focusedWindow") === this.id) ?? false; }
   /**
    * Sets whether the sheet represented by this `ViewModel` is currently focused. 
    * 
@@ -49,6 +55,18 @@ export default class BaseSheetViewModel extends DocumentViewModel {
       }
     }
   }
+
+  /**
+   * @type {Array<HotKey>}
+   * @readonly
+   * @virtual
+   */
+  get hotKeys() { return []; }
+  /**
+   * @type {Array<String>}
+   * @private
+   */
+  #hotKeyListenerIds = [];
 
   /**
    * @param {Object} args The arguments object. 
@@ -119,11 +137,60 @@ export default class BaseSheetViewModel extends DocumentViewModel {
 
     this.restoreScrollPosition();
     this.isFocusedWindow = true;
+    this.#setupHotKeys();
   }
 
   /** @override */
   dispose() {
     game.strive.viewModels.delete(this.id);
+
+    for (const hotKeyListenerId of this.#hotKeyListenerIds) {
+      KEYBOARD.offKeyDown(hotKeyListenerId);
+    }
+
     super.dispose();
+  }
+
+  /**
+   * @private
+   */
+  #setupHotKeys() {
+    for (const hotKey of this.hotKeys) {
+      // Setup keyboard listener.
+      const listenerId = KEYBOARD.onKeyDown({
+        keyCodes: hotKey.keyCodes.map(it => it.value),
+        modifier: (hotKey.modifier ?? {}).value,
+        handler: hotKey.handler,
+      });
+      this.#hotKeyListenerIds.push(listenerId);
+
+      // Ensure hot keys are displayed. 
+      const elm = this.element.find(hotKey.selector);
+      const ariaLabel = elm.attr("aria-label");
+      const id = elm.attr("id");
+      
+      let hotKeyStr = "";
+      for (const keyCode of hotKey.keyCodes) {
+        if (ValidationUtil.isNotBlankOrUndefined(hotKeyStr)) {
+          hotKeyStr = `${hotKeyStr}, `;
+        }
+        if (ValidationUtil.isDefined(hotKey.modifier)) {
+          hotKeyStr = `${hotKeyStr}<span class='hotkey'>${StringUtil.getLoca(hotKey.modifier.localizableName)}</span> + <span class='hotkey'>${StringUtil.getLoca(keyCode.localizableName)}</span>`;
+        }
+      }
+
+      if (ValidationUtil.isDefined(ariaLabel)) {
+        elm.attr("aria-label", `${ariaLabel} ${hotKeyStr}`)
+      }
+      if (ValidationUtil.isDefined(id)) {
+        for (const viewModel of game.strive.viewModels.values()) {
+          const _viewModel = viewModel.find(id);
+          if (ValidationUtil.isDefined(_viewModel)) {
+            _viewModel.toolTipContent = `${_viewModel.toolTipContent}<br>${hotKeyStr}`
+            break;
+          }
+        }
+      }
+    }
   }
 }

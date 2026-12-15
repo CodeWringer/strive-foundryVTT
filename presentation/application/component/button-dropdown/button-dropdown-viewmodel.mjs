@@ -183,7 +183,7 @@ export default class ButtonDropDownViewModel extends ViewModel {
     });
 
     this._globalOnKeyDownAlt = KEYBOARD.onKeyDown({
-      modifier: MODIFIER_KEY_CODES.ALT,
+      modifier: MODIFIER_KEY_CODES.alt.value,
       handler: () => {
         if (!this.#isMenuOpen) return;
         
@@ -195,7 +195,7 @@ export default class ButtonDropDownViewModel extends ViewModel {
       },
     });
     this._globalOnKeyDownCtrl = KEYBOARD.onKeyDown({
-      modifier: MODIFIER_KEY_CODES.CTRL,
+      modifier: MODIFIER_KEY_CODES.ctrl.value,
       handler: () => {
         if (!this.#isMenuOpen) return;
 
@@ -207,7 +207,7 @@ export default class ButtonDropDownViewModel extends ViewModel {
       },
     });
     this._globalOnKeyUpAlt = KEYBOARD.onKeyUp({
-      modifier: MODIFIER_KEY_CODES.ALT,
+      modifier: MODIFIER_KEY_CODES.alt.value,
       handler: () => {
         if (!this.#isMenuOpen) return;
 
@@ -219,7 +219,7 @@ export default class ButtonDropDownViewModel extends ViewModel {
       },
     });
     this._globalOnKeyUpCtrl = KEYBOARD.onKeyUp({
-      modifier: MODIFIER_KEY_CODES.CTRL,
+      modifier: MODIFIER_KEY_CODES.ctrl.value,
       handler: () => {
         if (!this.#isMenuOpen) return;
 
