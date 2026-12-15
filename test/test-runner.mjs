@@ -54,7 +54,7 @@ export default class TestRunner {
   #sortTests() {
     const sorted = this.#testDefinitions.concat([]);
 
-    // TODO #788
+    // TODO #860
 
     return sorted;
   }
