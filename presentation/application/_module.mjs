@@ -7,7 +7,6 @@ import LanguageItemSheet from "./item/language/language-item-sheet.mjs";
 import { TEMPLATES } from "./templates.mjs";
 import BaseSheetViewModel from "./view-model/base-sheet-viewmodel.mjs";
 import InputViewModel from "./view-model/input-view-model.mjs";
-import ViewModelCollection from "./view-model/view-model-collection.mjs";
 import ViewModel, { ViewModelToolTipDefinition } from "./view-model/view-model.mjs";
 import DocumentViewModel from "./view-model/document-viewmodel.mjs";
 import { dialog } from "./dialog/_module.mjs";
@@ -85,7 +84,6 @@ export const application = {
     ViewState: ViewState,
     DocumentViewModel: DocumentViewModel,
     ViewModelToolTipDefinition: ViewModelToolTipDefinition,
-    ViewModelCollection: ViewModelCollection,
     ValueViewModel: ValueViewModel,
     InputViewModel: InputViewModel,
     general: {

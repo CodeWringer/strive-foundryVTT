@@ -250,20 +250,28 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
         keyCodes: [KEY_CODES.E],
         modifier: MODIFIER_KEY_CODES.CTRL,
         handler: () => {
-          this.enterEditMode();
+          if (this.isFocusedWindow) {
+            this.enterEditMode();
+          }
         },
       });
       this._saveHotKeyListenerId = KEYBOARD.onKeyDown({
         keyCodes: [KEY_CODES.S],
         modifier: MODIFIER_KEY_CODES.CTRL,
         handler: () => {
-          this.saveEdits();
+          if (this.isFocusedWindow) {
+            this.saveEdits();
+          }
         },
       });
     } else {
       this._enterModeButton.addClass("hidden");
       this._exitModeButton.addClass("hidden");
     }
+
+    this.element.click(() => {
+      this.isFocusedWindow = true;
+    });
   }
 
   /**

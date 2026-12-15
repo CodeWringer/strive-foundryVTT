@@ -203,7 +203,7 @@ export const ChatUtil = {
       }
 
       // Remove the view model from the global collection. 
-      game.strive.viewModels.remove(vmId);
+      game.strive.viewModels.delete(vmId);
     }
   },
 }

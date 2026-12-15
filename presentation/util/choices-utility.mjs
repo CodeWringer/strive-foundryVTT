@@ -15,7 +15,7 @@ export const ChoicesUtil = {
   * @returns {Array<ChoiceOption>}
   */
   getAsChoices: (constantsObject, iconCssClass) => {
-    return ConstantsUtil._getAsArray(constantsObject, undefined, (entry) => {
+    return ConstantsUtil.getAsArray(constantsObject).map(entry => {
       const localizedName = ValidationUtil.isDefined(entry.localizableName) 
         ? StringUtil.getLoca(entry.localizableName) 
         : undefined;
