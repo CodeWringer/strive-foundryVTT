@@ -85,10 +85,10 @@ export default class InjuryHeaderViewModel extends BaseItemHeaderViewModel {
       value: currentStateOption,
       onChange: (newValue) => {
         this.document.state = INJURY_STATES[newValue.value];
-        this.vmState.setToolTipContent(StringUtil.format(
+        this.vmState.toolTipContent = StringUtil.format(
           StringUtil.getLoca("system.item.injury.state.stateWithCurrent"),
           newValue.localizedValue,
-        ));
+        );
       },
     });
   }

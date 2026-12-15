@@ -81,6 +81,13 @@
   cursor: pointer;
 }
 
+.hotkey {
+  border-radius: $border-radius-md;
+  border: 1px solid $c-border-dark-secondary;
+  padding-left: $padding-sm;
+  padding-right: $padding-sm;
+}
+
 .theme-dark {
 
   .v-divider,

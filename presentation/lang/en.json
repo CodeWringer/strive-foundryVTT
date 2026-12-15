@@ -167,9 +167,9 @@
       "edit": "Edit",
       "editing": "Editing",
       "editingSheet": "%s (Editing)",
-      "enterEditMode": "Enter Edit Mode (CTRL + E)",
+      "enterEditMode": "Enter Edit Mode",
       "metadata": "Edit Metadata",
-      "saveEdits": "Save Changes & Exit Edit Mode (CTRL + S)"
+      "saveEdits": "Save Changes & Exit Edit Mode"
     },
     "expansion": {
       "collapseOf": "Collapse %{s}",
@@ -353,6 +353,15 @@
       "trait": {
         "trait": "Trait"
       }
+    },
+    "keyCode": {
+      "alt": "Alt",
+      "ctrl": "Ctrl",
+      "e": "E",
+      "enter": "Enter",
+      "escape": "Escape",
+      "s": "S",
+      "space": "Space"
     },
     "messageVisibility": {
       "gm": "Game-Master",

@@ -148,8 +148,8 @@ export const KEYBOARD = {
     const keyCode = event.which;
     for (const [key, value] of KEYBOARD._keyDownListeners) {
       if (ValidationUtil.isDefined(value.modifier)) {
-        if (value.modifier === MODIFIER_KEY_CODES.ALT && !event.altKey) continue;
-        if (value.modifier === MODIFIER_KEY_CODES.CTRL && !event.ctrlKey) continue;
+        if (value.modifier === MODIFIER_KEY_CODES.alt.value && !event.altKey) continue;
+        if (value.modifier === MODIFIER_KEY_CODES.ctrl.value && !event.ctrlKey) continue;
       }
       if (ValidationUtil.isDefined(value.keyCodes)) {
         if (!ArrayUtil.arrayContains(value.keyCodes, keyCode)) continue;
@@ -169,8 +169,8 @@ export const KEYBOARD = {
   _handleGlobalKeyUp: function(event) {
     for (const [key, value] of KEYBOARD._keyUpListeners) {
       if (ValidationUtil.isDefined(value.modifier) && ValidationUtil.isDefined(this._lastEvent)) {
-        if (value.modifier === MODIFIER_KEY_CODES.ALT && !this._lastEvent.altKey) continue;
-        if (value.modifier === MODIFIER_KEY_CODES.CTRL && !this._lastEvent.ctrlKey) continue;
+        if (value.modifier === MODIFIER_KEY_CODES.alt.value && !this._lastEvent.altKey) continue;
+        if (value.modifier === MODIFIER_KEY_CODES.ctrl.value && !this._lastEvent.ctrlKey) continue;
       }
       if (ValidationUtil.isDefined(value.keyCodes) && ValidationUtil.isDefined(this._lastEvent)) {
         const keyCode = this._lastEvent.which;

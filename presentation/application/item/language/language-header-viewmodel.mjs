@@ -74,10 +74,10 @@ export default class LanguageHeaderViewModel extends BaseItemHeaderViewModel {
       showValue: false,
       onChange: (newValue) => {
         this.document.readAndWrite = newValue.value === "able";
-        this.vmReadAndWrite.setToolTipContent(StringUtil.format(
+        this.vmReadAndWrite.toolTipContent = StringUtil.format(
           StringUtil.getLoca("system.item.language.readAndWrite.readAndWriteWithCurrent"),
           newValue.localizedValue,
-        ));
+        );
       },
     });
   }

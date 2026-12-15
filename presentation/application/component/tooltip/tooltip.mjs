@@ -1,7 +1,7 @@
 import { common } from "../../../../common/_module.mjs";
 import { StringUtil } from "../../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../../common/util/validation-utility.mjs";
-import { MODIFIER_KEY_CODES } from "../../../util/keyboard/key-codes.mjs";
+import { MODIFIER_KEY_CODES, ModifierKeyCode } from "../../../util/keyboard/key-codes.mjs";
 import { KEYBOARD } from "../../../util/keyboard/keyboard.mjs";
 import { Rect } from "../../../model/rect.mjs";
 import { SheetUtil } from "../../../util/sheet-utility.mjs";
@@ -107,9 +107,9 @@ export default class Tooltip {
    * This can be any valid HTML content, or just a simple text. 
    * @param {String | undefined} args.additionalContent Additional content to display in the tooltip, 
    * while the `modifier` key is held down.
-   * @param {String | undefined} args.modifierKey The `additionalContent` is only displayed while 
+   * @param {ModifierKeyCode | undefined} args.modifierKey The `additionalContent` is only displayed while 
    * this modifier key is held down. 
-   * * default `MODIFIER_KEY_CODES.ALT`
+   * * default `MODIFIER_KEY_CODES.alt`
    * @param {String | undefined} args.maxWidth Sets the maximum width the tooltip can assume. 
    * This must be a numeric value with css unit. E. g. `"50rem"`. 
    * * default `"50rem"`
@@ -130,7 +130,7 @@ export default class Tooltip {
     this.anchorElement = args.anchorElement;
     this.#content = args.content;
     this.additionalContent = args.additionalContent;
-    this.modifierKey = args.modifierKey ?? MODIFIER_KEY_CODES.ALT,
+    this.modifierKey = args.modifierKey ?? MODIFIER_KEY_CODES.alt,
     this.maxWidth = args.maxWidth ?? "50rem";
     this.showOnHover = args.showOnHover ?? true;
     this.style = args.style ?? "";
@@ -163,7 +163,7 @@ export default class Tooltip {
 
     if (ValidationUtil.isDefined(this.additionalContent)) {
       this._keyboardOnDownEventId = KEYBOARD.onKeyDown({
-        modifier: this.modifierKey,
+        modifier: this.modifierKey.value,
         handler: () => {
           this._modifierIsDown = true;
           if (ValidationUtil.isDefined(this._element)) {
@@ -173,7 +173,7 @@ export default class Tooltip {
         },
       });
       this._keyboardOnUpEventId = KEYBOARD.onKeyUp({
-        modifier: this.modifierKey,
+        modifier: this.modifierKey.value,
         handler: () => {
           this._modifierIsDown = false;
           if (ValidationUtil.isDefined(this._element)) {

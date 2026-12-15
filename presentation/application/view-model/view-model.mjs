@@ -226,14 +226,14 @@ export default class ViewModel {
 
     this.#evaluateVisibilityRules();
   }
-  
+
   /**
    * If true, the current user is a GM. 
    * @type {Boolean}
    * @readonly
    */
   get isGM() { return game.user.isGM; }
-  
+
   /**
    * @type {ViewModelToolTipDefinition | undefined}
    * @private
@@ -347,6 +347,33 @@ export default class ViewModel {
   get viewState() { return this.#viewState; }
 
   /**
+   * Returns the current tool tip content, if it is defined. 
+   * @type {String}
+   */
+  get toolTipContent() {
+    if (ValidationUtil.isDefined(this.#toolTipDefinition)) {
+      return this.#toolTipDefinition.localized;
+    }
+  }
+  /**
+   * Sets the given `newContent` as the tool tip's content, if it is defined. 
+   * @param {String} newContent New HTML content to display in the tool tip, if it is defined. 
+   */
+  set toolTipContent(newContent) {
+    if (ValidationUtil.isDefined(this.#toolTipDefinition)) {
+      this.#toolTipDefinition.localized = newContent;
+    }
+
+    if (ValidationUtil.isDefined(this._toolTip)) {
+      this._toolTip.content = newContent;
+      if (this._toolTip.visible) {
+        this._toolTip.hide();
+        this._toolTip.show();
+      }
+    }
+  }
+
+  /**
    * @param {Object} args The arguments object. 
    * @param {String | undefined} args.id Unique ID of this view model instance. 
    * 
@@ -366,7 +393,7 @@ export default class ViewModel {
    */
   constructor(args = {}) {
     this.#id = UuidUtil.sanitizeId(args.id ?? UuidUtil.createUuid());
-    
+
     this.parent = args.parent;
     this.#visible = args.visible ?? true;
     this.#toolTipDefinition = args.toolTip;
@@ -496,23 +523,8 @@ export default class ViewModel {
         }
       }
     }
-    
-    this.children = undefined;
-  }
 
-  /**
-   * Sets the given `newContent` as the tool tip's content, if it is defined. 
-   * @param {String} newContent New HTML content to display in the tool tip, if it is defined. 
-   */
-  setToolTipContent(newContent) {
-    if (ValidationUtil.isDefined(this._toolTip)) {
-      this.#toolTipDefinition.localized = newContent;
-      this._toolTip.content = newContent;
-      if (this._toolTip.visible) {
-        this._toolTip.hide();
-        this._toolTip.show();
-      }
-    }
+    this.children = undefined;
   }
 
   /**
