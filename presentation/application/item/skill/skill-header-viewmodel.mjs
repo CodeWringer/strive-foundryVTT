@@ -169,18 +169,7 @@ export default class SkillHeaderViewModel extends BaseItemHeaderViewModel {
    * @private
    */
   #getAttributeChoices() {
-    const r = [];
-    for (const key in ATTRIBUTES) {
-      if (!Object.hasOwn(ATTRIBUTES, key)) continue;
-      if (ArrayUtil.arrayContains(ChoicesUtil._defaultExcludes, key)) continue;
-
-      const attribute = ATTRIBUTES[key];
-      r.push(new ChoiceOption({
-        value: attribute.name,
-        localizedValue: StringUtil.getLoca(attribute.localizableAbbreviation),
-      }));
-    }
-    return r;
+    return ChoicesUtil.getAsChoices(ATTRIBUTES);
   }
 
   /**

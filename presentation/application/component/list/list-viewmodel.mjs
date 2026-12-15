@@ -307,10 +307,11 @@ export default class ListViewModel extends ViewModel {
   async activateListeners(html) {
     await super.activateListeners(html);
     await this.#render();
-
+    
     if (this.contextMenuOptions.length === 0) {
       this.element.find(".context-menu").addClass("hidden");
     }
+    this._isFirstRender = false;
   }
 
   /**
@@ -520,7 +521,6 @@ export default class ListViewModel extends ViewModel {
         }).enter();
       }
     };
-    this._isFirstRender = false;
     this.viewState.write();
   }
 

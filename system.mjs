@@ -3,6 +3,7 @@ import { common } from "./common/_module.mjs";
 import { business } from "./business/_module.mjs";
 import { WorldSystemVersion } from "./business/migration/world-system-version.mjs";
 import { presentation } from "./presentation/_module.mjs";
+import { test } from "./test/_module.mjs";
 // Utility
 import VersionCode from "./business/migration/version-code.mjs";
 // Migration
@@ -17,6 +18,9 @@ import { StringUtil } from "./common/util/string-utility.mjs";
 import UiDebugDialog from "./presentation/application/dialog/ui-debug-dialog/ui-debug-dialog.mjs";
 import DicePoolDesignerDialog from "./presentation/application/dialog/dice-pool-designer-dialog/dice-pool-designer-dialog.mjs";
 import DamageDesignerDialog from "./presentation/application/dialog/damage-designer-dialog/damage-designer-dialog.mjs";
+// Test
+import TestRunner from "./test/test-runner.mjs";
+import { TEST_RESULTS } from "./test/test-results.mjs";
 
 /* -------------------------------------------- */
 /*  Initialization                              */
@@ -30,6 +34,7 @@ Hooks.once('init', function () {
     common: common,
     business: business,
     presentation: presentation,
+    test: test,
 
     /**
      * Used to log system specific notifications. 
@@ -183,6 +188,61 @@ Hooks.once("ready", function () {
       if (game.user.isGM === true) {
         new MigratorDialog().renderAndAwait(true);
       }
+    };
+    
+    game.strive.runTests = async function () {
+      const testRunner = new TestRunner({
+        tests: test.TESTS,
+      });
+
+      await testRunner.run();
+
+      let total = 0;
+      let succeeded = 0;
+      let skipped = 0;
+      let failed = 0;
+
+      const recursivelyReportSubScopeResults = (scope, depth = 0) => {
+        let depthIndents = "";
+        for (let i = 0; i < depth; i++) {
+          depthIndents = `${depthIndents}  `;
+        }
+
+        const isLeaf = scope.subscopes.length === 0;
+        if (isLeaf) {
+          total++;
+        }
+
+        if (scope.result.state === TEST_RESULTS.FAILED) {
+          game.strive.logger.error(`${depthIndents}❌ ${scope.result.description}`);
+          game.strive.logger.error(scope.result.error);
+          if (isLeaf) {
+            failed++;
+          }
+        } else if (scope.result.state === TEST_RESULTS.PARTIALLY_SUCCEEDED) {
+          game.strive.logger.warning(`${depthIndents}⚠️ ${scope.result.description}`);
+        } else if (scope.result.state === TEST_RESULTS.SKIPPED) {
+          game.strive.logger.warning(`${depthIndents}❔ ${scope.result.description}`);
+          if (isLeaf) {
+            skipped++;
+          }
+        } else {
+          game.strive.logger.debug(`${depthIndents}✅ ${scope.result.description}`);
+          if (isLeaf) {
+            succeeded++;
+          }
+        }
+
+        for (const subscope of scope.subscopes) {
+          recursivelyReportSubScopeResults(subscope, depth + 1);
+        }
+      };
+
+      for (const test of testRunner.tests) {
+        recursivelyReportSubScopeResults(test.rootScope);
+      }
+
+      game.strive.logger.debug(`total tests ran: ${total}, succeeded ✅: ${succeeded}, skipped ❔: ${skipped}, failed ❌: ${failed}`);
     };
 
     game.strive.showUiDebugDialog = () => {

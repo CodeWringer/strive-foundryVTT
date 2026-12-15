@@ -5,6 +5,7 @@ The code base is separated into these sub-namespaces:
 * `business`: Handles all the server-side interaction with FoundryVTT. This is where FoundryVTT's data-model classes reside, alongside STRIVE's own document model. 
 * `common`: Contains all shared classes and utilities that find use in the other modules, and which cannot be cleanly integrated into them. In a way, it 'sits in-between the chairs' and mostly contains globally useful singletons. 
 * `presentation`: Contains all presentational logic, i.e. all templates, STRIVE's `ViewModel` system, and interactions with Handlebars, Pixi and FoundryVTT in terms of visuals and audio. 
+* `test`: Contains all logic for automated tests. STRIVE has its own test runner code to facilitate it running inside of a FoundryVTT instance, with access to all run-time globals, which enables it performing ui tests. 
 
 Within each of these namespaces, further initialization logic may be contained, such as to register Handlebars partials or to generate dynamic properties of constants and similar such functionality. 
 

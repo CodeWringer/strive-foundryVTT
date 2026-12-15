@@ -47,7 +47,7 @@ export const UuidUtil = {
    * @returns {String}
    */
   sanitizeId(id) {
-    const rgxUnacceptedChars = new RegExp("[^a-zA-z0-9-]", "g");
+    const rgxUnacceptedChars = new RegExp("[^a-zA-z0-9-]|_", "g");
     try {
       const matches = id.match(rgxUnacceptedChars);
       let sanitized = id;

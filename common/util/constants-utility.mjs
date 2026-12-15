@@ -9,7 +9,7 @@ export const ConstantsUtil = {
    * @type {Array<String>}
    * @constant
    */
-  excludes: ["asChoices", "_asChoices", "asArray", "_asArray"],
+  excludes: ["asArray", "_asArray"],
   
   /**
    * Enriches the given constants object, by adding a "asArray" method to it. 
@@ -18,45 +18,25 @@ export const ConstantsUtil = {
    */
   enrichConstant: function(constantsObject) {
     constantsObject.asArray = function() {
-      return ConstantsUtil.getAsArray(constantsObject, ConstantsUtil.excludes);
+      return ConstantsUtil.getAsArray(constantsObject);
     };
   },
   
   /**
   * Returns an array elements, based on the given constants object. 
-  * 
   * @param {Object} constantsObject Any constants object.
-  * * **All** not explicitly excluded properties, that aren't part of the prototype, will be returned. 
-  * @param {Array<String> | undefined} exclude An array of property names to exclude. 
-  * 
   * @returns {Array<Any>}
   */
-  getAsArray: function(constantsObject, exclude) {
-    return this._getAs(constantsObject, exclude, (entry) => {
-      return entry
-    });
-  },
-  
-  /**
-   * 
-   * @param {Object} constantsObject Any constants object.
-   * * **All** not explicitly excluded properties, that aren't part of the prototype, will be returned. 
-   * @param {Array<String> | undefined} exclude An array of property names to exclude. 
-   * @param {Function} func A function that receives a constant's object's entry 
-   * and is expected to return an instance of something to be returned by 
-   * the `getAsChoices`, `getAsStatefulChoices` or `getAsArray` functions. 
-   * 
-   * @returns {Array<Object>}
-   */
-  _getAs: function(constantsObject, exclude, func) {
+  getAsArray: function(constantsObject) {
     const result = [];
+    const excludes = ConstantsUtil.excludes;
   
     for (const entryName in constantsObject) {
-      if (constantsObject.hasOwnProperty(entryName) !== true) continue;
-      if ((exclude ?? []).find(it => it === entryName) !== undefined) continue;
+      if (!constantsObject.hasOwnProperty(entryName)) continue;
+      if (excludes.find(it => it === entryName) !== undefined) continue;
   
       const entry = constantsObject[entryName];
-      result.push(func(entry));
+      result.push(entry);
     }
   
     return result;

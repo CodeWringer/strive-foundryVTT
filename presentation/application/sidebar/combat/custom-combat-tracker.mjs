@@ -10,6 +10,7 @@ import GritPointsCombatTrackerViewModel from "../sheet/actor/part/health/grit-po
 import CombatTrackerActionPointsViewModel from "./combat-tracker-action-points-viewmodel.mjs";
 import MomentumBarViewModel from "./momentum/momentum-bar-viewmodel.mjs";
 import { business } from "../../business/_module.mjs";
+import { ChoicesUtil } from "../../../util/choices-utility.mjs";
 
 /**
  * @property {Array<CombatTrackerActionPointsViewModel>} actionPointsViewModels
@@ -115,7 +116,7 @@ export default class CustomCombatTracker extends FoundryWrapper.CombatTracker {
                   return new InputDropDownViewModel({
                     id: id,
                     parent: parent,
-                    options: VISIBILITY_MODES.asChoices(),
+                    options: ChoicesUtil.getAsChoices(VISIBILITY_MODES),
                     ...overrides,
                   });
                 },

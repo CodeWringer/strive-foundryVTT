@@ -104,7 +104,8 @@ export default class ModalDialog extends BaseDialog {
     let element = $(`#${this.#backdropElementId}`);
 
     if (element.length < 1) {
-      const zIndex = $(this.html).attr("style").match(/z-index:\s*(\d+);/)[1];
+      const styleAttr = $(this.html).attr("style");
+      const zIndex = styleAttr.match(/z-index:\s*(\d+);/)[1];
       const backDropHtml = `<div id="${this.#backdropElementId}" class="${ModalDialog.BACKDROP_ELEMENT_CLASS}" style="z-index: ${zIndex};"></div>`;
       $(backDropHtml).insertBefore(this.html);
       element = $(`div#${this.#backdropElementId}`);

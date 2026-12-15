@@ -96,8 +96,7 @@ export const ValidationUtil = {
    * @returns {Boolean} True, if the given argument is of type number. 
    */
   isNumber: function(o) {
-    const isStringNumber = ("" + o).match(/^\d+(\.\d+)?$/);
-    return isStringNumber !== null ? true : Number.isFinite(o);
+    return !this.isArray(o) && !this.isString(o) && !isNaN(o);
   },
   
   /**
