@@ -13,98 +13,81 @@ export default class ArrayUtilTest extends Test {
   _run(scope) {
     const arrayUtil = ArrayUtil;
 
-    scope.given('["A", "B", "C"]', (scope) => {
-      const elmA = "A"
-      const elmB = "B"
-      const elmC = "C"
-      const array = [elmA, elmB, elmC];
+    scope.given({ given: ["A", "B", "C"], }, (scope) => {
 
-      scope.when("moveArrayElement to index 2", (scope) => {
-        arrayUtil.moveArrayElement(array, elmA, 2);
+      scope.when("moveArrayElement to index", { index: 2, }, (scope) => {
+        arrayUtil.moveArrayElement(scope.context.given, scope.context.given[0], scope.context.index);
 
-        scope.then("'A' should be last", (scope) => {
-          scope.assert.equals(array, [elmB, elmC, elmA]);
+        scope.then("'A' should be last", { expected: ["B", "C", "A"] }, (scope) => {
+          scope.assert.equals(scope.context.given, scope.context.expected);
         });
       });
     });
 
-    scope.given('["A", "B", "C"]', (scope) => {
-      const elmA = "A"
-      const elmB = "B"
-      const elmC = "C"
-      const array = [elmA, elmB, elmC];
+    scope.given({ given: ["A", "B", "C"], }, (scope) => {
 
-      scope.when("moveArrayElementBy 1 index", (scope) => {
-        arrayUtil.moveArrayElementBy(array, elmA, 1);
+      scope.when("moveArrayElementBy index", { index: 1, }, (scope) => {
+        arrayUtil.moveArrayElementBy(scope.context.given, scope.context.given[0], scope.context.index);
 
-        scope.then("'A' should be second", (scope) => {
-          scope.assert.equals(array, [elmB, elmA, elmC]);
+        scope.then("'A' should be second", { expected: ["B", "A", "C"], }, (scope) => {
+          scope.assert.equals(scope.context.given, scope.context.expected);
         });
       });
     });
 
-    scope.given('["A", "B", "C"]', (scope) => {
-      const elmA = "A"
-      const elmB = "B"
-      const elmC = "C"
-      const array = [elmA, elmB, elmC];
+    scope.given({ given: ["A", "B", "C"], }, (scope) => {
 
-      scope.when("arrayContains", (scope) => {
-        let r = arrayUtil.arrayContains(array, "B");
-        scope.then("'B' should be contained", (scope) => {
+      scope.when("arrayContains", { element: "B", }, (scope) => {
+        const r = arrayUtil.arrayContains(scope.context.given, scope.context.element);
+        scope.then("result should be true", (scope) => {
           scope.assert.equals(r, true);
         });
+      });
 
-        r = arrayUtil.arrayContains(array, "D");
-        scope.then("'D' should not be contained", (scope) => {
+      scope.when("arrayContains", { element: "D", }, (scope) => {
+        const r = arrayUtil.arrayContains(scope.context.given, scope.context.element);
+        scope.then("result should be false", (scope) => {
           scope.assert.equals(r, false);
         });
       });
     });
 
-    scope.given('["A", "B", "C"]', (scope) => {
-      const elmA = "A"
-      const elmB = "B"
-      const elmC = "C"
-      const array = [elmA, elmB, elmC];
+    scope.given({ given: ["A", "B", "C"], }, (scope) => {
 
-      scope.when("arrayTake", (scope) => {
-        scope.when("start is defined", (scope) => {
-          const r = arrayUtil.arrayTake(array, 2);
-          scope.then("new array contains 'C'", (scope) => {
-            scope.assert.equals(r, ["C"]);
-          });
+      scope.when("arrayTake", { start: 2, }, (scope) => {
+        const r = arrayUtil.arrayTake(scope.context.given, scope.context.start);
+        scope.then("new array contains only 'C'", { expected: ["C"], }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
-  
-        scope.when("end is defined", (scope) => {
-          const r = arrayUtil.arrayTake(array, undefined, 2);
-          scope.then("new array contains 'A', 'B'", (scope) => {
-            scope.assert.equals(r, ["A", "B"]);
-          });
+      });
+
+      scope.when("arrayTake", { end: 2, }, (scope) => {
+        const r = arrayUtil.arrayTake(scope.context.given, undefined, scope.context.end);
+        scope.then("new array contains only 'A' and 'B'", { expected: ["A", "B"], }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
-  
-        scope.when("start and end are defined", (scope) => {
-          const r = arrayUtil.arrayTake(array, 1, 2);
-          scope.then("new array contains 'B'", (scope) => {
-            scope.assert.equals(r, ["B"]);
-          });
+      });
+
+      scope.when("arrayTake", { start: 1, end: 2, }, (scope) => {
+        const r = arrayUtil.arrayTake(scope.context.given, scope.context.start, scope.context.end);
+        scope.then("new array contains only 'B'", { expected: ["B"], }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
     });
 
-    scope.given('[1, 2, 3, 4, 5]', (scope) => {
-      const array = [1, 2, 3, 4, 5];
-
+    scope.given({ given: [1, 2, 3, 4, 5], }, (scope) => {
+      
       scope.when("arrayTakeWhen", (scope) => {
         scope.when("it > 3", (scope) => {
-          const r = arrayUtil.arrayTakeWhen(array, (it) => it > 3);
-          scope.then("new array contains [4, 5]", (scope) => {
-            scope.assert.equals(r, [4, 5]);
+          const r = arrayUtil.arrayTakeWhen(scope.context.given, (it) => it > 3);
+          scope.then("new array contains", { expected: [4, 5], }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
         scope.when("predicate always returns false", (scope) => {
-          const r = arrayUtil.arrayTakeWhen(array, (it) => false);
+          const r = arrayUtil.arrayTakeWhen(scope.context.given, (it) => false);
           scope.then("new array contains 0 elements", (scope) => {
             scope.assert.equals(r.length, 0);
           });
@@ -112,14 +95,13 @@ export default class ArrayUtilTest extends Test {
       });
     });
 
-    scope.given('[1, 2, 3, 4, 5]', (scope) => {
-      const array = [1, 2, 3, 4, 5];
+    scope.given({ given: [1, 2, 3, 4, 5], }, (scope) => {
 
       scope.when("arrayTakeUnless", (scope) => {
         scope.when("it % 2 === 0", (scope) => {
-          const r = arrayUtil.arrayTakeUnless(array, (it) => it % 2 === 0);
-          scope.then("new array contains [1, 3, 5]", (scope) => {
-            scope.assert.equals(r, [1, 3, 5]);
+          const r = arrayUtil.arrayTakeUnless(scope.context.given, (it) => it % 2 === 0);
+          scope.then("new array contains", { expected: [1, 3, 5], }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });

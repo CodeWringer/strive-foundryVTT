@@ -14,73 +14,51 @@ export default class PropertyUtilTest extends Test {
     const util = PropertyUtil;
 
     scope.when("splitPropertyPath", (scope) => {
-      scope.given('a.b.c', (scope) => {
-        const given = "a.b.c";
-        const r = util.splitPropertyPath(given);
 
-        scope.then("result should have 3 elements that are ['a', 'b', 'c']", (scope) => {
-          scope.assert.equals(r, ["a", "b", "c"]);
+      scope.given({ given: "a.b.c",}, (scope) => {
+        const r = util.splitPropertyPath(scope.context.given);
+        scope.then("result should have 3 elements that are", { expected: ["a", "b", "c"], }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
-      scope.given('a.b[2].c', (scope) => {
-        const given = "a.b[2].c";
-        const r = util.splitPropertyPath(given);
-
-        scope.then("result should have 4 elements that are ['a', 'b', 2, 'c']", (scope) => {
-          scope.assert.equals(r, ["a", "b", 2, "c"]);
+      scope.given({ given: "a.b[2].c", }, (scope) => {
+        const r = util.splitPropertyPath(scope.context.given);
+        scope.then("result should have 4 elements that are", { expected: ["a", "b", 2, "c"], }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
     });
 
     scope.when("getByPath", (scope) => {
-      scope.given("{ a: { b: { c: 2 } } }", (scope) => {
-        const given = {
-          a: {
-            b: {
-              c: 2
-            }
-          }
-        };
+      scope.given({ given: { a: { b: { c: 2 } } }, }, (scope) => {
 
-        scope.when("getting a valid path", (scope) => {
-          const r = util.getByPath(given, "a.b.c");
-          scope.then("result should be 2", (scope) => {
-            scope.assert.equals(r, 2);
+        scope.when("getting a valid path", { path: "a.b.c", }, (scope) => {
+          const r = util.getByPath(scope.context.given, scope.context.path);
+          scope.then("result should be", { expected: 2, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
-        scope.when("getting an invalid path", (scope) => {
-          const r = util.getByPath(given, "a.b.d");
+        scope.when("getting an invalid path", { path: "a.b.d", }, (scope) => {
+          const r = util.getByPath(scope.context.given, scope.context.path);
           scope.then("result should be undefined", (scope) => {
             scope.assert.isUndefined(r);
           });
         });
       });
 
-      scope.given("{ a: { b: [{ c: 1 }, { c: 2 }] } }", (scope) => {
-        const given = {
-          a: {
-            b: [
-              {
-                c: 33,
-              },
-              {
-                c: 42,
-              }
-            ]
-          }
-        };
-
-        scope.when("getting a valid path", (scope) => {
-          const r = util.getByPath(given, "a.b[1].c");
-          scope.then("result should be 42", (scope) => {
-            scope.assert.equals(r, 42);
+      scope.given({ given: { a: { b: [ { c: 33, }, { c: 42, } ] } }, }, (scope) => {
+        
+        scope.when("getting a valid path", { path: "a.b[1].c", }, (scope) => {
+          const r = util.getByPath(scope.context.given, scope.context.path);
+          scope.then("result should be", { expected: 42, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
-        scope.when("getting an invalid path", (scope) => {
-          const r = util.getByPath(given, "a.b[3].c");
+        scope.when("getting an invalid path", { path: "a.b[3].c", }, (scope) => {
+          const r = util.getByPath(scope.context.given, scope.context.path);
           scope.then("result should be undefined", (scope) => {
             scope.assert.isUndefined(r);
           });
@@ -89,63 +67,44 @@ export default class PropertyUtilTest extends Test {
     });
 
     scope.when("setByPath", (scope) => {
-      scope.given("{ a: { b: { c: 2 } } }", (scope) => {
-        const given = {
-          a: {
-            b: {
-              c: 2
-            }
-          }
-        };
-
-        scope.when("setting c to 4", (scope) => {
-          util.setByPath(given, "a.b.c", 4);
-          scope.then("result should be 4", (scope) => {
-            scope.assert.equals(given.a.b.c, 4);
+      scope.given({ given: { a: { b: { c: 2 } } }, }, (scope) => {
+        
+        scope.when({ path: "a.b.c", value: 4, }, (scope) => {
+          util.setByPath(scope.context.given, scope.context.path, scope.context.value);
+          scope.then(`result should be ${scope.context.value}`, (scope) => {
+            scope.assert.equals(scope.context.given.a.b.c, scope.context.value);
           });
         });
 
-        scope.when("setting an invalid path", (scope) => {
-          util.setByPath(given, "a.b.d.e", 5);
+        scope.when("setting an invalid path", { path: "a.b.d.e", value: 5, }, (scope) => {
+          util.setByPath(scope.context.given, scope.context.path, scope.context.value, );
           scope.then("it has substituted empty objects", (scope) => {
-            scope.assert.isNotUndefined(given.a.b.d);
-            scope.assert.equals(given.a.b.d.e, 5);
+            scope.assert.isNotUndefined(scope.context.given.a.b.d);
+            scope.assert.equals(scope.context.given.a.b.d.e, scope.context.value);
           });
         });
       });
 
-      scope.given("{ a: { b: [{ c: 1 }, { c: 2 }] } }", (scope) => {
-        const given = {
-          a: {
-            b: [
-              {
-                c: 33,
-              },
-              {
-                c: 42,
-              }
-            ]
-          }
-        };
-
-        scope.when("setting second element c to 1", (scope) => {
-          util.setByPath(given, "a.b[1].c", 1);
+      scope.given({ given: { a: { b: [ { c: 33, }, { c: 42, } ] } }, }, (scope) => {
+        
+        scope.when({ path: "a.b[1].c", value: 1, }, (scope) => {
+          util.setByPath(scope.context.given, scope.context.path, scope.context.value);
           scope.then("result should be 1", (scope) => {
-            scope.assert.equals(given.a.b[1].c, 1);
+            scope.assert.equals(scope.context.given.a.b[1].c, scope.context.value);
           });
         });
 
-        scope.when("setting second element d to 2", (scope) => {
-          util.setByPath(given, "a.b[1].d", 2);
+        scope.when({ path: "a.b[1].d", value: 2, }, (scope) => {
+          util.setByPath(scope.context.given, scope.context.path, scope.context.value);
           scope.then("d exists and is equal to 2", (scope) => {
-            scope.assert.equals(given.a.b[1].d, 2);
+            scope.assert.equals(scope.context.given.a.b[1].d, scope.context.value);
           });
         });
 
-        scope.when("setting non-existent element", (scope) => {
+        scope.when("setting non-existent element", { path: "a.b[3]", }, (scope) => {
           scope.then("it throws", (scope) => {
             scope.assert.throws(() => {
-              util.setByPath(given, "a.b[3]", { c: 2 });
+              util.setByPath(scope.context.given, scope.context.path, { c: 2 });
             });
           });
         });
@@ -153,51 +112,30 @@ export default class PropertyUtilTest extends Test {
     });
 
     scope.when("deleteNestedProperty", (scope) => {
-      scope.given("{ a: { b: { c: 2 } } }", (scope) => {
-        const given = {
-          a: {
-            b: {
-              c: 2
-            }
-          }
-        };
+      scope.given({ given: { a: { b: { c: 2 } } }, }, (scope) => {
 
-        scope.when("deleting c", (scope) => {
-          const r = util.deleteNestedProperty(given, "a.b.c");
+        scope.when({ path: "a.b.c", }, (scope) => {
+          const r = util.deleteNestedProperty(scope.context.given, scope.context.path);
           scope.then("c should be undefined", (scope) => {
             scope.assert.equals(r, true);
-            scope.assert.isUndefined(given.a.b.c);
+            scope.assert.isUndefined(scope.context.given.a.b.c);
           });
         });
 
-        scope.when("deleting an invalid path", (scope) => {
-          const r = util.deleteNestedProperty(given, "a.b.d");
+        scope.when("deleting an invalid path", { path: "a.b.d", }, (scope) => {
+          const r = util.deleteNestedProperty(scope.context.given, scope.context.path);
           scope.then("it didn't delete anything", (scope) => {
             scope.assert.equals(r, false);
           });
         });
       });
 
-      scope.given("{ a: { b: [{ c: 1 }, { c: 2 }] } }", (scope) => {
-        const given = {
-          a: {
-            b: [
-              {
-                c: 33,
-              },
-              {
-                c: 42,
-              }
-            ]
-          }
-        };
+      scope.given({ given: { a: { b: [{ c: 1 }, { c: 2 }] } }, }, (scope) => {
 
-        scope.when("deleting the first element", (scope) => {
-          util.deleteNestedProperty(given, "a.b[0]");
-          scope.then("result should have 1 element and the first element should now be { c: 42 }", (scope) => {
-            scope.assert.equals(given.a.b, [{
-              c: 42,
-            }]);
+        scope.when("deleting the first element", { path: "a.b[0]", }, (scope) => {
+          util.deleteNestedProperty(scope.context.given, scope.context.path);
+          scope.then("result should have 1 element and the first element should now be", { expected: [{ c: 2 }], }, (scope) => {
+            scope.assert.equals(scope.context.given.a.b, scope.context.expected);
           });
         });
       });

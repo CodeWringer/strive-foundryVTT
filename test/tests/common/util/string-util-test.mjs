@@ -15,33 +15,31 @@ export default class StringUtilTest extends Test {
 
     scope.when("format", (scope) => {
 
-      const given1 = "Hello, %s!";
-      const replacement1 = "Bob";
-      scope.given(`"${given1}", "${replacement1}"`, (scope) => {
-        const r = util.format(given1, replacement1);
-        const expected = "Hello, Bob!";
-        
-        scope.then(`results in "${expected}"`, (scope) => {
-          scope.assert.equals(r, expected);
-        });
-      });
-      
-      const given2 = "Hello, %s! Are you %s?";
-      const replacement2 = "well";
-      scope.given(`"${given2}", "${replacement1}", "${replacement2}"`, (scope) => {
-        const r = util.format(given2, replacement1, replacement2);
-        const expected = "Hello, Bob! Are you well?";
-
-        scope.then(`results in "${expected}"`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({
+        toFormat: "Hello, %s!",
+        replacement: "Bob",
+      }, (scope) => {
+        const r = util.format(scope.context.toFormat, scope.context.replacement);
+        scope.then("results in", { expected: "Hello, Bob!" }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
-      scope.given(`"${given1}" without replacements`, (scope) => {
-        const r = util.format(given1);
+      scope.given({
+        toFormat: "Hello, %s! Are you %s?",
+        replacement1: "Bob",
+        replacement2: "well",
+      }, (scope) => {
+        const r = util.format(scope.context.toFormat, scope.context.replacement1, scope.context.replacement2);
+        scope.then("results in", { expected: "Hello, Bob! Are you well?" }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
+        });
+      });
 
-        scope.then(`results in "${given1}"`, (scope) => {
-          scope.assert.equals(r, given1);
+      scope.given(`no replacements`, { toFormat: "Hello, %s!" }, (scope) => {
+        const r = util.format(scope.context.toFormat);
+        scope.then(`results in "${scope.context.toFormat}"`, (scope) => {
+          scope.assert.equals(r, scope.context.toFormat);
         });
       });
 
@@ -49,25 +47,23 @@ export default class StringUtilTest extends Test {
 
     scope.when("format2", (scope) => {
 
-      const given1 = "Hello, %{firstName}!";
-      const replacement1 = { firstName: "Bob" };
-      scope.given(`"${given1}", ${JSON.stringify(replacement1)}`, (scope) => {
-        const r = util.format2(given1, replacement1);
-        const expected = "Hello, Bob!";
-
-        scope.then(`results in "${expected}"`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({
+        toFormat: "Hello, %{firstName}!",
+        replacements: { firstName: "Bob" },
+      }, (scope) => {
+        const r = util.format2(scope.context.toFormat, scope.context.replacements);
+        scope.then("results in", { expected: "Hello, Bob!" }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
-      const given2 = "Hello, %{name1}! Goodbye, %{name2}!";
-      const replacement2 = { name1: "Bob", name2: "Bobette" };
-      scope.given(`"${given2}", ${JSON.stringify(replacement2)}`, (scope) => {
-        const r = util.format2(given2, replacement2);
-        const expected = "Hello, Bob! Goodbye, Bobette!";
-
-        scope.then(`results in "${expected}"`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({
+        toFormat: "Hello, %{name1}! Goodbye, %{name2}!",
+        replacements: { name1: "Bob", name2: "Bobette" }
+      }, (scope) => {
+        const r = util.format2(scope.context.toFormat, scope.context.replacements);
+        scope.then("results in", { expected: "Hello, Bob! Goodbye, Bobette!" }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
@@ -75,13 +71,12 @@ export default class StringUtilTest extends Test {
 
     scope.when("escapeHtml", (scope) => {
 
-      const given = `<a href="./here&a='3'?c='4'"></a>`;
-      scope.given(given, (scope) => {
-        const r = util.escapeHtml(given);
-        const expected = "&lt;a href&#x3D;&quot;.&#x2F;here&amp;a&#x3D;&#39;3&#39;?c&#x3D;&#39;4&#39;&quot;&gt;&lt;&#x2F;a&gt;";
-
-        scope.then(`results in "${expected}"`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({ html: `<a href="./here&a='3'?c='4'"></a>` }, (scope) => {
+        const r = util.escapeHtml(scope.context.html);
+        scope.then("results in", {
+          expected: "&lt;a href&#x3D;&quot;.&#x2F;here&amp;a&#x3D;&#39;3&#39;?c&#x3D;&#39;4&#39;&quot;&gt;&lt;&#x2F;a&gt;",
+        }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
@@ -89,25 +84,17 @@ export default class StringUtilTest extends Test {
 
     scope.when("matches", (scope) => {
 
-      const given = "33.11";
-      const givenRegex = /^-?\d+(\.\d+)?$/;
-      scope.given(`${given}, ${givenRegex}`, (scope) => {
-        const r = util.matches(given, givenRegex);
-        const expected = true;
-
-        scope.then(`results in ${expected}`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({ given: "33.11", regex: /^-?\d+(\.\d+)?$/ }, (scope) => {
+        const r = util.matches(scope.context.given, scope.context.regex);
+        scope.then("results in", { expected: true, }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
-      const given2 = "abc";
-      const givenRegex2 = /\d+/;
-      scope.given(`${given2}, ${givenRegex2}`, (scope) => {
-        const r = util.matches(given2, givenRegex2);
-        const expected = false;
-
-        scope.then(`results in ${expected}`, (scope) => {
-          scope.assert.equals(r, expected);
+      scope.given({ given: "abc", regex: /\d+/ }, (scope) => {
+        const r = util.matches(scope.context.given, scope.context.regex);
+        scope.then("results in", { expected: false }, (scope) => {
+          scope.assert.equals(r, scope.context.expected);
         });
       });
 
@@ -131,56 +118,50 @@ export default class StringUtilTest extends Test {
         });
       });
 
-      scope.given("'abc<def>ghi'", (scope) => {
-        const given = "abc<def>ghi";
-
+      scope.given({ given: "abc<def>ghi" }, (scope) => {
         scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
-          scope.then("r is 7", (scope) => {
-            scope.assert.equals(r, 7);
-          });
-        });
-        
-        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
-          scope.then("r is -1", (scope) => {
-            scope.assert.equals(r, -1);
-          });
-        });
-      });
-
-      scope.given("'ab<[cdef>]ghi'", (scope) => {
-        const given = "ab<[cdef>]ghi";
-
-        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
-          scope.then("r is 8", (scope) => {
-            scope.assert.equals(r, 8);
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          scope.then("r is", { expected: 7, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
         scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
-          scope.then("r is 9", (scope) => {
-            scope.assert.equals(r, 9);
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is", { expected: -1, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });
 
-      scope.given("'ab(cde(fghi))'", (scope) => {
-        const given = "ab(cde(fghi))";
+      scope.given({ given: "ab<[cdef>]ghi", }, (scope) => {
+        scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS", (scope) => {
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS);
+          scope.then("r is", { expected: 8 }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
+          });
+        });
 
+        scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is", { expected: 9, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
+          });
+        });
+      });
+
+      scope.given({ given: "ab(cde(fghi))", }, (scope) => {
         scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 0", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 0);
-          scope.then("r is 12", (scope) => {
-            scope.assert.equals(r, 12);
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 0);
+          scope.then("r is", { expected: 12 }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
         scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 3", (scope) => {
-          const r = util.findClosing(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 3);
-          scope.then("r is 11", (scope) => {
-            scope.assert.equals(r, 11);
+          const r = util.findClosing(scope.context.given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 3);
+          scope.then("r is", { expected: 11 }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });
@@ -205,56 +186,50 @@ export default class StringUtilTest extends Test {
         });
       });
 
-      scope.given("'abc<def>ghi'", (scope) => {
-        const given = "abc<def>ghi";
-
+      scope.given({ given: "abc<def>ghi", }, (scope) => {
         scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, index = 7", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 7);
-          scope.then("r is 3", (scope) => {
-            scope.assert.equals(r, 3);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 7);
+          scope.then("r is", { expected: 3, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
-        
+
         scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.BRACKETS);
-          scope.then("r is -1", (scope) => {
-            scope.assert.equals(r, -1);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.BRACKETS);
+          scope.then("r is", { expected: -1, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });
 
-      scope.given("'ab<[cdef>]ghi'", (scope) => {
-        const given = "ab<[cdef>]ghi";
-
+      scope.given({ given: "ab<[cdef>]ghi", }, (scope) => {
         scope.when("StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, index = 8", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 8);
-          scope.then("r is 2", (scope) => {
-            scope.assert.equals(r, 2);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.ANGLE_BRACKETS, 8);
+          scope.then("r is", { expected: 2, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
         scope.when("StringUtil.MATCHABLE_CHARS.BRACKETS, index = 9", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.BRACKETS, 9);
-          scope.then("r is 3", (scope) => {
-            scope.assert.equals(r, 3);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.BRACKETS, 9);
+          scope.then("r is", { expected: 3, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });
 
-      scope.given("'ab(cde(fghi))'", (scope) => {
-        const given = "ab(cde(fghi))";
-
+      scope.given({ given: "ab(cde(fghi))", }, (scope) => {
         scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 12", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 12);
-          scope.then("r is 2", (scope) => {
-            scope.assert.equals(r, 2);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 12);
+          scope.then("r is", { expected: 2, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
 
         scope.when("StringUtil.MATCHABLE_CHARS.PARENTHESES, index = 11", (scope) => {
-          const r = util.findOpening(given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 11);
-          scope.then("r is 6", (scope) => {
-            scope.assert.equals(r, 6);
+          const r = util.findOpening(scope.context.given, StringUtil.MATCHABLE_CHARS.PARENTHESES, 11);
+          scope.then("r is", { expected: 6, }, (scope) => {
+            scope.assert.equals(r, scope.context.expected);
           });
         });
       });

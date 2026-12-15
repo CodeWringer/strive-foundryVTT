@@ -11,6 +11,7 @@ import FormulaUtilTest from "./tests/common/util/formula-util-test.mjs";
 import PropertyUtilTest from "./tests/common/util/property-util-test.mjs";
 import StringUtilTest from "./tests/common/util/string-util-test.mjs";
 import UuidUtilTest from "./tests/common/util/uuid-util-test.mjs";
+import ValidationUtilTest from "./tests/common/util/validation-util-test.mjs";
 
 /**
  * Contains all logic for automated tests. 
@@ -30,5 +31,6 @@ export const test = {
     PropertyUtilTest,
     StringUtilTest,
     UuidUtilTest,
+    ValidationUtilTest,
   ],
 };

@@ -60,6 +60,31 @@ export default class TestScope {
   get subscopes() { return this.#subscopes; }
 
   /**
+   * @type {Object}
+   * @private
+   */
+  #context = {};
+  /**
+   * Returns a context `Object` that is available in this scope and 
+   * passed to its subscopes. 
+   * 
+   * Inversely, includes the parent scope's context, which is flattened 
+   * into _this_ context. 
+   * @type {Object}
+   * @readonly
+   */
+  get context() {
+    if (ValidationUtil.isDefined(this.parentScope)) {
+      return {
+        ...this.parentScope.context,
+        ...(this.#context ?? {}),
+      };
+    } else {
+      return this.#context ?? {};
+    }
+  }
+
+  /**
    * Creates a new instance. 
    * 
    * ONLY use this to create a new instance if absolutely necessary! Under normal circumstances, 
@@ -69,72 +94,161 @@ export default class TestScope {
    * @param {TestScope | undefined} args.parentScope Parent scope, if there is one. 
    * @param {String | undefined} args.description The description of this scope. 
    * @param {Function<Any> | undefined} args.block The code block of this scope. 
+   * @param {Object | undefined} args.context The context that is available in this scope and 
+   * passed to its subscopes. 
    */
   constructor(args = {}) {
     this.parentScope = args.parentScope;
     this.description = args.description ?? "";
     this.block = args.block ?? (() => { });
+    this.#context = args.context ?? {};
   }
 
   /**
    * Creates and executes a new "Given" sub-scope. 
    * 
-   * Typically used to set-up variables for use sub-scopes. 
-   * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * Typically used to set up variables for use in sub-scopes. 
+   * 
+   * @overload
+   * @param {String} arg1 Description of the new scope. 
+   * @param {Object} arg2 The context that is available in this scope and 
+   * passed to its subscopes. 
+   * @param {Function<void>} arg3 The code block that belongs to this scope. Arguments: 
    * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
-   * @returns {Promise<void>}
-   * @async
    * @example
    * ```
-   * scope.given("My description", (scope) => {
+   * scope.given("a valid object", { a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
    *   // ...
    * });
    * ```
+   * 
+   * @overload
+   * @param {String | Object} arg1 Description of the new scope OR 
+   * the context that is available in this scope and passed to its subscopes. 
+   * @param {Function<void>} arg2 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * @example
+   * ```
+   * scope.given({ a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
+   *   // ...
+   * });
+   * ```
+   * @example
+   * ```
+   * scope.given("nothing", (scope) => {
+   *   // ...
+   * });
+   * ```
+   * 
+   * @overload
+   * @param {Function<void>} arg1 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * 
+   * @returns {Promise<void>}
+   * @async
    */
-  async given(description, block) {
-    return await this.#runSubScope(`Given ${description}`, block);
+  async given(arg1, arg2, arg3) {
+    return await this.#launchSubscopeWithOptionals("Given", arg1, arg2, arg3);
   }
 
   /**
    * Creates and executes a new "When" sub-scope. 
    * 
-   * Typically used to run a particular piece of the system-under-test, for example by calling 
-   * one of its methods and storing the result in a variable. 
-   * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * Typically used to set up variables for use in sub-scopes. 
+   * 
+   * @overload
+   * @param {String} arg1 Description of the new scope. 
+   * @param {Object} arg2 The context that is available in this scope and 
+   * passed to its subscopes. 
+   * @param {Function<void>} arg3 The code block that belongs to this scope. Arguments: 
    * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
-   * @returns {Promise<void>}
-   * @async
+   * @example
+   * ```
+   * scope.when("a valid object", { a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
+   *   // ...
+   * });
+   * ```
+   * 
+   * @overload
+   * @param {String | Object} arg1 Description of the new scope OR 
+   * the context that is available in this scope and passed to its subscopes. 
+   * @param {Function<void>} arg2 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * @example
+   * ```
+   * scope.when({ a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
+   *   // ...
+   * });
+   * ```
    * @example
    * ```
    * scope.when("My description", (scope) => {
    *   // ...
    * });
    * ```
+   * 
+   * @overload
+   * @param {Function<void>} arg1 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * 
+   * @returns {Promise<void>}
+   * @async
    */
-  async when(description, block) {
-    return await this.#runSubScope(`When ${description}`, block);
+  async when(arg1, arg2, arg3) {
+    return await this.#launchSubscopeWithOptionals("When", arg1, arg2, arg3);
   }
 
   /**
    * Creates and executes a new "Then" sub-scope. 
    * 
-   * Typically used to validate the results of prior operations. 
-   * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope. Arguments: 
+   * Typically used to set up variables for use in sub-scopes. 
+   * 
+   * @overload
+   * @param {String} arg1 Description of the new scope. 
+   * @param {Object} arg2 The context that is available in this scope and 
+   * passed to its subscopes. 
+   * @param {Function<void>} arg3 The code block that belongs to this scope. Arguments: 
    * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
-   * @returns {Promise<void>}
-   * @async
+   * @example
+   * ```
+   * scope.then("a valid object", { a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
+   *   // ...
+   * });
+   * ```
+   * 
+   * @overload
+   * @param {String | Object} arg1 Description of the new scope OR 
+   * the context that is available in this scope and passed to its subscopes. 
+   * @param {Function<void>} arg2 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * @example
+   * ```
+   * scope.then({ a: 2, b: 'A' }, (scope) => {
+   *   const concat = `${scope.context.a}_${scope.context.b}`; // -> "2_A"
+   *   // ...
+   * });
+   * ```
    * @example
    * ```
    * scope.then("My description", (scope) => {
    *   // ...
    * });
    * ```
+   * 
+   * @overload
+   * @param {Function<void>} arg1 The code block that belongs to this scope. Arguments: 
+   * * `scope: TestScope` - A new sub-scope, which offers the `given()`, `when()` and `then()` API. 
+   * 
+   * @returns {Promise<void>}
+   * @async
    */
-  async then(description, block) {
-    return await this.#runSubScope(`Then ${description}`, block);
+  async then(arg1, arg2, arg3) {
+    return await this.#launchSubscopeWithOptionals("Then", arg1, arg2, arg3);
   }
 
   /**
@@ -153,7 +267,7 @@ export default class TestScope {
         // Compare a against b.
         for (const propertyName in a) {
           if (!Object.hasOwn(a, propertyName)) continue;
-          
+
           const property = a[propertyName];
           if (b[propertyName] === undefined) {
             throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
@@ -183,7 +297,7 @@ export default class TestScope {
           throw new AssertionError(`${JSON.stringify(a)} and ${JSON.stringify(b)} are not equal`);
         }
         try {
-        for (let i = 0; i < a.length; i++) {
+          for (let i = 0; i < a.length; i++) {
             this.assert.equals(a[i], b[i]);
           }
         } catch (error) {
@@ -270,18 +384,53 @@ export default class TestScope {
   }
 
   /**
+   * @param {String} prefix 
+   * @param {String | Object | Function<void>} arg1 
+   * @param {Object | Function<void> | undefined} arg2 
+   * @param {Function<void> | undefined} arg3 
+   * @returns {Promise<void>}
+   */
+  async #launchSubscopeWithOptionals(prefix, arg1, arg2, arg3) {
+    let description;
+    let context;
+    let block;
+
+    if (arg1 !== undefined && arg2 !== undefined && arg3 !== undefined) {
+      context = arg2;
+      block = arg3;
+      description = `${prefix} ${arg1}; ${JSON.stringify(context)}`;
+    } else if (arg1 !== undefined && arg2 !== undefined) {
+      if (ValidationUtil.isString(arg1)) {
+        description = `${prefix} ${arg1}`;
+      } else {
+        context = arg1;
+        description = `${prefix} ${JSON.stringify(context)}`;
+      }
+      block = arg2;
+    } else if (arg1 !== undefined) {
+      description = prefix;
+      block = arg1;
+    } else {
+      throw new Error(`Bad '${prefix}' invocation - requires at least one argument`);
+    }
+    return await this.#runSubScope(description, context, block);
+  }
+
+  /**
    * Creates and executes a new sub-scope. 
-   * @param {String} description Description of the new scope. 
-   * @param {Function<Any>} block The code block that belongs to this scope.
+   * @param {String | undefined} description Description of the new scope. 
+   * @param {Object | undefined} context 
+   * @param {Function<void>} block The code block that belongs to this scope.
    * @returns {Promise<void>}
    * @async
    * @private
    */
-  async #runSubScope(description, block) {
+  async #runSubScope(description, context, block) {
     const subscope = new TestScope({
       parentScope: this,
       description: description,
       block: block,
+      context: context,
     });
     this.#subscopes.push(subscope);
     return await subscope._run();

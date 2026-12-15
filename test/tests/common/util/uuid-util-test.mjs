@@ -15,19 +15,15 @@ export default class UuidUtilTest extends Test {
 
     scope.when("createUuid", (scope) => {
 
-      scope.given("useProperFormat = false", (scope) => {
-        const useProperFormat = false;
-
-        const r = util.createUuid(useProperFormat);
+      scope.given({ useProperFormat: false }, (scope) => {
+        const r = util.createUuid(scope.context.useProperFormat);
         scope.then("it has length = 16", (scope) => {
           scope.assert.equals(r.length, 16);
         });
       });
       
-      scope.given("useProperFormat = true", (scope) => {
-        const useProperFormat = true;
-
-        const r = util.createUuid(useProperFormat);
+      scope.given({ useProperFormat: true }, (scope) => {
+        const r = util.createUuid(scope.context.useProperFormat);
         scope.then("it has length = 36", (scope) => {
           scope.assert.equals(r.length, 36);
         });
@@ -37,10 +33,8 @@ export default class UuidUtilTest extends Test {
 
     scope.when("sanitizeId", (scope) => {
 
-      scope.given("aBc$_d-ef123 = false", (scope) => {
-        const given = "aBc$_d-ef123";
-
-        const r = util.sanitizeId(given);
+      scope.given({ given: "aBc$_d-ef123" }, (scope) => {
+        const r = util.sanitizeId(scope.context.given);
         scope.then("r is 'aBcd-ef123'", (scope) => {
           scope.assert.equals(r, "aBcd-ef123");
         });
