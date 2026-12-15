@@ -17,3 +17,4 @@ packs/**/LOG.old
 build/
 presentation/style/*.css
 presentation/style/*.css.map
+circular.png
