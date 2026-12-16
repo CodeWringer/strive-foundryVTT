@@ -2,61 +2,61 @@
   border-radius: $border-radius-md;
   border-style: solid;
   border-width: 1px;
-  border-color: var(--color-border);
+  border-color: var(--strive-color-border);
 
   &.success {
-    background-color: var(--color-state-bg-success);
-    border-color: var(--color-state-border-success);
-    color: var(--color-state-success);
+    background-color: var(--strive-color-state-bg-success);
+    border-color: var(--strive-color-state-border-success);
+    color: var(--strive-color-state-success);
 
     h1,
     h2,
     h3,
     h4,
     h5 {
-      color: var(--color-state-success-dark);
+      color: var(--strive-color-state-success-dark);
     }
   }
 
   &.warn {
-    background-color: var(--color-state-bg-warn);
-    border-color: var(--color-state-border-warn);
-    color: var(--color-state-warn);
+    background-color: var(--strive-color-state-bg-warn);
+    border-color: var(--strive-color-state-border-warn);
+    color: var(--strive-color-state-warn);
 
     h1,
     h2,
     h3,
     h4,
     h5 {
-      color: var(--color-state-warn-dark);
+      color: var(--strive-color-state-warn-dark);
     }
   }
 
   &.error {
-    background-color: var(--color-state-bg-error);
-    border-color: var(--color-state-border-error);
-    color: var(--color-state-error);
+    background-color: var(--strive-color-state-bg-error);
+    border-color: var(--strive-color-state-border-error);
+    color: var(--strive-color-state-error);
 
     h1,
     h2,
     h3,
     h4,
     h5 {
-      color: var(--color-state-error);
+      color: var(--strive-color-state-error);
     }
   }
 
   &.info {
-    background-color: var(--color-state-bg-info);
-    border-color: var(--color-state-border-info);
-    color: var(--color-state-info);
+    background-color: var(--strive-color-state-bg-info);
+    border-color: var(--strive-color-state-border-info);
+    color: var(--strive-color-state-info);
 
     h1,
     h2,
     h3,
     h4,
     h5 {
-      color: var(--color-state-info);
+      color: var(--strive-color-state-info);
     }
   }
 }

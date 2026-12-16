@@ -13,22 +13,10 @@
   --button-hover-background-color: unset;
   --button-hover-border-color: unset;
   --button-hover-text-color: unset;
-}
-
-.theme-dark .strive.text-button {
-  
-  &:hover,
-  &:focus,
-  &:focus-within {
-    text-shadow: 0 0 0.3rem var(--color-bg-themed);
-  }
-}
-
-.theme-light .strive.text-button {
 
   &:hover,
   &:focus,
   &:focus-within {
-    text-shadow: 0 0 0.3rem var(--color-bg-themed);
+    text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
   }
 }

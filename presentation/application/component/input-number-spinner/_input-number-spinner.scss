@@ -9,22 +9,10 @@
 
   a.button-spinner {
     line-height: 50%;
-  }
-}
 
-.theme-light {
-  a.button-spinner {
     &:hover,
     &:focus {
-      background: var(--color-bg-input-focus);
-    }
-  }
-}
-.theme-dark {
-  a.button-spinner {
-    &:hover,
-    &:focus {
-      background: var(--color-bg-input-focus);
+      background: var(--strive-color-bg-input-focus);
     }
   }
 }

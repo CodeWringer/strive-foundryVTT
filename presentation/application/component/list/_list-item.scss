@@ -1,20 +1,9 @@
 .list-item {
-  > .content {
-    overflow: hidden;
+  &:hover {
+    background-color: var(--strive-color-bg-hover);
   }
-}
 
-.theme-dark {
-  .list-item {
-    &:hover {
-      background-color: var(--color-bg-hover);
-    }
-  }
-}
-.theme-light {
-  .list-item {
-    &:hover {
-      background-color: var(-color-bg-hover);
-    }
+  >.content {
+    overflow: hidden;
   }
 }

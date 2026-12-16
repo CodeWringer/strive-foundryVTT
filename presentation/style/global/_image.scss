@@ -3,7 +3,7 @@ $size-md: 48px;
 $size-lg: 64px;
 $size-xl: 100px;
 
-// The following ensures theming is works for images. To make it work, use the "themedImage" Handlebars mixin. 
+// The following ensures theming works for images. To use it, use the "themedImage" Handlebars mixin. 
 body {
   &.theme-dark {
     img.light-mode, i.light-mode {

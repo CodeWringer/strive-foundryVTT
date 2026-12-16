@@ -12,6 +12,7 @@
   padding-right: 1px; // Ensures symmetry on the right side.
   margin-left: 5px;
   margin-right: 5px;
+  background-color: var(--strive-color-border-secondary);
 }
 
 .h-divider {
@@ -21,12 +22,17 @@
   display: block;
   margin-top: 5px;
   margin-bottom: 5px;
+  background-color: var(--strive-color-border-secondary);
 
   &-full {
     width: stretch;
     height: 1px;
     padding-bottom: 1px; // Ensures symmetry below.
   }
+}
+
+.h-divider-full {
+  background-color: var(--strive-color-border-secondary);
 }
 
 .strive {
@@ -37,6 +43,43 @@
       min-height: $input-size-md;
       line-height: $input-size-md;
       font-size: $font-size-md;
+      background-color: var(--strive-color-bg-input);
+      border-bottom-style: solid;
+      border-bottom-width: 1px;
+      border-top: unset;
+      border-left: unset;
+      border-right: unset;
+      border-bottom-color: var(--strive-color-border);
+      color: var(--strive-color-text);
+
+      &:hover,
+      &:focus,
+      &:focus-within {
+        background-color: var(--strive-color-bg-input-focus);
+        border-top: unset;
+        border-left: unset;
+        border-right: unset;
+        border-bottom: 1px solid var(--strive-color-border-highlight);
+        outline: unset;
+        box-shadow: none;
+      }
+
+      // Override nested to avoid double-highlighting. 
+      .edit-mode {
+        border-bottom: unset !important;
+
+        &:hover,
+        &:focus,
+        &:focus-within {
+          background-color: unset !important;
+          border-top: unset !important;
+          border-left: unset !important;
+          border-right: unset !important;
+          border-bottom: unset !important;
+          outline: unset !important;
+          box-shadow: none !important;
+        }
+      }
     }
 
     .read-mode {
@@ -50,6 +93,7 @@
       .edit-mode {
         flex: 1;
       }
+
       .read-mode {
         flex: 1;
       }
@@ -75,178 +119,44 @@
   padding: 0.12rem 0.3rem 0 0.3rem;
   border-radius: 0.3rem;
   font-weight: bold;
+  background-color: var(--strive-color-border);
+  color: var(--strive-color-text-inverse);
+
+  *,
+  input[type=text],
+  input[type=number],
+  input[type=password],
+  input[type=date],
+  input[type=time],
+  input[type=datetime-local],
+  input[type=search],
+  input[type=file],
+  select {
+    background-color: var(--strive-color-border);
+    color: var(--strive-color-text-inverse);
+  }
 }
 
 .interactible {
   cursor: pointer;
+
+  &:hover {
+    color: var(--strive-color-text-highlight);
+    text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
+    filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
+  }
 }
 
 .hotkey {
   border-radius: $border-radius-md;
-  border: 1px solid var(--color-border-secondary);
+  border: 1px solid var(--strive-color-border-secondary);
   padding-left: $padding-sm;
   padding-right: $padding-sm;
 }
 
-.theme-dark {
-
-  .v-divider,
-  .h-divider,
-  .h-divider-full {
-    background-color: var(--color-border-secondary);
-  }
-
-  .gm-only {
-    background-color: var(--color-bg-gm);
-    border-top: 1px solid var(--color-border-secondary);
-  }
-
-  .strive {
-    .input {
-      .edit-mode {
-        background-color: var(--color-bg-input);
-        border-bottom-style: solid;
-        border-bottom-width: 1px;
-        border-top: unset;
-        border-left: unset;
-        border-right: unset;
-        border-bottom-color: var(--color-border);
-        color: var(--color-text);
-
-        &:hover,
-        &:focus,
-        &:focus-within {
-          background-color: var(--color-bg-input-focus);
-          border-top: unset;
-          border-left: unset;
-          border-right: unset;
-          border-bottom: 1px solid var(--color-border-highlight);
-          outline: unset;
-          box-shadow: none;
-        }
-
-        // Override nested to avoid double-highlighting. 
-        .edit-mode {
-          border-bottom: unset !important;
-          
-          &:hover,
-          &:focus,
-          &:focus-within {
-            background-color: unset !important;
-            border-top: unset !important;
-            border-left: unset !important;
-            border-right: unset !important;
-            border-bottom: unset !important;
-            outline: unset !important;
-            box-shadow: none !important;
-          }
-        }
-      }
-    }
-  }
-
-  .embolden {
-    background-color: var(--color-border);
-    color: var(--color-text);
-    
-    *,
-    input[type=text],
-    input[type=number],
-    input[type=password],
-    input[type=date],
-    input[type=time],
-    input[type=datetime-local],
-    input[type=search],
-    input[type=file],
-    select {
-      background-color: var(--color-border);
-      color: var(--color-text);
-    }
-  }
-
-  .interactible:hover {
-    color: var(--color-text-highlight);
-    text-shadow: 0 0 0.3rem var(--color-bg-themed);
-    filter: drop-shadow(0 0 4px var(--color-bg-themed));
-  }
-}
-
-.theme-light {
-
-  .v-divider,
-  .h-divider,
-  .h-divider-full {
-    background-color: var(--color-border-secondary);
-  }
-
-  .gm-only {
-    background-color: var(--color-bg-gm-light);
-    border-top: 1px solid var(--color-border-secondary);
-  }
-
-  .strive {
-    .input {
-      .edit-mode {
-        background-color: var(--color-bg-input);
-        border-bottom-style: solid;
-        border-bottom-width: 1px;
-        border-top: unset;
-        border-left: unset;
-        border-right: unset;
-        border-bottom-color: var(--color-border);
-        color: var(--color-text);
-
-        &:hover,
-        &:focus,
-        &:focus-within {
-          background-color: var(--color-bg-input-focus);
-          border-top: unset;
-          border-left: unset;
-          border-right: unset;
-          border-bottom: 1px solid var(--color-border-highlight);
-          outline: unset;
-          box-shadow: none;
-        }
-
-        // Override nested to avoid double-highlighting. 
-        .edit-mode {
-          border-bottom: unset !important;
-
-          &:hover,
-          &:focus,
-          &:focus-within {
-            background-color: unset !important;
-            border-bottom: unset !important;
-          }
-        }
-      }
-    }
-  }
-
-  .embolden {
-    background-color: var(--color-border);
-    color: var(--color-text);
-    
-    *,
-    input[type=text],
-    input[type=number],
-    input[type=password],
-    input[type=date],
-    input[type=time],
-    input[type=datetime-local],
-    input[type=search],
-    input[type=file],
-    select {
-      background-color: var(--color-border);
-      color: var(--color-text);
-    }
-  }
-
-  .interactible:hover {
-    color: var(--color-text-highlight);
-    text-shadow: 0 0 0.3rem var(--color-bg-themed);
-    filter: drop-shadow(0 0 4px var(--color-bg-themed));
-  }
+.gm-only {
+  background-color: var(--strive-color-bg-gm);
+  border-top: 1px solid var(--strive-color-border-secondary);
 }
 
 .strive.sheet-section {
@@ -274,7 +184,9 @@
   &-xl {
     #{$padding}: $padding-xl !important;
   }
-};
+}
+
+;
 
 // Padding styles
 .pad {
@@ -289,19 +201,19 @@
     @include padding-template(padding-top);
     @include padding-template(padding-bottom);
   }
-  
+
   &-b {
     @include padding-template(padding-bottom);
   }
-  
+
   &-t {
     @include padding-template(padding-top);
   }
-  
+
   &-l {
     @include padding-template(padding-left);
   }
-  
+
   &-r {
     @include padding-template(padding-right);
   }
@@ -325,10 +237,12 @@
     width: 3rem;
     max-width: 3rem;
   }
+
   &-md {
     width: 4rem;
     max-width: 4rem;
   }
+
   &-lg {
     width: 6rem;
     max-width: 6rem;
@@ -339,9 +253,11 @@
   &-sm {
     min-width: 3rem;
   }
+
   &-md {
     min-width: 4rem;
   }
+
   &-lg {
     min-width: 6rem;
   }
@@ -351,9 +267,11 @@
   &-sm {
     max-width: 3rem;
   }
+
   &-md {
     max-width: 4rem;
   }
+
   &-lg {
     max-width: 6rem;
   }

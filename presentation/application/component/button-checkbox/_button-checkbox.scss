@@ -1,9 +1,25 @@
 .strive.checkbox-button {
-  > input[type=checkbox] {
+  background-color: var(--strive-color-bg-input);
+  border-color: var(--strive-color-border-secondary);
+
+  &.active {
+    background-color: var(--strive-color-bg-button-primary);
+
+    &.disabled {
+      background-color: var(--strive-color-bg-button-primary-disabled);
+    }
+  }
+
+  &.disabled {
+    background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
+    background-color: var(--strive-color-bg-input-disabled);
+  }
+
+  >input[type=checkbox] {
     display: none;
   }
 
-  > span {
+  >span {
     height: $input-size-sm;
     width: $input-size-sm;
     border-style: solid;
@@ -26,52 +42,12 @@
   }
 
   &.disabled {
-    > span {
+    >span {
       cursor: unset;
 
       &:hover {
         filter: unset;
       }
-    }
-  }
-}
-
-.theme-dark {
-  .strive.checkbox-button {
-    background-color: var(--color-bg-input);
-    border-color: var(--color-border-secondary);
-
-    &.active {
-      background-color: var(--color-bg-button-primary);
-
-      &.disabled {
-        background-color: var(--color-bg-button-primary-disabled);
-      }
-    }
-
-    &.disabled {
-      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-      background-color: var(--color-bg-input-disabled);
-    }
-  }
-}
-
-.theme-light {
-  .strive.checkbox-button {
-    background-color: var(--color-bg-input);
-    border-color: var(--color-border-secondary);
-
-    &.active {
-      background-color: var(--color-bg-button-primary);
-
-      &.disabled {
-        background-color: var(--color-bg-button-primary-disabled);
-      }
-    }
-
-    &.disabled {
-      background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-      background-color: var(--color-bg-input-disabled);
     }
   }
 }

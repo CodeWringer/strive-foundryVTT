@@ -1,5 +1,7 @@
 .strive.input.radio-button-group {
   border-radius: 0.3rem;
+  border: 1px solid var(--strive-color-border-secondary);
+  background-color: var(--strive-color-bg-input);
 
   >.edit-mode {
     background-color: unset;
@@ -15,113 +17,57 @@
     >label {
       cursor: pointer;
       padding: $padding-sm;
-  
+      background-color: var(--strive-color-bg-input);
+      border-right: 1px solid var(--strive-color-border-secondary);
+      color: var(--strive-color-text-disabled);
+
+      &.active {
+        background-color: var(--strive-color-bg-input-focus);
+        text-shadow: 0 0 10px var(--strive-color-text-highlight);
+        color: var(--strive-color-text);
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+
+      &.interactible {
+
+        &:hover,
+        &:focus,
+        &:focus-within {
+          background-color: var(--strive-color-bg-input-focus);
+          color: var(--strive-color-text-highlight);
+          text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
+          filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
+        }
+      }
+
       &.disabled {
         cursor: default;
       }
     }
   }
+
   >.read-mode {
     align-items: stretch;
+
+    >span {
+      border-right: 1px solid var(--strive-color-border-secondary);
+
+      &.active {
+        background-color: var(--strive-color-bg-input-focus);
+        text-shadow: 0 0 10px var(--strive-color-text-highlight);
+        color: var(--strive-color-text);
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+    }
   }
 
   input.radio-button {
     display: none;
-  }
-}
-
-.theme-dark {
-  .strive.input.radio-button-group {
-    border: 1px solid var(--color-border-secondary);
-    background-color: var(--color-bg-input);
-
-    >.edit-mode {
-      >label {
-        background-color: var(--color-bg-input);
-        border-right: 1px solid var(--color-border-secondary);
-        color: var(--color-text-disabled);
-  
-        &.active {
-          background-color: var(--color-bg-input-focus);
-          text-shadow: 0 0 10px var(--color-text-highlight);
-          color: var(--color-text);
-        }
-        &:last-child {
-          border-right: none;
-        }
-        &.interactible {
-          &:hover,
-          &:focus,
-          &:focus-within {
-            background-color: var(--color-bg-input-focus);
-            color: var(--color-text-highlight);
-            text-shadow: 0 0 0.3rem var(--color-bg-themed);
-            filter: drop-shadow(0 0 4px var(--color-bg-themed));
-          }
-        }
-      }
-    }
-    >.read-mode {
-      >span {
-        border-right: 1px solid var(--color-border-secondary);
-
-        &.active {
-          background-color: var(--color-bg-input-focus);
-          text-shadow: 0 0 10px var(--color-text-highlight);
-          color: var(--color-text);
-        }
-        &:last-child {
-          border-right: none;
-        }
-      }
-    }
-  }
-}
-
-.theme-light {
-  .strive.input.radio-button-group {
-    border: 1px solid var(--color-border-secondary);
-    background-color: var(--color-bg-input);
-
-    >.edit-mode {
-      >label {
-        background-color: var(--color-bg-input);
-        border-right: 1px solid var(--color-border-secondary);
-        color: var(--color-text-disabled);
-  
-        &.active {
-          background-color: var(--color-bg-input-focus);
-          text-shadow: 0 0 10px var(--color-text-highlight);
-          color: var(--color-text);
-        }
-        &:last-child {
-          border-right: none;
-        }
-        &.interactible {
-          &:hover,
-          &:focus,
-          &:focus-within {
-            background-color: var(--color-bg-input-focus);
-            color: var(--color-text-highlight);
-            text-shadow: 0 0 0.3rem var(--color-bg-themed);
-            filter: drop-shadow(0 0 4px var(--color-bg-themed));
-          }
-        }
-      }
-    }
-    >.read-mode {
-      >span {
-        border-right: 1px solid var(--color-border-secondary);
-
-        &.active {
-          background-color: var(--color-bg-input-focus);
-          text-shadow: 0 0 10px var(--color-text-highlight);
-          color: var(--color-text);
-        }
-        &:last-child {
-          border-right: none;
-        }
-      }
-    }
   }
 }

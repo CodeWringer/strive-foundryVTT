@@ -5,23 +5,7 @@
     font-weight: bold;
     min-height: 2rem;
     line-height: 2rem;
-  }
-}
-
-.theme-dark {
-  .dropdown.attribute {
-    .read-mode {
-      background-color: var(--color-border);
-      color: var(--color-text);
-    }
-  }
-}
-
-.theme-light {
-  .dropdown.attribute {
-    .read-mode {
-      background-color: var(--color-border);
-      color: var(--color-text);
-    }
+    background-color: var(--strive-color-border);
+    color: var(--strive-color-text-inverse);
   }
 }

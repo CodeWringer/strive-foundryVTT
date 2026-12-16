@@ -9,28 +9,17 @@
 
     .edit-mode {
       border-bottom: unset;
+
+      &:hover,
+      &:focus,
+      &:focus-within {
+        background-color: var(--strive-color-bg-input-focus);
+        border-bottom: unset;
+      }
     }
   }
 
   .h-divider-full {
     height: 2px;
-  }
-}
-
-.theme-dark,
-.theme-light {
-  .strive.split-number-spinner {
-
-    .number-spinner {
-      .edit-mode {
-
-        &:hover,
-        &:focus,
-        &:focus-within {
-          background-color: var(--color-bg-input-focus);
-          border-bottom: unset;
-        }
-      }
-    }
   }
 }

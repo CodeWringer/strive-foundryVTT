@@ -2,86 +2,90 @@
 // ## Light
 :root {
   .theme-light {
-    --color-bg-lighter: #eeebe3;
-    --color-bg: #e2dfd6ff;
-    --color-bg-darker: #c9c6bd;
-    --color-bg-secondary: #ccc9c1;
-    --color-bg-gm: #ddbadd;
-    --color-bg-hover: #fffbedff;
+    --strive-color-bg-lighter: #eeebe3;
+    --strive-color-bg: #e2dfd6ff;
+    --strive-color-bg-darker: #c9c6bd;
+    --strive-color-bg-secondary: #ccc9c1;
+    --strive-color-bg-gm: #ddbadd;
+    --strive-color-bg-hover: #fffbedff;
     // Inputs / Controls
-    --color-bg-input: #d9d6cc;
-    --color-bg-input-disabled: #acaaa6;
-    --color-bg-input-focus: #dad1b7;
+    --strive-color-bg-input: #cac7be;
+    --strive-color-bg-input-disabled: #acaaa6;
+    --strive-color-bg-input-focus: #dad1b7;
     // Borders
-    --color-border-highlight: #616161ff;
-    --color-border: #232323ff;
-    --color-border-secondary: #9c9c9c;
-    --color-border-highlight-primary: #d1815fd9;
+    --strive-color-border-highlight: #616161ff;
+    --strive-color-border: #232323ff;
+    --strive-color-border-inverse: #cfcabaff;
+    --strive-color-border-secondary: #9c9c9c;
+    --strive-color-border-highlight-primary: #d1815fd9;
     // Text
-    --color-text-highlight: #313131;
-    --color-text: #232323ff;
-    --color-text-disabled: #464646;
+    --strive-color-text-highlight: #313131;
+    --strive-color-text: #232323ff;
+    --strive-color-text-inverse: #cfcabaff;
+    --strive-color-text-disabled: #464646;
     // Themed operation state - success, error, warn, info
-    --color-state-success: #dfffdf;
-    --color-state-warn: #3e3c35;
-    --color-state-error: #f2dada;
-    --color-state-info: #253864;
+    --strive-color-state-success: #dfffdf;
+    --strive-color-state-warn: #3e3c35;
+    --strive-color-state-error: #f2dada;
+    --strive-color-state-info: #253864;
 
-    --color-bg-state-success: #265d2d;
-    --color-bg-state-warn: #ddd2ac;
-    --color-bg-state-error: #873d3d;
-    --color-bg-state-info: #a3b3d1;
+    --strive-color-bg-state-success: #265d2d;
+    --strive-color-bg-state-warn: #ddd2ac;
+    --strive-color-bg-state-error: #873d3d;
+    --strive-color-bg-state-info: #a3b3d1;
 
-    --color-border-state-success: #4b894a;
-    --color-border-state-warn: #b5a753;
-    --color-border-state-error: #834343;
-    --color-border-state-info: #4d7291;
+    --strive-color-border-state-success: #4b894a;
+    --strive-color-border-state-warn: #b5a753;
+    --strive-color-border-state-error: #834343;
+    --strive-color-border-state-info: #4d7291;
     // Button
-    --color-bg-button-primary: #f1ab8dd9;
-    --color-bg-button-primary-focus: #fda985d9;
-    --color-bg-button-primary-disabled: #f0ccbcd9;
+    --strive-color-bg-button-primary: #f1ab8dd9;
+    --strive-color-bg-button-primary-focus: #fda985d9;
+    --strive-color-bg-button-primary-disabled: #f0ccbcd9;
   }
 
   .theme-dark {
-    --color-bg-lighter: #eeebe3;
-    --color-bg: #18171fff;
-    --color-bg-darker: #2f2d3d;
-    --color-bg-secondary: #121218;
-    --color-bg-gm: #381f38;
-    --color-bg-hover: #292532ff;
+    --strive-color-bg-lighter: #eeebe3;
+    --strive-color-bg: #18171fff;
+    --strive-color-bg-darker: #2f2d3d;
+    --strive-color-bg-secondary: #121218;
+    --strive-color-bg-gm: #381f38;
+    --strive-color-bg-hover: #292532ff;
     // Inputs / Controls
-    --color-bg-input: #242329ff;
-    --color-bg-input-disabled: #343436;
-    --color-bg-input-focus: #5c596981;
+    --strive-color-bg-input: #242329ff;
+    --strive-color-bg-input-disabled: #343436;
+    --strive-color-bg-input-focus: #5c596981;
     // Borders
-    --color-border-highlight: #fffbedff;
-    --color-border: #cfcabaff;
-    --color-border-secondary: #737373ff;
-    --color-border-highlight-primary: #fd8d5dd9;
+    --strive-color-border-highlight: #fffbedff;
+    --strive-color-border: #cfcabaff;
+    --strive-color-border-inverse: #232323ff;
+    --strive-color-border-secondary: #737373ff;
+    --strive-color-border-highlight-primary: #fd8d5dd9;
     // Text
-    --color-text-highlight: #c4beac;
-    --color-text: #cfcabaff;
-    --color-text-disabled: #969592;
+    --strive-color-text-highlight: #c4beac;
+    --strive-color-text: #cfcabaff;
+    --strive-color-text-inverse: #232323ff;
+    --strive-color-text-disabled: #969592;
     // Themed operation state - success, error, warn, info
-    --color-state-success: #105010;
-    --color-state-warn: #312f29;
-    --color-state-error: #541717;
-    --color-state-info: #253864;
+    --strive-color-state-success: #105010;
+    --strive-color-state-warn: #312f29;
+    --strive-color-state-error: #541717;
+    --strive-color-state-info: #253864;
 
-    --color-bg-state-success: #99bd9d;
-    --color-bg-state-warn: #ddd2ac;
-    --color-bg-state-error: #e9b9b9;
-    --color-bg-state-info: #a3b3d1;
+    --strive-color-bg-state-success: #99bd9d;
+    --strive-color-bg-state-warn: #ddd2ac;
+    --strive-color-bg-state-error: #e9b9b9;
+    --strive-color-bg-state-info: #a3b3d1;
 
-    --color-border-state-success: #4b894a;
-    --color-border-state-warn: #b5a753;
-    --color-border-state-error: #834343;
-    --color-border-state-info: #4d7291;
+    --strive-color-border-state-success: #4b894a;
+    --strive-color-border-state-warn: #b5a753;
+    --strive-color-border-state-error: #834343;
+    --strive-color-border-state-info: #4d7291;
     // Button
-    --color-bg-button-primary: #ec5f23d9;
-    --color-bg-button-primary-focus: #f0743fd9;
-    --color-bg-button-primary-disabled: #d19d87d9;
+    --strive-color-bg-button-primary: #ec5f23d9;
+    --strive-color-bg-button-primary-focus: #f0743fd9;
+    --strive-color-bg-button-primary-disabled: #d19d87d9;
   }
 
-  --color-bg-themed: #ec5f23d9;
+  --strive-color-bg-themed: #ec5f23d9;
 }

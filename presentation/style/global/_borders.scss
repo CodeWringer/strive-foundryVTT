@@ -6,6 +6,7 @@ $border-size-md: 2px;
     border-style: solid;
     border-width: $border-size-sm;
   }
+
   &-md {
     border-style: solid;
     border-width: $border-size-md;
@@ -16,36 +17,43 @@ $border-size-md: 2px;
       border-top-style: solid;
       border-top-width: $border-size-sm;
     }
+
     &-md {
       border-top-style: solid;
       border-top-width: $border-size-md;
     }
   }
+
   &-b {
     &-sm {
       border-bottom-style: solid;
       border-bottom-width: $border-size-sm;
     }
+
     &-md {
       border-bottom-style: solid;
       border-bottom-width: $border-size-md;
     }
   }
+
   &-r {
     &-sm {
       border-right-style: solid;
       border-right-width: $border-size-sm;
     }
+
     &-md {
       border-right-style: solid;
       border-right-width: $border-size-md;
     }
   }
+
   &-l {
     &-sm {
       border-left-style: solid;
       border-left-width: $border-size-sm;
     }
+
     &-md {
       border-left-style: solid;
       border-left-width: $border-size-md;
@@ -53,69 +61,47 @@ $border-size-md: 2px;
   }
 }
 
-.theme-light {
-  .border-sm, .border-md {
-    border-color: var(--color-border);
-    &.secondary {
-      border-color: var(--color-border-secondary);
-    }
-  }
+.border-sm,
+.border-md {
+  border-color: var(--strive-color-border);
 
-  .border-t-sm, .border-t-md {
-    border-top-color: var(--color-border);
-    &.secondary {
-      border-top-color: var(--color-border-secondary);
-    }
-  }
-  .border-b-sm, .border-b-md {
-    border-bottom-color: var(--color-border);
-    &.secondary {
-      border-bottom-color: var(--color-border-secondary);
-    }
-  }
-  .border-r-sm, .border-r-md {
-    border-right-color: var(--color-border);
-    &.secondary {
-      border-right-color: var(--color-border-secondary);
-    }
-  }
-  .border-l-sm, .border-l-md {
-    border-left-color: var(--color-border);
-    &.secondary {
-      border-left-color: var(--color-border-secondary);
-    }
+  &.secondary {
+    border-color: var(--strive-color-border-secondary);
   }
 }
-.theme-dark {
-  .border-sm, .border-md {
-    border-color: var(--color-border);
-    &.secondary {
-      border-color: var(--color-border-secondary);
-    }
-  }
 
-  .border-t-sm, .border-t-md {
-    border-top-color: var(--color-border);
-    &.secondary {
-      border-top-color: var(--color-border-secondary);
-    }
+.border-t-sm,
+.border-t-md {
+  border-top-color: var(--strive-color-border);
+
+  &.secondary {
+    border-top-color: var(--strive-color-border-secondary);
   }
-  .border-b-sm, .border-b-md {
-    border-bottom-color: var(--color-border);
-    &.secondary {
-      border-bottom-color: var(--color-border-secondary);
-    }
+}
+
+.border-b-sm,
+.border-b-md {
+  border-bottom-color: var(--strive-color-border);
+
+  &.secondary {
+    border-bottom-color: var(--strive-color-border-secondary);
   }
-  .border-l-sm, .border-l-md {
-    border-left-color: var(--color-border);
-    &.secondary {
-      border-left-color: var(--color-border-secondary);
-    }
+}
+
+.border-r-sm,
+.border-r-md {
+  border-right-color: var(--strive-color-border);
+
+  &.secondary {
+    border-right-color: var(--strive-color-border-secondary);
   }
-  .border-r-sm, .border-r-md {
-    border-right-color: var(--color-border);
-    &.secondary {
-      border-right-color: var(--color-border-secondary);
-    }
+}
+
+.border-l-sm,
+.border-l-md {
+  border-left-color: var(--strive-color-border);
+
+  &.secondary {
+    border-left-color: var(--strive-color-border-secondary);
   }
 }

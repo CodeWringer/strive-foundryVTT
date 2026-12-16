@@ -38,7 +38,7 @@ $font-size-xl: 3rem;
 // "Stroke"
 
 .stroke {
-  text-shadow: -1px -1px 0 var(--color-bg), 1px -1px 0 var(--color-bg), -1px 1px 0 var(--color-bg), 1px 1px 0 var(--color-bg);;
+  text-shadow: -1px -1px 0 var(--strive-color-bg), 1px -1px 0 var(--strive-color-bg), -1px 1px 0 var(--strive-color-bg), 1px 1px 0 var(--strive-color-bg);
 }
 
 // Overrides
@@ -72,6 +72,7 @@ h3.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
+  border-bottom-color: var(--strive-color-border);
 }
 
 h4.strive {
@@ -81,17 +82,5 @@ h4.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
-}
-
-.theme-dark {
-  h3.strive,
-  h4.strive {
-    border-bottom-color: var(--color-border);
-  }
-}
-.theme-light {
-  h3.strive,
-  h4.strive {
-    border-bottom-color: var(--color-border);
-  }
+  border-bottom-color: var(--strive-color-border);
 }

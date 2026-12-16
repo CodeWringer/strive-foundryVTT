@@ -8,24 +8,11 @@ $color-bg-overlay-highlight-light: #a79e84c5;
   border-width: 3px;
   border-style: dashed;
   border-radius: 8px;
-}
-
-.theme-dark .drag-accept {
-  border-color: var(--color-border-secondary);
+  border-color: var(--strive-color-border-secondary);
   background-color: $color-bg-overlay-dark;
-  
-  &:hover {
-    border-color: var(--color-border);
-    background-color: $color-bg-overlay-highlight-dark;
-  }
-}
 
-.theme-light .drag-accept {
-  border-color: var(--color-border-secondary);
-  background-color: $color-bg-overlay-light;
-  
   &:hover {
-    border-color: var(--color-border);
-    background-color: $color-bg-overlay-highlight-light;
+    border-color: var(--strive-color-border);
+    background-color: $color-bg-overlay-highlight-dark;
   }
 }
