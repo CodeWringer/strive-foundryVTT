@@ -1,8 +1,8 @@
 form.strive.focus {
-  box-shadow: 0 0 10px $c-border-highlight-primary-dark;
+  box-shadow: 0 0 10px var(--strive-color-border-highlight-primary);
   
   >header,
   .window-header {
-    background-color: $c-bg-hover-dark;
+    background-color: #292532ff;
   }
 }

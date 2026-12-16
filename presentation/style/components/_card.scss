@@ -2,95 +2,61 @@
   border-radius: $border-radius-md;
   border-style: solid;
   border-width: 1px;
-}
+  border-color: var(--strive-color-border);
 
-.theme-dark {
-  .card {
-    border-color: $c-border-dark;
-  
-    &.success {
-      background-color: $c-state-bg-success-dark;
-      border-color: $c-state-border-success-dark;
-      color: $c-state-success-dark;
-      
-      h1, h2, h3, h4, h5 {
-        color: $c-state-success-dark;
-      }
-    }
-  
-    &.warn {
-      background-color: $c-state-bg-warn-dark;
-      border-color: $c-state-border-warn-dark;
-      color: $c-state-warn-dark;
+  &.success {
+    background-color: var(--strive-color-state-bg-success);
+    border-color: var(--strive-color-state-border-success);
+    color: var(--strive-color-state-success);
 
-      h1, h2, h3, h4, h5 {
-        color: $c-state-warn-dark;
-      }
-    }
-    
-    &.error {
-      background-color: $c-state-bg-error-dark;
-      border-color: $c-state-border-error-dark;
-      color: $c-state-error-dark;
-
-      h1, h2, h3, h4, h5 {
-        color: $c-state-error-dark;
-      }
-    }
-    
-    &.info {
-      background-color: $c-state-bg-info-dark;
-      border-color: $c-state-border-info-dark;
-      color: $c-state-info-dark;
-
-      h1, h2, h3, h4, h5 {
-        color: $c-state-info-dark;
-      }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      color: var(--strive-color-state-success-dark);
     }
   }
-}
-.theme-light {
-  .card {
-    border-color: $c-border-light;
-  
-    &.success {
-      background-color: $c-state-bg-success-light;
-      border-color: $c-state-border-success-light;
-      color: $c-state-success-light;
 
-      h1, h2, h3, h4, h5 {
-        color: $c-state-success-light;
-      }
+  &.warn {
+    background-color: var(--strive-color-state-bg-warn);
+    border-color: var(--strive-color-state-border-warn);
+    color: var(--strive-color-state-warn);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      color: var(--strive-color-state-warn-dark);
     }
-    
-    &.warn {
-      background-color: $c-state-bg-warn-light;
-      border-color: $c-state-border-warn-light;
-      color: $c-state-warn-light;
+  }
 
-      h1, h2, h3, h4, h5 {
-        color: $c-state-warn-light;
-      }
+  &.error {
+    background-color: var(--strive-color-state-bg-error);
+    border-color: var(--strive-color-state-border-error);
+    color: var(--strive-color-state-error);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      color: var(--strive-color-state-error);
     }
-    
-    &.error {
-      background-color: $c-state-bg-error-light;
-      border-color: $c-state-border-error-light;
-      color: $c-state-error-light;
+  }
 
-      h1, h2, h3, h4, h5 {
-        color: $c-state-error-light;
-      }
-    }
-    
-    &.info {
-      background-color: $c-state-bg-info-light;
-      border-color: $c-state-border-info-light;
-      color: $c-state-info-light;
+  &.info {
+    background-color: var(--strive-color-state-bg-info);
+    border-color: var(--strive-color-state-border-info);
+    color: var(--strive-color-state-info);
 
-      h1, h2, h3, h4, h5 {
-        color: $c-state-info-light;
-      }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      color: var(--strive-color-state-info);
     }
   }
 }

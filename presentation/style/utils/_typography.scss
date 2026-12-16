@@ -37,15 +37,8 @@ $font-size-xl: 3rem;
 
 // "Stroke"
 
-.theme-dark {
-  .stroke {
-    text-shadow: -1px -1px 0 $c-bg-dark, 1px -1px 0 $c-bg-dark, -1px 1px 0 $c-bg-dark, 1px 1px 0 $c-bg-dark;
-  }
-}
-.theme-light {
-  .stroke {
-    text-shadow: -1px -1px 0 $c-bg-light, 1px -1px 0 $c-bg-light, -1px 1px 0 $c-bg-light, 1px 1px 0 $c-bg-light;
-  }
+.stroke {
+  text-shadow: -1px -1px 0 var(--strive-color-bg), 1px -1px 0 var(--strive-color-bg), -1px 1px 0 var(--strive-color-bg), 1px 1px 0 var(--strive-color-bg);
 }
 
 // Overrides
@@ -79,6 +72,7 @@ h3.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
+  border-bottom-color: var(--strive-color-border);
 }
 
 h4.strive {
@@ -88,17 +82,5 @@ h4.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
-}
-
-.theme-dark {
-  h3.strive,
-  h4.strive {
-    border-bottom-color: $c-border-dark;
-  }
-}
-.theme-light {
-  h3.strive,
-  h4.strive {
-    border-bottom-color: $c-border-light;
-  }
+  border-bottom-color: var(--strive-color-border);
 }

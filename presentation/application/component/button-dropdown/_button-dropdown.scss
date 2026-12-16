@@ -1,5 +1,21 @@
 .strive.dropdown {
   position: relative;
+  color: var(--strive-color-text);
+
+  &:hover,
+  &:focus,
+  &:focus-within {
+    color: var(--strive-color-text);
+  }
+
+  a.button {
+
+    &:hover,
+    &:focus,
+    &:focus-within {
+      background-color: var(--strive-color-bg-input-focus);
+    }
+  }
 
   a.button {
     height: inherit;
@@ -35,11 +51,25 @@ menu.strive.dropdown {
   white-space: nowrap;
   overflow: visible;
   border-radius: $border-radius-md;
-  
+  background-color: var(--strive-color-bg-input);
+  box-shadow: 0 0 10px var(--strive-color-border-secondary);
+  color: var(--strive-color-text);
+
+  li {
+    background-color: var(--strive-color-bg-input);
+
+    &:hover,
+    &:focus,
+    &:focus-within {
+      background-color: var(--strive-color-bg-input-focus);
+    }
+  }
+
   :first-child {
     border-top-left-radius: $border-radius-md;
     border-top-right-radius: $border-radius-md;
   }
+
   :last-child {
     border-bottom-left-radius: $border-radius-md;
     border-bottom-right-radius: $border-radius-md;
@@ -51,77 +81,5 @@ menu.strive.dropdown {
     font-size: $font-size-md;
     padding: 0 5px;
     cursor: pointer;
-  }
-}
-
-.theme-dark {
-  .strive.dropdown {
-    color: $c-text-dark;
-
-    &:hover,
-    &:focus,
-    &:focus-within {
-      color: $c-text-dark;
-    }
-
-    a.button {
-      &:hover,
-      &:focus,
-      &:focus-within {
-        background-color: $c-bg-input-focus-dark;
-      }
-    }
-  }
-
-  menu.strive.dropdown {
-    background-color: $c-bg-input-dark;
-    box-shadow: 0 0 10px $c-border-dark-secondary;
-    color: $c-text-dark;
-
-    li {
-      background-color: $c-bg-input-dark;
-
-      &:hover,
-      &:focus,
-      &:focus-within {
-        background-color: $c-bg-input-focus-dark;
-      }
-    }
-  }
-}
-
-.theme-light {
-  .strive.dropdown {
-    color: $c-text-light;
-
-    &:hover,
-    &:focus,
-    &:focus-within {
-      color: $c-text-light;
-    }
-
-    a.button {
-      &:hover,
-      &:focus,
-      &:focus-within {
-        background-color: $c-bg-input-focus-light;
-      }
-    }
-  }
-
-  menu.strive.dropdown {
-    background-color: $c-bg-input-light;
-    box-shadow: 0 0 10px $c-border-light-secondary;
-    color: $c-text-light;
-
-    li {
-      background-color: $c-bg-input-light;
-
-      &:hover,
-      &:focus,
-      &:focus-within {
-        background-color: $c-bg-input-focus-light;
-      }
-    }
   }
 }

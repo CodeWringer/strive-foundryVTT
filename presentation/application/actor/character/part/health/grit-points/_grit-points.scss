@@ -13,7 +13,7 @@
   span {
     width: 70%;
     height: 70%;
-    color: $c-text-disabled;
+    color: var(--strive-color-text-disabled);
   }
   i.ico {
     filter: brightness(0.3);
@@ -21,7 +21,7 @@
 }
 
 div.combat-tracker-grit-points {
-  color: $c-text-light;
+  color: var(--strive-color-text);
 
   span {
     line-height: 18px;

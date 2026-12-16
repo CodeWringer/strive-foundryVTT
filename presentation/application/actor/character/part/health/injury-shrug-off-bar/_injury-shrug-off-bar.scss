@@ -13,7 +13,7 @@ a.shrug-off-void {
   span {
     width: 70%;
     height: 70%;
-    color: $c-text-disabled;
+    color: var(--strive-color-text-disabled);
   }
   i.ico {
     filter: brightness(0.3);

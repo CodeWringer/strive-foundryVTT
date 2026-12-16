@@ -13,35 +13,20 @@
 
   .edit-mode {
     cursor: pointer;
-  
+
     &.disabled {
       cursor: default;
     }
-  }
-}
 
-.theme-light {
-  
-  .strive.image > .edit-mode > img {
-    background: $c-bg-input-light;
-    border-bottom: 1px solid $c-border-light;
+    >img {
+      background: var(--strive-color-bg-input);
+      border-bottom: 1px solid var(--strive-color-border);
 
-    &:hover,
-    &:focus {
-      background: $c-bg-input-focus-light;
-      border-bottom: 1px solid  $c-border-highlight-light;
-    }
-  }
-}
-.theme-dark {
-  .strive.image > .edit-mode > img {
-    background: $c-bg-input-dark;
-    border-bottom: 1px solid  $c-border-dark;
-
-    &:hover,
-    &:focus {
-      background: $c-bg-input-focus-dark;
-      border-bottom: 1px solid  $c-border-highlight-dark;
+      &:hover,
+      &:focus {
+        background: var(--strive-color-bg-input-focus);
+        border-bottom: 1px solid var(--strive-color-border-highlight);
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 .strive-shimmer {
-  background-color: $c-bg-medium;
+  background-color: var(--strive-color-bg-medium);
   border-radius: $border-radius-md;
   padding: 10% $padding-lg;
   overflow: hidden;
@@ -9,7 +9,7 @@
     height: 50%;
     padding: 0;
     margin-bottom: $padding-lg;
-    background-color: $c-bg-dark;
+    background-color: var(--strive-color-bg);;
     border-radius: $border-radius-sm;
   }
 }

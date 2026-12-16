@@ -10,12 +10,12 @@ $grid-border-thickness: 1px;
 
 // The following sorcery was partially pilfered from: https://geary.co/internal-borders-css-grid/
 @mixin grid-borders($gap) {
-  > * {
+  >* {
     position: relative;
   }
 
   &.border-between-rows {
-    > *::after {
+    >*::after {
       content: '';
       position: absolute;
       z-index: 1;
@@ -26,9 +26,9 @@ $grid-border-thickness: 1px;
       inset-block-start: calc(100% + (($gap - $grid-border-thickness) / 2))
     }
   }
-  
+
   &.border-between-cols {
-    > *::before {
+    >*::before {
       content: '';
       position: absolute;
       z-index: 1;
@@ -48,20 +48,37 @@ $grid-border-thickness: 1px;
   &.col2 {
     @include grid-columns-template(2);
   }
+
   &.col3 {
     @include grid-columns-template(3);
   }
+
   &.col4 {
     @include grid-columns-template(4);
   }
+
   &.col5 {
     @include grid-columns-template(5);
   }
+
   &.col6 {
     @include grid-columns-template(6);
   }
+
   &.col7 {
     @include grid-columns-template(7);
+  }
+
+  &.border-between-rows {
+    >*::after {
+      background-color: var(--strive-color-border-secondary);
+    }
+  }
+
+  &.border-between-cols {
+    >*::before {
+      background-color: var(--strive-color-border-secondary);
+    }
   }
 
   &.gap {
@@ -69,18 +86,22 @@ $grid-border-thickness: 1px;
       gap: $padding-xs;
       @include grid-borders($padding-xs);
     }
+
     &-sm {
       gap: $padding-sm;
       @include grid-borders($padding-sm);
     }
+
     &-md {
       gap: $padding-md;
       @include grid-borders($padding-md);
     }
+
     &-lg {
       gap: $padding-lg;
       @include grid-borders($padding-lg);
     }
+
     &-xl {
       gap: $padding-xl;
       @include grid-borders($padding-xl);
@@ -88,43 +109,46 @@ $grid-border-thickness: 1px;
   }
 }
 
-.grid-span-2 { grid-column-end: span 2 }
-.grid-span-3 { grid-column-end: span 3 }
-.grid-span-4 { grid-column-end: span 4 }
-.grid-span-5 { grid-column-end: span 5 }
-.grid-span-6 { grid-column-end: span 6 }
-.grid-span-7 { grid-column-end: span 7 }
-.grid-span-8 { grid-column-end: span 8 }
-.grid-span-9 { grid-column-end: span 9 }
-.grid-span-10 { grid-column-end: span 10 }
-.grid-span-11 { grid-column-end: span 11 }
-.grid-span-12 { grid-column-end: span 12 }
-
-.theme-dark {
-  .grid {
-    &.border-between-rows {
-      > *::after {
-        background-color: $c-border-dark-secondary;
-      }
-    }
-    &.border-between-cols {
-      > *::before {
-        background-color: $c-border-dark-secondary;
-      }
-    }
-  }
+.grid-span-2 {
+  grid-column-end: span 2
 }
-.theme-light {
-  .grid {
-    &.border-between-rows {
-      > *::after {
-        background-color: $c-border-light-secondary;
-      }
-    }
-    &.border-between-cols {
-      > *::before {
-        background-color: $c-border-light-secondary;
-      }
-    }
-  }
+
+.grid-span-3 {
+  grid-column-end: span 3
+}
+
+.grid-span-4 {
+  grid-column-end: span 4
+}
+
+.grid-span-5 {
+  grid-column-end: span 5
+}
+
+.grid-span-6 {
+  grid-column-end: span 6
+}
+
+.grid-span-7 {
+  grid-column-end: span 7
+}
+
+.grid-span-8 {
+  grid-column-end: span 8
+}
+
+.grid-span-9 {
+  grid-column-end: span 9
+}
+
+.grid-span-10 {
+  grid-column-end: span 10
+}
+
+.grid-span-11 {
+  grid-column-end: span 11
+}
+
+.grid-span-12 {
+  grid-column-end: span 12
 }

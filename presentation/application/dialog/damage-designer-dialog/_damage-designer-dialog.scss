@@ -1,10 +1,10 @@
 .damage-finding-header {
-  background-color: $c-bg-dark;
-  color: $c-text-light;
+  background-color: var(--strive-color-bg);;
+  color: var(--strive-color-text);
 
   position: sticky;
   top: -8px;
-  border-bottom: 1px solid $c-border-medium;
+  border-bottom: 1px solid var(--strive-color-border-medium);
 
   i.ico {
     filter: brightness($brightness);
@@ -16,7 +16,7 @@
         }
   
         &.dark {
-          filter: brightness($brightness) drop-shadow(0 0 4px $c-button-highlight);
+          filter: brightness($brightness) drop-shadow(0 0 4px var(--strive-color-button-highlight));
   
           &.disabled {
             filter: brightness($brightness-disabled);
@@ -32,13 +32,13 @@
   grid-template-columns: 2fr 2fr repeat(11, 3.5rem);
   
   &-root {
-    background-color: $c-bg-dark;
-    color: $c-text-light;
+    background-color: var(--strive-color-bg);;
+    color: var(--strive-color-text);
   }
 
   &-item {
     background-color: rgba($color: #FFF, $alpha: 0.075);
-    border: 1px solid $c-border-dark;
+    border: 1px solid var(--strive-color-border);
 
     &-header {
       font-size: 1.4rem;

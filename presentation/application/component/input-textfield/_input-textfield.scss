@@ -1,5 +1,5 @@
 .strive.textfield {
-  .read-mode > a {
+  .read-mode>a {
     width: 100%;
     height: 100%;
     display: block;
@@ -7,29 +7,13 @@
 
   &.interactible {
     cursor: pointer;
-  }
-}
 
-.theme-dark .strive.textfield {
-  &.interactible {
     &:hover,
     &:focus,
     &:focus-within {
-      color: $c-text-dark-highlight;
-      text-shadow: 0 0 0.3rem $c-bg-themed;
-      filter: drop-shadow(0 0 4px $c-bg-themed);
-    }
-  }
-}
-
-.theme-light .strive.textfield {
-  &.interactible {
-    &:hover,
-    &:focus,
-    &:focus-within {
-      color: $c-text-light-highlight;
-      text-shadow: 0 0 0.3rem $c-bg-themed;
-      filter: drop-shadow(0 0 4px $c-bg-themed);
+      color: var(--strive-color-text-highlight);
+      text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
+      filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
     }
   }
 }

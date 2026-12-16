@@ -1,21 +1,21 @@
 .fate-card {
     height: 300px;
     margin: $padding-sm;
-    border: 2px $c-border-light solid;
-    background-color: $c-bg-light;
+    border: 2px var(--strive-color-border-light) solid;
+    background-color: var(--strive-color-bg);
     border-radius: 10px;
     overflow: hidden;
 
     &-header {
-        border-bottom: 1px solid $c-border-medium;
-        background-color: $c-bg-dark;
+        border-bottom: 1px solid var(--strive-color-border-medium);
+        background-color: var(--strive-color-bg);;
         padding: $padding-sm;
         height: 52px;
     }
 
     &-footer {
-        border-top: 1px solid $c-border-medium;
-        background-color: $c-bg-dark;
+        border-top: 1px solid var(--strive-color-border-medium);
+        background-color: var(--strive-color-bg);;
         padding: $padding-sm;
         height: 26px;
     }

@@ -15,59 +15,28 @@
   --button-hover-background-color: unset;
   --button-hover-border-color: unset;
   --button-hover-text-color: unset;
-}
-
-.theme-dark .strive.button {
-  background-color: $c-bg-input-dark;
-  border-color: $c-border-dark-secondary;
+  background-color: var(--strive-color-bg-input);
+  border-color: var(--strive-color-border-secondary);
   
   &:hover,
   &:focus,
   &:focus-within {
-    border-color: $c-border-highlight-dark;
-    background-color: $c-bg-input-focus-dark;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
+    border-color: var(--strive-color-border-highlight);
+    background-color: var(--strive-color-bg-input-focus);
+    text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
   }
   
   &.primary {
-    background-color: $c-bg-button-primary-dark;
-
+    background-color: var(--strive-color-bg-button-primary);
+  
     &:hover,
     &:focus,
     &:focus-within {
-      border-color: $c-border-highlight-dark;
-      background-color: $c-border-highlight-primary-dark;
+      border-color: var(--strive-color-border-highlight);
+      background-color: var(--strive-color-border-highlight-primary);
     }
   }
-
-  &.secondary {
-    background-color: unset;
-  }
-}
-
-.theme-light .strive.button {
-  background-color: $c-bg-input-light;
-  border-color: $c-border-light-secondary;
-
-  &:hover,
-  &:focus,
-  &:focus-within {
-    border-color: $c-border-highlight-light;
-    background-color: $c-bg-input-focus-light;
-    text-shadow: 0 0 0.3rem $c-bg-themed;
-  }
-
-  &.primary {
-    background-color: $c-bg-button-primary-light;
-
-    &:hover,
-    &:focus,
-    &:focus-within {
-      border-color: $c-border-highlight-light;
-      background-color: $c-border-highlight-primary-light;
-    }
-  }
-
+  
   &.secondary {
     background-color: unset;
   }

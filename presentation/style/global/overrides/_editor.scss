@@ -6,22 +6,22 @@
   }
 }
 
-$c-tox-button-override-bg: #000;
-$c-tox-button-hover-override-bg: #000;
+$color-tox-button-override-bg: #000;
+$color-tox-button-hover-override-bg: #000;
 
 div.tox-tiered-menu {
   > div.tox-menu.tox-collection.tox-collection--list.tox-selected-menu {
-    background-color: $c-tox-button-override-bg;
+    background-color: $color-tox-button-override-bg;
     
     > div.tox-collection__group {
       > div.tox-collection__item--active {
-        background-color: $c-tox-button-hover-override-bg;
+        background-color: $color-tox-button-hover-override-bg;
       }
       > div.tox-collection__item--enabled {
         background-color: unset;
       }
       > div.tox-collection__item--active.tox-collection__item--enabled {
-        background-color: $c-tox-button-hover-override-bg;
+        background-color: $color-tox-button-hover-override-bg;
       }
     }
   }
