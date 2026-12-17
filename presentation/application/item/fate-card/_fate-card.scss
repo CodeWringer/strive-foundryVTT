@@ -2,20 +2,20 @@
     height: 300px;
     margin: $padding-sm;
     border: 2px var(--strive-color-border-light) solid;
-    background-color: var(--strive-color-bg);
+    background-color: var(--strive-color-surface-primary);
     border-radius: 10px;
     overflow: hidden;
 
     &-header {
         border-bottom: 1px solid var(--strive-color-border-medium);
-        background-color: var(--strive-color-bg);;
+        background-color: var(--strive-color-surface-primary);;
         padding: $padding-sm;
         height: 52px;
     }
 
     &-footer {
         border-top: 1px solid var(--strive-color-border-medium);
-        background-color: var(--strive-color-bg);;
+        background-color: var(--strive-color-surface-primary);;
         padding: $padding-sm;
         height: 26px;
     }

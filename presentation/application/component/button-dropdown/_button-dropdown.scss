@@ -1,11 +1,11 @@
 .strive.dropdown {
   position: relative;
-  color: var(--strive-color-text);
+  color: var(--strive-color-on-surface-primary);
 
   &:hover,
   &:focus,
   &:focus-within {
-    color: var(--strive-color-text);
+    color: var(--strive-color-on-surface-primary);
   }
 
   a.button {
@@ -13,7 +13,7 @@
     &:hover,
     &:focus,
     &:focus-within {
-      background-color: var(--strive-color-bg-input-focus);
+      background-color: var(--strive-color-on-surface-input-focus);
     }
   }
 
@@ -51,17 +51,17 @@ menu.strive.dropdown {
   white-space: nowrap;
   overflow: visible;
   border-radius: $border-radius-md;
-  background-color: var(--strive-color-bg-input);
-  box-shadow: 0 0 10px var(--strive-color-border-secondary);
-  color: var(--strive-color-text);
+  background-color: var(--strive-color-on-surface-input-primary);
+  box-shadow: 0 0 10px var(--strive-color-on-surface-secondary);
+  color: var(--strive-color-on-surface-primary);
 
   li {
-    background-color: var(--strive-color-bg-input);
+    background-color: var(--strive-color-on-surface-input-primary);
 
     &:hover,
     &:focus,
     &:focus-within {
-      background-color: var(--strive-color-bg-input-focus);
+      background-color: var(--strive-color-on-surface-input-focus);
     }
   }
 

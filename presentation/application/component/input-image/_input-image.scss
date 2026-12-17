@@ -19,13 +19,13 @@
     }
 
     >img {
-      background: var(--strive-color-bg-input);
-      border-bottom: 1px solid var(--strive-color-border);
+      background: var(--strive-color-on-surface-input-primary);
+      border-bottom: 1px solid var(--strive-color-on-surface-primary);
 
       &:hover,
       &:focus {
-        background: var(--strive-color-bg-input-focus);
-        border-bottom: 1px solid var(--strive-color-border-highlight);
+        background: var(--strive-color-on-surface-input-focus);
+        border-bottom: 1px solid var(--strive-color-on-surface-focus);
       }
     }
   }

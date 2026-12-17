@@ -71,13 +71,13 @@ $grid-border-thickness: 1px;
 
   &.border-between-rows {
     >*::after {
-      background-color: var(--strive-color-border-secondary);
+      background-color: var(--strive-color-on-surface-secondary);
     }
   }
 
   &.border-between-cols {
     >*::before {
-      background-color: var(--strive-color-border-secondary);
+      background-color: var(--strive-color-on-surface-secondary);
     }
   }
 

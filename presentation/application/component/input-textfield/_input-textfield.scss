@@ -11,7 +11,7 @@
     &:hover,
     &:focus,
     &:focus-within {
-      color: var(--strive-color-text-highlight);
+      color: var(--strive-color-on-surface-focus);
       text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
       filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
     }

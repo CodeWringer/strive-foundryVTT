@@ -17,9 +17,9 @@
   line-height: 21px;
   transform: translate(-50%, -50%);
   font-family: var(--font-primary);
-  color: var(--strive-color-text-disabled);
+  color: var(--strive-color-on-surface-disabled);
 
   &.active {
-    color: var(--strive-color-text);
+    color: var(--strive-color-on-surface-primary);
   }
 }

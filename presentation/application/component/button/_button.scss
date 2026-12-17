@@ -15,14 +15,14 @@
   --button-hover-background-color: unset;
   --button-hover-border-color: unset;
   --button-hover-text-color: unset;
-  background-color: var(--strive-color-bg-input);
-  border-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-input-primary);
+  border-color: var(--strive-color-on-surface-secondary);
   
   &:hover,
   &:focus,
   &:focus-within {
-    border-color: var(--strive-color-border-highlight);
-    background-color: var(--strive-color-bg-input-focus);
+    border-color: var(--strive-color-on-surface-focus);
+    background-color: var(--strive-color-on-surface-input-focus);
     text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
   }
   
@@ -32,8 +32,8 @@
     &:hover,
     &:focus,
     &:focus-within {
-      border-color: var(--strive-color-border-highlight);
-      background-color: var(--strive-color-border-highlight-primary);
+      border-color: var(--strive-color-on-surface-focus);
+      background-color: var(--strive-color-on-surface-focus);
     }
   }
   

@@ -11,8 +11,8 @@
   text-align: center;
   text-decoration: none;
   width: $input-size-lg;
-  background-color: var(--strive-color-bg-input);
-  border-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-input-primary);
+  border-color: var(--strive-color-on-surface-secondary);
 
   &.active {
     justify-content: flex-end;
@@ -27,7 +27,7 @@
   &.disabled {
     cursor: default;
     background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-    background-color: var(--strive-color-bg-input-disabled);
+    background-color: var(--strive-color-on-surface-input-disabled);
 
     &:hover,
     &:active,
@@ -43,7 +43,7 @@
     display: flex;
     border-style: solid;
     border-width: 1px;
-    background-color: var(--strive-color-border);
+    background-color: var(--strive-color-on-surface-primary);
 
     &.disabled {
       cursor: default;

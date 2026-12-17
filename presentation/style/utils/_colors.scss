@@ -2,27 +2,32 @@
 // ## Light
 :root {
   .theme-light {
-    --strive-color-bg-lighter: #eeebe3;
-    --strive-color-bg: #e2dfd6ff;
-    --strive-color-bg-darker: #c9c6bd;
-    --strive-color-bg-secondary: #ccc9c1;
-    --strive-color-bg-gm: #ddbadd;
-    --strive-color-bg-hover: #fffbedff;
-    // Inputs / Controls
-    --strive-color-bg-input: #cac7be;
-    --strive-color-bg-input-disabled: #acaaa6;
-    --strive-color-bg-input-focus: #dad1b7;
-    // Borders
-    --strive-color-border-highlight: #616161ff;
-    --strive-color-border: #232323ff;
-    --strive-color-border-inverse: #cfcabaff;
-    --strive-color-border-secondary: #9c9c9c;
-    --strive-color-border-highlight-primary: #d1815fd9;
-    // Text
-    --strive-color-text-highlight: #313131;
-    --strive-color-text: #232323ff;
+    // On Secondary Surface
+    --strive-color-on-secondary-surface-input-disabled: #acaaa6;
+    --strive-color-on-secondary-surface-input-focus: #dad1b7ff;
+    --strive-color-on-secondary-surface-input-highlight: #daa573ff;
+    --strive-color-on-secondary-surface-input-primary: #d5d0c7ff;
+    --strive-color-on-secondary-surface-primary: #232323ff;
+    --strive-color-on-secondary-surface-secondary: #a9a8a1ff;
+    // On Surface
+    --strive-color-on-surface-disabled: #464646;
+    --strive-color-on-surface-focus: #616161ff;
+    --strive-color-on-surface-highlight: #d1815fd9;
+    --strive-color-on-surface-input-disabled: #acaaa6;
+    --strive-color-on-surface-input-focus: #dad1b7;
+    --strive-color-on-surface-input-highlight: #daa573ff;
+    --strive-color-on-surface-input-primary: #d5d0c7ff;
+    --strive-color-on-surface-primary: #232323ff;
+    --strive-color-on-surface-secondary: #737373ff;
+    // Surface
+    --strive-color-surface-focus: #fffbedff;
+    --strive-color-surface-primary: #e2dfd6ff;
+    --strive-color-surface-secondary: #cac4b3ff;
+    --strive-color-surface-secret: #c9a0c6ff;
+    // Special
+    --strive-color-temp-hp: #1c2172ff;
     --strive-color-text-inverse: #cfcabaff;
-    --strive-color-text-disabled: #464646;
+
     // Themed operation state - success, error, warn, info
     --strive-color-state-success: #dfffdf;
     --strive-color-state-warn: #3e3c35;
@@ -45,27 +50,32 @@
   }
 
   .theme-dark {
-    --strive-color-bg-lighter: #eeebe3;
-    --strive-color-bg: #18171fff;
-    --strive-color-bg-darker: #2f2d3d;
-    --strive-color-bg-secondary: #121218;
-    --strive-color-bg-gm: #381f38;
-    --strive-color-bg-hover: #292532ff;
-    // Inputs / Controls
-    --strive-color-bg-input: #242329ff;
-    --strive-color-bg-input-disabled: #343436;
-    --strive-color-bg-input-focus: #5c596981;
-    // Borders
-    --strive-color-border-highlight: #fffbedff;
-    --strive-color-border: #cfcabaff;
-    --strive-color-border-inverse: #232323ff;
-    --strive-color-border-secondary: #737373ff;
-    --strive-color-border-highlight-primary: #fd8d5dd9;
-    // Text
-    --strive-color-text-highlight: #c4beac;
-    --strive-color-text: #cfcabaff;
+    // On Secondary Surface
+    --strive-color-on-secondary-surface-input-disabled: #343436;
+    --strive-color-on-secondary-surface-input-focus: #daa573ff;
+    --strive-color-on-secondary-surface-input-highlight: #daa573ff;
+    --strive-color-on-secondary-surface-input-primary: #1f1e24ff;
+    --strive-color-on-secondary-surface-primary: #cfcabaff;
+    --strive-color-on-secondary-surface-secondary: #888476ff;
+    // On Surface
+    --strive-color-on-surface-disabled: #797875;
+    --strive-color-on-surface-focus: #919191;
+    --strive-color-on-surface-highlight: #fffbedff;
+    --strive-color-on-surface-input-disabled: #343436;
+    --strive-color-on-surface-input-focus: #5c596981;
+    --strive-color-on-surface-input-highlight: #daa573ff;
+    --strive-color-on-surface-input-primary: #242329ff;
+    --strive-color-on-surface-primary: #cfcabaff;
+    --strive-color-on-surface-secondary: #888476ff;
+    // Surface
+    --strive-color-surface-focus: #292532ff;
+    --strive-color-surface-primary: #18171fff;
+    --strive-color-surface-secondary: #272633ff;
+    --strive-color-surface-secret: #6e1c66ff;
+    // Special
+    --strive-color-temp-hp: #4049cfff;
     --strive-color-text-inverse: #232323ff;
-    --strive-color-text-disabled: #969592;
+
     // Themed operation state - success, error, warn, info
     --strive-color-state-success: #105010;
     --strive-color-state-warn: #312f29;

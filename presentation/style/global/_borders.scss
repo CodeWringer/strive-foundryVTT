@@ -63,45 +63,45 @@ $border-size-md: 2px;
 
 .border-sm,
 .border-md {
-  border-color: var(--strive-color-border);
+  border-color: var(--strive-color-on-surface-primary);
 
   &.secondary {
-    border-color: var(--strive-color-border-secondary);
+    border-color: var(--strive-color-on-surface-secondary);
   }
 }
 
 .border-t-sm,
 .border-t-md {
-  border-top-color: var(--strive-color-border);
+  border-top-color: var(--strive-color-on-surface-primary);
 
   &.secondary {
-    border-top-color: var(--strive-color-border-secondary);
+    border-top-color: var(--strive-color-on-surface-secondary);
   }
 }
 
 .border-b-sm,
 .border-b-md {
-  border-bottom-color: var(--strive-color-border);
+  border-bottom-color: var(--strive-color-on-surface-primary);
 
   &.secondary {
-    border-bottom-color: var(--strive-color-border-secondary);
+    border-bottom-color: var(--strive-color-on-surface-secondary);
   }
 }
 
 .border-r-sm,
 .border-r-md {
-  border-right-color: var(--strive-color-border);
+  border-right-color: var(--strive-color-on-surface-primary);
 
   &.secondary {
-    border-right-color: var(--strive-color-border-secondary);
+    border-right-color: var(--strive-color-on-surface-secondary);
   }
 }
 
 .border-l-sm,
 .border-l-md {
-  border-left-color: var(--strive-color-border);
+  border-left-color: var(--strive-color-on-surface-primary);
 
   &.secondary {
-    border-left-color: var(--strive-color-border-secondary);
+    border-left-color: var(--strive-color-on-surface-secondary);
   }
 }

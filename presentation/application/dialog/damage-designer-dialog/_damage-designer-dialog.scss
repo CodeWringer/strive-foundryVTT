@@ -1,6 +1,6 @@
 .damage-finding-header {
-  background-color: var(--strive-color-bg);;
-  color: var(--strive-color-text);
+  background-color: var(--strive-color-surface-primary);;
+  color: var(--strive-color-on-surface-primary);
 
   position: sticky;
   top: -8px;
@@ -32,13 +32,13 @@
   grid-template-columns: 2fr 2fr repeat(11, 3.5rem);
   
   &-root {
-    background-color: var(--strive-color-bg);;
-    color: var(--strive-color-text);
+    background-color: var(--strive-color-surface-primary);;
+    color: var(--strive-color-on-surface-primary);
   }
 
   &-item {
     background-color: rgba($color: #FFF, $alpha: 0.075);
-    border: 1px solid var(--strive-color-border);
+    border: 1px solid var(--strive-color-on-surface-primary);
 
     &-header {
       font-size: 1.4rem;

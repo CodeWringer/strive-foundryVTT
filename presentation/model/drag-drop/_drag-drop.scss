@@ -8,11 +8,11 @@ $color-bg-overlay-highlight-light: #a79e84c5;
   border-width: 3px;
   border-style: dashed;
   border-radius: 8px;
-  border-color: var(--strive-color-border-secondary);
+  border-color: var(--strive-color-on-surface-secondary);
   background-color: $color-bg-overlay-dark;
 
   &:hover {
-    border-color: var(--strive-color-border);
+    border-color: var(--strive-color-on-surface-primary);
     background-color: $color-bg-overlay-highlight-dark;
   }
 }

@@ -1,7 +1,7 @@
 .strive.input.radio-button-group {
   border-radius: 0.3rem;
-  border: 1px solid var(--strive-color-border-secondary);
-  background-color: var(--strive-color-bg-input);
+  border: 1px solid var(--strive-color-on-surface-secondary);
+  background-color: var(--strive-color-on-surface-input-primary);
 
   >.edit-mode {
     background-color: unset;
@@ -17,14 +17,14 @@
     >label {
       cursor: pointer;
       padding: $padding-sm;
-      background-color: var(--strive-color-bg-input);
-      border-right: 1px solid var(--strive-color-border-secondary);
-      color: var(--strive-color-text-disabled);
+      background-color: var(--strive-color-on-surface-input-primary);
+      border-right: 1px solid var(--strive-color-on-surface-secondary);
+      color: var(--strive-color-on-surface-disabled);
 
       &.active {
-        background-color: var(--strive-color-bg-input-focus);
-        text-shadow: 0 0 10px var(--strive-color-text-highlight);
-        color: var(--strive-color-text);
+        background-color: var(--strive-color-on-surface-input-focus);
+        text-shadow: 0 0 10px var(--strive-color-on-surface-focus);
+        color: var(--strive-color-on-surface-primary);
       }
 
       &:last-child {
@@ -36,8 +36,8 @@
         &:hover,
         &:focus,
         &:focus-within {
-          background-color: var(--strive-color-bg-input-focus);
-          color: var(--strive-color-text-highlight);
+          background-color: var(--strive-color-on-surface-input-focus);
+          color: var(--strive-color-on-surface-focus);
           text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
           filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
         }
@@ -53,12 +53,12 @@
     align-items: stretch;
 
     >span {
-      border-right: 1px solid var(--strive-color-border-secondary);
+      border-right: 1px solid var(--strive-color-on-surface-secondary);
 
       &.active {
-        background-color: var(--strive-color-bg-input-focus);
-        text-shadow: 0 0 10px var(--strive-color-text-highlight);
-        color: var(--strive-color-text);
+        background-color: var(--strive-color-on-surface-input-focus);
+        text-shadow: 0 0 10px var(--strive-color-on-surface-focus);
+        color: var(--strive-color-on-surface-primary);
       }
 
       &:last-child {

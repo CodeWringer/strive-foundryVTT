@@ -38,7 +38,7 @@ $font-size-xl: 3rem;
 // "Stroke"
 
 .stroke {
-  text-shadow: -1px -1px 0 var(--strive-color-bg), 1px -1px 0 var(--strive-color-bg), -1px 1px 0 var(--strive-color-bg), 1px 1px 0 var(--strive-color-bg);
+  text-shadow: -1px -1px 0 var(--strive-color-surface-primary), 1px -1px 0 var(--strive-color-surface-primary), -1px 1px 0 var(--strive-color-surface-primary), 1px 1px 0 var(--strive-color-surface-primary);
 }
 
 // Overrides
@@ -72,7 +72,7 @@ h3.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
-  border-bottom-color: var(--strive-color-border);
+  border-bottom-color: var(--strive-color-on-surface-primary);
 }
 
 h4.strive {
@@ -82,5 +82,5 @@ h4.strive {
   border-bottom-width: 1px;
   text-transform: uppercase;
   user-select: text;
-  border-bottom-color: var(--strive-color-border);
+  border-bottom-color: var(--strive-color-on-surface-primary);
 }

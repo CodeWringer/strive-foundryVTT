@@ -1,6 +1,6 @@
 .strive.checkbox-button {
-  background-color: var(--strive-color-bg-input);
-  border-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-input-primary);
+  border-color: var(--strive-color-on-surface-secondary);
 
   &.active {
     background-color: var(--strive-color-bg-button-primary);
@@ -12,7 +12,7 @@
 
   &.disabled {
     background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.20), transparent, rgba(0, 0, 0, 0.20) 10px);
-    background-color: var(--strive-color-bg-input-disabled);
+    background-color: var(--strive-color-on-surface-input-disabled);
   }
 
   >input[type=checkbox] {

@@ -12,7 +12,7 @@
   padding-right: 1px; // Ensures symmetry on the right side.
   margin-left: 5px;
   margin-right: 5px;
-  background-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-secondary);
 }
 
 .h-divider {
@@ -22,7 +22,7 @@
   display: block;
   margin-top: 5px;
   margin-bottom: 5px;
-  background-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-secondary);
 
   &-full {
     width: stretch;
@@ -32,7 +32,7 @@
 }
 
 .h-divider-full {
-  background-color: var(--strive-color-border-secondary);
+  background-color: var(--strive-color-on-surface-secondary);
 }
 
 .strive {
@@ -43,23 +43,23 @@
       min-height: $input-size-md;
       line-height: $input-size-md;
       font-size: $font-size-md;
-      background-color: var(--strive-color-bg-input);
+      background-color: var(--strive-color-on-surface-input-primary);
       border-bottom-style: solid;
       border-bottom-width: 1px;
       border-top: unset;
       border-left: unset;
       border-right: unset;
-      border-bottom-color: var(--strive-color-border);
-      color: var(--strive-color-text);
+      border-bottom-color: var(--strive-color-on-surface-primary);
+      color: var(--strive-color-on-surface-primary);
 
       &:hover,
       &:focus,
       &:focus-within {
-        background-color: var(--strive-color-bg-input-focus);
+        background-color: var(--strive-color-on-surface-input-focus);
         border-top: unset;
         border-left: unset;
         border-right: unset;
-        border-bottom: 1px solid var(--strive-color-border-highlight);
+        border-bottom: 1px solid var(--strive-color-on-surface-focus);
         outline: unset;
         box-shadow: none;
       }
@@ -119,7 +119,7 @@
   padding: 0.12rem 0.3rem 0 0.3rem;
   border-radius: 0.3rem;
   font-weight: bold;
-  background-color: var(--strive-color-border);
+  background-color: var(--strive-color-on-surface-primary);
   color: var(--strive-color-text-inverse);
 
   *,
@@ -132,7 +132,7 @@
   input[type=search],
   input[type=file],
   select {
-    background-color: var(--strive-color-border);
+    background-color: var(--strive-color-on-surface-primary);
     color: var(--strive-color-text-inverse);
   }
 }
@@ -141,7 +141,7 @@
   cursor: pointer;
 
   &:hover {
-    color: var(--strive-color-text-highlight);
+    color: var(--strive-color-on-surface-focus);
     text-shadow: 0 0 0.3rem var(--strive-color-bg-themed);
     filter: drop-shadow(0 0 4px var(--strive-color-bg-themed));
   }
@@ -149,14 +149,14 @@
 
 .hotkey {
   border-radius: $border-radius-md;
-  border: 1px solid var(--strive-color-border-secondary);
+  border: 1px solid var(--strive-color-on-surface-secondary);
   padding-left: $padding-sm;
   padding-right: $padding-sm;
 }
 
 .gm-only {
-  background-color: var(--strive-color-bg-gm);
-  border-top: 1px solid var(--strive-color-border-secondary);
+  background-color: var(--strive-color-surface-secret);
+  border-top: 1px solid var(--strive-color-on-surface-secondary);
 }
 
 .strive.sheet-section {
