@@ -1,5 +1,6 @@
 {
-  "TYPES.Actor.character": "Character",
+  "TYPES.Actor.npc": "Non-Player Character",
+  "TYPES.Actor.pc": "Player Character",
   "TYPES.Actor.plain": "Plain Actor",
   "TYPES.Item.asset": "Asset",
   "TYPES.Item.fateCard": "Fate-Card",
@@ -25,8 +26,11 @@
   },
   "system": {
     "actor": {
-      "character": {
-        "character": "Character"
+      "npc": {
+        "npc": "Non-Player Character"
+      },
+      "pc": {
+        "pc": "Player Character"
       },
       "plain": {
         "plain": "Plain Actor"
@@ -422,6 +426,7 @@
       "ruleReminders": "Rule Reminders"
     },
     "roll": {
+      "roll": "Roll a Test",
       "obstacle": {
         "abbreviation": "Ob",
         "edge": "Edge",
@@ -436,11 +441,11 @@
     "sendToChat": "Send to Chat",
     "settings": {
       "autoActionPointRefill": {
-        "hint": "If checked, action points will refill for a character at the start of every combat turn.",
+        "hint": "If checked, action points will refill for a Character at the start of every combat turn.",
         "label": "Automatic AP Refilling"
       },
       "autoRemoveSameCombatants": {
-        "hint": "If checked, when removing a combatant that belongs to a character with multiple combat initiatives, will also remove the other entries of that character from the combat tracker.",
+        "hint": "If checked, when removing a combatant that belongs to a Character with multiple combat initiatives, will also remove the other entries of that Character from the combat tracker.",
         "label": "Synchronized Combatant Removal"
       },
       "enableMomentumBar": {
@@ -473,7 +478,7 @@
         "label": "Unusable Expertise Visibility"
       },
       "toggleReminders": {
-        "hint": "Toggles the display of rule reminders. For example, when toggled off, will no longer show the general combat actions on the character sheet and won't show the reminder to fork skills on the roll dialog.",
+        "hint": "Toggles the display of rule reminders. For example, when toggled off, will no longer show the general combat actions on the Character sheet and won't show the reminder to fork skills on the roll dialog.",
         "label": "Reminder Hints"
       }
     },

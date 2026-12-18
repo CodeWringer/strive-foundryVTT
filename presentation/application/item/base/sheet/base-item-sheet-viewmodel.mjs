@@ -6,7 +6,6 @@ import { SlideFromTopAnim } from "../../../../animation/slide-from-top-anim.mjs"
 import { ChatUtil } from "../../../../util/chat-utility.mjs";
 import HotKey from "../../../../util/hot-key.mjs";
 import { KEY_CODES, MODIFIER_KEY_CODES } from "../../../../util/keyboard/key-codes.mjs";
-import Tooltip from "../../../component/tooltip/tooltip.mjs";
 import VisibilityChoiceDialog from "../../../dialog/visibility-choice-dialog/visibility-choice-dialog.mjs";
 import { TEMPLATES } from "../../../templates.mjs";
 import BaseSheetViewModel from "../../../view-model/base-sheet-viewmodel.mjs";
@@ -214,16 +213,6 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
     this.document.flushUpdates();
   }
 
-  /** @override */
-  dispose() {
-    super.dispose();
-    this.document.discardUpdates();
-
-    // An extremely aggressive band-aid solution. But, this ensures lingering tool tip elements 
-    // with (at least partially) dynamic IDs are always cleared properly. 
-    Tooltip.removeAllToolTipElements();
-  }
-
   /**
    * Sends a link to the represented document to chat. 
    * @returns {Promise<void>}
@@ -272,10 +261,6 @@ export default class BaseItemSheetViewModel extends BaseSheetViewModel {
       this._enterModeButton.addClass("hidden");
       this._exitModeButton.addClass("hidden");
     }
-
-    this.element.click(() => {
-      this.isFocusedWindow = true;
-    });
   }
 
   /**

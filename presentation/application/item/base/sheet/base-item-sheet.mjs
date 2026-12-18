@@ -15,17 +15,12 @@ import BaseItemSheetViewModel from "./base-item-sheet-viewmodel.mjs";
  * * `createViewModel()`
  * 
  * Inheritors _may_ override:
- * * `_getTabsConfig()`
  * * `get title`
- * * `static TABS` - Discouraged, as you will then have to implement all item template logic yourself. 
- * At that point, inheriting directly from `ItemSheetV2` may be the better choice. 
- * * `static PARTS` - Discouraged, as you will then have to implement all item template logic yourself. 
+ * * `static PARTS` - Discouraged, as you will then have to implement all template logic yourself. 
  * At that point, inheriting directly from `ItemSheetV2` may be the better choice. 
  * 
  * @property {BaseItemSheetViewModel} viewModel
  * @property {HTMLElement} html The form element of the sheet. 
- * * Read-only
- * @property {HTMLElement} content The content element of the sheet. 
  * * Read-only
  * @property {String} title
  * * Read-only
@@ -77,17 +72,6 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
       template: TEMPLATES.application.item.base.sheet,
     },
   }
-
-  /**
-   * @type {HTMLElement}
-   * @private
-   */
-  #content = undefined
-  /**
-   * @type {HTMLElement}
-   * @readonly
-   */
-  get content() { return this.#content; }
 
   /**
    * @type {HTMLElement}
@@ -199,7 +183,6 @@ export default class BaseItemSheet extends FoundryWrapper.HandlebarsApplicationM
   /** @override */
   async _postRender(context, options) {
     this.#html = context.viewModel.sheet.form;
-    this.#content = $(this.html).find("section.window-content");
 
     await this.viewModel.activateListeners(this.#html);
 

@@ -2,6 +2,7 @@ import { StringUtil } from "../../../common/util/string-utility.mjs";
 import { ValidationUtil } from "../../../common/util/validation-utility.mjs";
 import HotKey from "../../util/hot-key.mjs";
 import { KEYBOARD } from "../../util/keyboard/keyboard.mjs";
+import Tooltip from "../component/tooltip/tooltip.mjs";
 import DocumentViewModel from "./document-viewmodel.mjs";
 import ViewModel from "./view-model.mjs";
 
@@ -138,15 +139,24 @@ export default class BaseSheetViewModel extends DocumentViewModel {
     this.restoreScrollPosition();
     this.isFocusedWindow = true;
     this.#setupHotKeys();
+
+    this.element.click(() => {
+      this.isFocusedWindow = true;
+    });
   }
 
   /** @override */
   dispose() {
+    this.document.discardUpdates();
     game.strive.viewModels.delete(this.id);
 
     for (const hotKeyListenerId of this.#hotKeyListenerIds) {
       KEYBOARD.offKeyDown(hotKeyListenerId);
     }
+
+    // An extremely aggressive band-aid solution. But, this ensures lingering tool tip elements 
+    // with (at least partially) dynamic IDs are always cleared properly. 
+    Tooltip.removeAllToolTipElements();
 
     super.dispose();
   }

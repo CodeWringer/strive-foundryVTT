@@ -39,7 +39,9 @@ const basePathComponent = `${basePathApplication}/component`;
 export const TEMPLATES = {
   application: {
     actor: {
-      // TODO #740
+      plain: `${basePathApplication}/actor/plain/plain-actor-sheet.hbs`,
+      pc: `${basePathApplication}/actor/pc/pc-actor-sheet.hbs`,
+      npc: `${basePathApplication}/actor/npc/npc-actor-sheet.hbs`,
     },
     item: {
       base: {

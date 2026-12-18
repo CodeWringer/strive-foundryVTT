@@ -1,5 +1,4 @@
 import FoundryWrapper from "../../../../foundry-interop/foundry-wrapper.mjs";
-import { SheetUtil } from "../../../util/sheet-utility.mjs";
 import { TEMPLATES } from "../../templates.mjs";
 import CharacterActorSheetViewModel from "./character-actor-sheet-viewmodel.mjs";
 
@@ -13,37 +12,44 @@ import CharacterActorSheetViewModel from "./character-actor-sheet-viewmodel.mjs"
 export class CharacterActorSheet extends FoundryWrapper.HandlebarsApplicationMixin(FoundryWrapper.ActorSheetV2) {
   /** @override */
   static DEFAULT_OPTIONS = {
-    position: { width: 650, height: 720, },
-    classes: ["strive", "sheet", "actor"],
+    position: { width: 700, height: 700, },
+    classes: ["strive", "sheet", "item", "strive-regular-font"],
     tag: "form",
     window: {
       resizable: true,
     },
+    actions: {
+      sendToChat: {
+        buttons: [0],
+        handler: (event, element) => {
+          const id = $(element).parent().parent().attr("id");
+          const viewModel = game.strive.viewModels.get(id);
+          viewModel.sendToChat();
+        },
+      },
+      enterEditMode: {
+        buttons: [0],
+        handler: (event, element) => {
+          const id = $(element).parent().parent().attr("id");
+          const viewModel = game.strive.viewModels.get(id);
+          viewModel.enterEditMode();
+        },
+      },
+      saveEdits: {
+        buttons: [0],
+        handler: (event, element) => {
+          const id = $(element).parent().parent().attr("id");
+          const viewModel = game.strive.viewModels.get(id);
+          viewModel.saveEdits();
+        },
+      },
+    },
   }
-
-  /** @override */
-  static TABS = {
-    sheet: {
-      tabs: [
-        { id: "abilities" },
-        { id: "personality" },
-        { id: "health" },
-        { id: "assets" },
-        { id: "projects" },
-        { id: "gm" }
-      ],
-      initial: "abilities",
-      labelPrefix: "SCENE.TABS.SHEET"
-    }
-  };
 
   /** @override */
   static PARTS = {
     form: {
-      template: TEMPLATES.application.actor.character,
-      abilities: {
-        template: TEMPLATES.application.actor.abilities,
-      }
+      template: TEMPLATES.application.actor.,
     },
   }
 
